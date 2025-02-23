@@ -47,3 +47,5 @@ Reveal Video: [YouTube](https://www.youtube.com/watch?v=s8i4yNfq5Vc) </br>
 Behind the Bot: [YouTube](https://www.youtube.com/watch?v=NnrN0CFJuCk) </br>
 Team Portfolio: [Drive](https://drive.google.com/file/d/1YEnrqd4HQ3ZwJdOLofbUDQQAA02ZM7qT/view?usp=sharing) </br>
 Control Award Submission: [Drive](https://drive.google.com/file/d/18GLa6WcWBZWruJJtiRe8RPb1HwOt09JV/view?usp=sharing) </br>
+</br>
+<hr size="1" color="#e4e2e2">

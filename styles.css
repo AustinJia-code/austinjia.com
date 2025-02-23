@@ -6,7 +6,8 @@
  * Accent - #c25553
  */
 
-body {
+html, body {
+  background-color: #100c0c;
   font-family: 'Inter', sans-serif;
   font-weight: 400;
   margin: 0;
@@ -90,6 +91,7 @@ body {
 
 /* Content */
 main {
+  margin-top: 30px;
   margin-left: 300px;
   padding: 50px;
   flex-grow: 1;
@@ -101,9 +103,110 @@ main {
   color: #ffffff;
 }
 
+main::before {
+  content: '';
+  position: fixed; /* Changed from sticky to fixed */
+  display: block;
+  top: 0px;
+  width: 80%;
+  height: 150px; /* Adjust for longer fade */
+  background-image: linear-gradient(
+    to bottom,
+    #100c0c 0%,
+    rgba(16, 12, 12, 0.8) 30%,
+    rgba(16, 12, 12, 0.5) 50%,
+    rgba(16, 12, 12, 0.2) 70%,
+    rgba(16, 12, 12, 0) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+main::after {
+  content: '';
+  position: fixed;
+  display: block;
+  bottom: 0; /* Position at the bottom */
+  width: 80%; /* Match the width of the top fade */
+  height: 100px; /* Adjust for longer fade */
+  background-image: linear-gradient(
+    to top, /* Fade direction (to top instead of to bottom) */
+    #100c0c 0%,
+    rgba(16, 12, 12, 0.8) 30%,
+    rgba(16, 12, 12, 0.5) 50%,
+    rgba(16, 12, 12, 0.2) 70%,
+    rgba(16, 12, 12, 0) 100%
+  );
+  z-index: 2; /* Ensure it's above the content */
+  pointer-events: none; /* Allow interaction with content underneath */
+}
+
 .section {
   width: 700px;
   max-width: 100%;
   padding: 20px;
   box-sizing: border-box;
+}
+
+/* Social Links Container */
+.social-links {
+  position: fixed; /* Fixed position */
+  bottom: 20px; /* Distance from the bottom */
+  left: 20px; /* Distance from the left */
+  display: flex;
+  gap: 15px; /* Space between icons */
+  z-index: 1000; /* Ensure it's above other content */
+  margin-left: 50px;
+  margin-bottom: 15px;
+}
+
+/* Icon Styling */
+.social-links a {
+  color: #ffffff; /* White icons */
+  font-size: 24px; /* Icon size */
+  text-decoration: none; /* Remove underline */
+  transition: color 0.3s ease; /* Smooth color transition */
+}
+
+/* Hover Effect */
+.social-links a:hover {
+  color: #c25553; /* Accent color on hover */
+}
+
+/* Style the email button */
+.social-links button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #ffffff; /* Match the icon color */
+  font-size: 24px; /* Match the icon size */
+  transition: color 0.3s ease; /* Smooth color transition */
+}
+
+/* Hover Effect */
+.social-links button:hover {
+  color: #c25553; /* Match the hover color */
+}
+
+/* Notification Styling */
+.notification {
+  position: fixed;
+  bottom: 70px; /* Position above the social links */
+  left: 55px; /* Align with mail link */
+  background-color: #c25553; /* Accent color */
+  color: #ffffff; /* White text */
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  opacity: 0; /* Hidden by default */
+  transform: translateY(20px); /* Start slightly below */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 1001; /* Above everything */
+}
+
+/* Show Notification */
+.notification.show {
+  opacity: 1;
+  transform: translateY(0);
 }

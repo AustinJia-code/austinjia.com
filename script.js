@@ -3,8 +3,8 @@ document.addEventListener("DOMContentLoaded", async function () {
   const tocList = document.getElementById("toc-list");
 
   // List of Markdown files
-  const mdFiles = ["Home.md", "FTC.md", "section2.md", "section3.md"];
-  const mdTitles = ["Home", "FTC Robotics", "Section 2", "Section 3"];
+  const mdFiles = ["FTC.md", "section2.md", "section3.md"];
+  const mdTitles = ["FTC Robotics", "Section 2", "Section 3"];
 
   async function fetchMarkdown(mdFile) {
     try {
