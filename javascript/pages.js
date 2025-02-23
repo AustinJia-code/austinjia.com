@@ -51,11 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Load the first project by default
-  if (tocLinks.length > 0) {
-    tocLinks[0].click();
-  }
-
   // Enable the button once all content is loaded
   viewProjectsButton.disabled = false;
   viewProjectsButton.style.opacity = "1";

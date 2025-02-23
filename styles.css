@@ -61,6 +61,23 @@ html, body {
   color: #ffffff;
 }
 
+.toc h2 {
+  transition: 200ms ease; /* Smooth color transition */
+}
+
+.toc-header:hover .toc-title,
+.toc-header:hover .toc-subtitle {
+  color: #929292; /* Red color */
+  font-weight: 300;
+}
+
+.toc.initial-page .toc-title,
+.toc.initial-page .toc-subtitle {
+  transition: 200ms ease; /* Smooth color transition */
+  color: #ffffff; /* Red color */
+  font-weight: 400;
+}
+
 /* TOC Under Title */
 .toc ul {
   list-style: none;
@@ -118,7 +135,7 @@ main::before {
   top: 0;
   left: 20rem; /* Match the width of the TOC */
   width: calc(100% - 40rem); /* Adjust width to account for the TOC */
-  height: 8rem; /* 150px / 16px = 9.375rem */
+  height: 6rem; /* 150px / 16px = 9.375rem */
   background-image: linear-gradient(
     to bottom,
     #100c0c 0%,
@@ -130,7 +147,7 @@ main::before {
   );
   z-index: 1001; /* Ensure it's above the content */
   pointer-events: none; /* Allow interaction with content underneath */
-  margin-bottom: 0rem;
+  margin-top: -2rem;
 }
 
 main::after {
@@ -139,13 +156,14 @@ main::after {
   bottom: 0;
   left: 20rem; /* Match the width of the TOC */
   width: calc(100% - 40rem); /* Adjust width to account for the TOC */
-  height: 8rem; /* 100px / 16px = 6.25rem */
+  height: 6rem; /* 100px / 16px = 6.25rem */
   background-image: linear-gradient(
     to top,
     #100c0c 0%,
-    rgba(16, 12, 12, 0.8) 30%,
-    rgba(16, 12, 12, 0.5) 50%,
-    rgba(16, 12, 12, 0.2) 70%,
+    rgba(16, 12, 12, 0.95) 40%,
+    rgba(16, 12, 12, 0.8) 50%,
+    rgba(16, 12, 12, 0.5) 65%,
+    rgba(16, 12, 12, 0.2) 85%,
     rgba(16, 12, 12, 0) 100%
   );
   z-index: 2; /* Ensure it's above the content */
@@ -315,3 +333,44 @@ body.welcome-screen-visible {
   border-radius: 10px;
 }
 
+/* Vertical Carousel */
+#vertical-carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  overflow-y: auto;
+  height: 100vh;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.carousel-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  width: 30rem;
+  height: 30rem;
+}
+
+.carousel-item img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+
+/* Fade transition for content */
+.fade-transition {
+  transition: opacity 0.5s ease;
+}
+
+.fade-out {
+  opacity: 0;
+}
+
+.fade-in {
+  opacity: 1;
+}
