@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,51 +13,55 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
+
 <body>
-    <div class="container">
-        <!-- Fixed Table of Contents -->
-        <nav class="toc">
-            <h2 class="toc-title">Austin Jia</h2>
-            <h2 class="toc-subtitle">CS & Robotics at UT</h2>
-            <ul id="toc-list"></ul>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="content"></main>
-
-        <!-- Links Container -->
-        <div class="social-links">
-          <a href="https://github.com/AustinJia-code" target="_blank" aria-label="GitHub">
-            <i class="fab fa-github"></i> <!-- GitHub icon -->
-          </a>
-          <button id="copy-email" aria-label="Copy Email">
-            <i class="fas fa-envelope"></i> <!-- Email icon -->
-          </button>
-          <div id="copy-notification" class="notification">Email copied!</div>
-        </div>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen visible">
+      <h1 class="welcome-title">Austin Jia</h1>
+      <h2 class="welcome-subtitle">CS & Robotics at UT</h2>
+      </br>
+      <button id="view-projects" class="view-projects-button">ENTER</button>
     </div>
 
+    <!-- Projects Screen -->
+    <div id="projects-screen" class="fade-container" style="display: none;">
+      <!-- TOC -->
+      <nav class="toc">
+        <h2 id="menu-button" class="toc-title">Austin Jia</h2>
+        <h2 id="menu-button" class="toc-subtitle">CS & Robotics Student at UT</h2>
+        <ul id="toc-list">
+          <li><a href="#ftc-robotics" class="toc-link" data-md-file="FTC.md">FTC Robotics</a></li>
+          <li><a href="#misc-work" class="toc-link" data-md-file="CAD.md">Misc Work</a></li>
+        </ul>  
+      </nav>
+
+      <!-- Content from Script -->
+      <main id="content">
+        
+      </main>
+    </div>
+
+    <!-- Social Buttons -->
+    <div class="social-links">
+      <a href="https://github.com/AustinJia-code" target="_blank" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <div class="email-wrapper">
+        <button id="copy-email" aria-label="Copy Email">
+          <i class="fas fa-envelope"></i>
+          <span class="tooltip"></span>
+        </button>
+        <!-- Notification -->
+        <div id="copy-notification" class="notification">Email copied!</div>
+      </div>
+    </div>
+
+    <!-- Email script -->
+    <script src="/javascript/socials.js"></script>
+    <!-- Main page to project page script -->
+    <script src="/javascript/welcome.js"></script>
+    <!-- MD projects script -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="script.js"></script>
-
-    <script>
-      // Copy Email to Clipboard
-      document.getElementById('copy-email').addEventListener('click', function () {
-      const email = 'email.austin.jia@gmail.com';
-      const notification = document.getElementById('copy-notification');
-
-      navigator.clipboard.writeText(email)
-        .then(() => {
-          // Show notification
-          notification.classList.add('show');
-          setTimeout(() => {
-            notification.classList.remove('show');
-          }, 2000); // Hide after 2 seconds
-        })
-        .catch((err) => {
-          console.error('Failed to copy email: ', err);
-        });
-    });
-    </script>
+    <script src="/javascript/pages.js"></script>
 </body>
 </html>

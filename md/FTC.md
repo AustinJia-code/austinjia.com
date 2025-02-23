@@ -13,7 +13,7 @@ Repository: https://github.com/AustinJia-code/14361-Worlds
 * Used color sensors to adjust to tape on the game field
 * Used OpenCV and a webcam to read the position of objects on the field based on color and size
 
-<Image src="/images/FTC/Slide 4.gif" className="next-image"/>
+<img src="/images/FTC/Slide 4.gif" width="600" style="height: auto;">
 
 ### Teleop
 * Used PID control loops to precisely move components
@@ -22,7 +22,7 @@ Repository: https://github.com/AustinJia-code/14361-Worlds
 * Used finite state machine to fluidly control all subsystems
 * Developed program to monitor all sensors and cut off specific ones in the case of malfunction
 
-<Image src="/images/FTC/Slide 8.gif" className="next-image"/>
+<img src="/images/FTC/Slide 8.gif" width="600" style="height: auto;">
 
 ## Hardware
 * Iterated over a 10 month period in Fusion 360
@@ -48,4 +48,3 @@ Behind the Bot: [YouTube](https://www.youtube.com/watch?v=NnrN0CFJuCk) </br>
 Team Portfolio: [Drive](https://drive.google.com/file/d/1YEnrqd4HQ3ZwJdOLofbUDQQAA02ZM7qT/view?usp=sharing) </br>
 Control Award Submission: [Drive](https://drive.google.com/file/d/18GLa6WcWBZWruJJtiRe8RPb1HwOt09JV/view?usp=sharing) </br>
 </br>
-<hr size="1" color="#e4e2e2">
