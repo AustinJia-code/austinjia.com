@@ -1,0 +1,109 @@
+
+/* Color Reference:
+ * Background color - #100c0c
+ * White text - #ffffff
+ * Gray highlight - #e4e2e2
+ * Accent - #c25553
+ */
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+.container {
+  display: flex;
+}
+
+/* TOC Parameters */
+.toc {
+  position: fixed;
+  width: 320px;
+  height: 100vh;
+  overflow-y: auto;
+  /* background-color: #f57070; */
+  background-color: #100c0c;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.toc-title {
+  font-family: "Raleway", serif;
+  font-size: 60px;
+  font-weight: 200;
+  padding: 0;
+  margin-bottom: 0px;
+  margin-left: 50px;
+  color: #ffffff;
+}
+
+.toc-subtitle {
+  font-family: "Raleway", serif;
+  font-size: 20px;
+  font-weight: 200;
+  padding: 0;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  margin-left: 50px;
+  color: #ffffff;
+}
+
+/* TOC Under Title */
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Each link */
+.toc a {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  display: block;
+  padding: 10px 0; /* Adjust vertical spacing */
+  transition: color 300ms ease, font-weight 300ms ease, font-size 300ms ease; /* Add transition for font-weight */
+  color: #ffffff;
+  margin-left: 50px;
+}
+
+/* Hover TOC link box color change */
+.toc a:hover {
+  color: #929292;
+}
+
+/* When page is active */
+.toc a.active {
+  font-family: 'Inter', sans-serif;
+  color: #c25553;
+  font-size: 12.5px;
+  font-weight: 1000;
+}
+
+/* Content */
+main {
+  margin-left: 300px;
+  padding: 50px;
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #100c0c;
+  color: #ffffff;
+}
+
+.section {
+  width: 700px;
+  max-width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
