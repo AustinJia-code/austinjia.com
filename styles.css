@@ -1,3 +1,84 @@
+/* Default (Dark Mode) */
+:root {
+  --background-color: #100c0c;
+  --text-color: #ffffff;
+  --highlight-color: #929292;
+  --accent-color: #c25553;
+  --accent2-color: #a94442b2;
+  --sun-color: #fffb00b2;
+  /* Link colors for dark mode */
+  /* Gradient colors for dark mode */
+  --gradient-top: linear-gradient(
+    to bottom,
+    rgba(16, 12, 12, 1) 0%,
+    rgba(16, 12, 12, 0.95) 40%,
+    rgba(16, 12, 12, 0.8) 50%,
+    rgba(16, 12, 12, 0.5) 65%,
+    rgba(16, 12, 12, 0.2) 85%,
+    rgba(16, 12, 12, 0) 100%
+  );
+  --gradient-bottom: linear-gradient(
+    to top,
+    rgba(16, 12, 12, 1) 0%,
+    rgba(16, 12, 12, 0.95) 40%,
+    rgba(16, 12, 12, 0.8) 50%,
+    rgba(16, 12, 12, 0.5) 65%,
+    rgba(16, 12, 12, 0.2) 85%,
+    rgba(16, 12, 12, 0) 100%
+  );
+}
+
+/* Light Mode */
+[data-theme="light"] {
+  --background-color: #ffffff;
+  --text-color: #100c0c;
+  --highlight-color: #4a4a4a;
+  --accent-color: #d46b6a;
+  --accent2-color: #a94442b2;
+  --sun-color: #fffd77b2;
+  /* Link colors for light mode */
+  /* Gradient colors for light mode */
+  --gradient-top: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.85) 30%,
+    rgba(255, 255, 255, 0.75) 40%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.2) 60%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  --gradient-bottom: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.85) 30%,
+    rgba(255, 255, 255, 0.75) 40%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.2) 60%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+/* Apply CSS Variables to Links */
+a {
+  color: var(--accent-color);
+  text-decoration: none; /* Remove underline */
+  transition: color 0.3s ease; /* Smooth color transition */
+}
+
+a:hover {
+  color: var(--accent2-color);
+}
+
+/* Apply transition to the body */
+body, main {
+  transition: 200ms ease;
+}
+
+/* Apply transition to specific elements if needed */
+.toc, .welcome-screen, .section {
+  transition: 200ms ease;
+}
+
 /* Base font size */
 html {
   font-size: 16px; /* 1rem = 16px */
@@ -11,7 +92,7 @@ html {
  */
 
 html, body {
-  background-color: #100c0c;
+  background-color: var(--background-color);
   font-family: 'Inter', sans-serif;
   font-weight: 400;
   margin: 0;
@@ -31,7 +112,7 @@ html, body {
   left: 0;
   width: 20rem;
   height: 100%;
-  background-color: #100c0c;
+  background-color: var(--background-color);
   padding: 1.875rem;
   display: flex;
   flex-direction: column;
@@ -45,9 +126,10 @@ html, body {
   font-size: 3.75rem; /* 60px / 16px = 3.75rem */
   font-weight: 200;
   padding: 0;
+  margin-top: 2rem;
   margin-bottom: 0;
   margin-left: 3.125rem; /* 50px / 16px = 3.125rem */
-  color: #ffffff;
+  color: var(--text-color);
 }
 
 .toc-subtitle {
@@ -58,7 +140,7 @@ html, body {
   margin-top: 0.625rem; /* 10px / 16px = 0.625rem */
   margin-bottom: 0.625rem;
   margin-left: 3.125rem;
-  color: #ffffff;
+  color: var(--text-color);
 }
 
 .toc h2 {
@@ -67,14 +149,15 @@ html, body {
 
 .toc-header:hover .toc-title,
 .toc-header:hover .toc-subtitle {
-  color: #929292; /* Red color */
+  color: var(--highlight-color);
   font-weight: 300;
+  cursor: pointer;
 }
 
 .toc.initial-page .toc-title,
 .toc.initial-page .toc-subtitle {
   transition: 200ms ease; /* Smooth color transition */
-  color: #ffffff; /* Red color */
+  color: var(--text-color); /* Red color */
   font-weight: 400;
 }
 
@@ -96,19 +179,19 @@ html, body {
   display: block;
   padding: 0.625rem 0; /* 10px / 16px = 0.625rem */
   transition: color 0.3s ease, font-weight 0.3s ease, font-size 0.3s ease;
-  color: #ffffff;
+  color: var(--text-color);
   margin-left: 3.125rem;
 }
 
 /* Hover TOC link box color change */
 .toc a:hover {
-  color: #929292;
+  color: var(--highlight-color);
 }
 
 /* When page is active */
 .toc a.active {
   font-family: 'Inter', sans-serif;
-  color: #c25553;
+  color: var(--accent-color);
   font-size: 0.78125rem; /* 12.5px / 16px = 0.78125rem */
   font-weight: 1000;
 }
@@ -123,8 +206,8 @@ main {
   display: flex;
   align-items: center;
   flex-direction: column;
-  background-color: #100c0c;
-  color: #ffffffed;
+  background-color: var(--background-color);
+  color: var(--text-color);
   overflow-y: auto; /* Allow content to scroll */
 }
 
@@ -133,18 +216,10 @@ main::before {
   content: '';
   position: fixed; /* Keep the gradient fixed */
   top: 0;
-  left: 20rem; /* Match the width of the TOC */
-  width: calc(100% - 40rem); /* Adjust width to account for the TOC */
-  height: 6rem; /* 150px / 16px = 9.375rem */
-  background-image: linear-gradient(
-    to bottom,
-    #100c0c 0%,
-    rgba(16, 12, 12, 0.95) 40%,
-    rgba(16, 12, 12, 0.8) 50%,
-    rgba(16, 12, 12, 0.5) 65%,
-    rgba(16, 12, 12, 0.2) 85%,
-    rgba(16, 12, 12, 0) 100%
-  );
+  left: 0;
+  width: 100vw; /* Adjust width to account for the TOC */
+  height: 5rem; /* 150px / 16px = 9.375rem */
+  background-image: var(--gradient-top);
   z-index: 1001; /* Ensure it's above the content */
   pointer-events: none; /* Allow interaction with content underneath */
   margin-top: -2rem;
@@ -154,20 +229,13 @@ main::after {
   content: '';
   position: fixed; /* Keep the gradient fixed */
   bottom: 0;
-  left: 20rem; /* Match the width of the TOC */
-  width: calc(100% - 40rem); /* Adjust width to account for the TOC */
-  height: 6rem; /* 100px / 16px = 6.25rem */
-  background-image: linear-gradient(
-    to top,
-    #100c0c 0%,
-    rgba(16, 12, 12, 0.95) 40%,
-    rgba(16, 12, 12, 0.8) 50%,
-    rgba(16, 12, 12, 0.5) 65%,
-    rgba(16, 12, 12, 0.2) 85%,
-    rgba(16, 12, 12, 0) 100%
-  );
-  z-index: 2; /* Ensure it's above the content */
+  left: 0;
+  width: 100vw; /* Adjust width to account for the TOC */
+  height: 5rem; /* 150px / 16px = 9.375rem */
+  background-image: var(--gradient-bottom);
+  z-index: 1001; /* Ensure it's above the content */
   pointer-events: none; /* Allow interaction with content underneath */
+  margin-top: -2rem;
 }
 
 .section {
@@ -193,7 +261,7 @@ main::after {
 
 /* Icon Styling */
 .social-links a {
-  color: #ffffff;
+  color: var(--text-color);
   font-size: 1.5rem; /* 24px / 16px = 1.5rem */
   text-decoration: none;
   transition: color 0.3s ease;
@@ -201,7 +269,7 @@ main::after {
 
 /* Hover Effect */
 .social-links a:hover {
-  color: #c25553;
+  color: var(--accent-color);
 }
 
 /* Style the email button */
@@ -210,14 +278,73 @@ main::after {
   border: none;
   padding: 0;
   cursor: pointer;
-  color: #ffffff;
+  color: var(--text-color);
   font-size: 1.5rem;
   transition: color 0.3s ease;
 }
 
 /* Hover Effect */
 .social-links button:hover {
-  color: #c25553;
+  color: var(--accent-color);
+}
+
+/* Toggle Switch Container */
+#theme-toggle-container {
+  position: fixed;
+  bottom: 1.9rem;
+  right: 2.5rem;
+  z-index: 1000;
+}
+
+/* Hide the default checkbox */
+#theme-toggle {
+  display: none;
+}
+
+/* Toggle Switch Label */
+.theme-toggle-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 1.5rem;
+  background-color: var(--text-color);
+  border-radius: 1rem;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.3s ease;
+  margin-bottom: 0.5rem;
+  margin-right: 1rem;
+}
+
+/* Icons inside the toggle switch */
+.theme-toggle-label i {
+  position: absolute;
+  font-size: 1rem;
+  color: var(--background-color);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Moon icon (dark mode) */
+.theme-toggle-label .fa-moon {
+  opacity: 1;
+  transform: translateX(-0.5rem);
+}
+
+/* Sun icon (light mode) */
+.theme-toggle-label .fa-sun {
+  opacity: 0;
+  transform: translateX(0.5rem);
+}
+
+#theme-toggle:checked + .theme-toggle-label .fa-moon {
+  opacity: 0;
+  transform: translateX(-0.5rem);
+}
+
+#theme-toggle:checked + .theme-toggle-label .fa-sun {
+  opacity: 1;
+  transform: translateX(0.5rem);
 }
 
 /* Notification Styling */
@@ -225,8 +352,8 @@ main::after {
   position: fixed;
   bottom: 4.375rem; /* 70px / 16px = 4.375rem */
   left: 3.4375rem; /* 55px / 16px = 3.4375rem */
-  background-color: #c25553;
-  color: #ffffff;
+  background-color: var(--accent-color);
+  color: var(--text-color);
   padding: 0.625rem 1.25rem; /* 10px 20px / 16px = 0.625rem 1.25rem */
   border-radius: 0.3125rem; /* 5px / 16px = 0.3125rem */
   font-size: 0.875rem; /* 14px / 16px = 0.875rem */
@@ -244,15 +371,15 @@ main::after {
 
 /* Welcome Screen Styling */
 .welcome-screen {
-  height: 90vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  background-color: #100c0c;
-  color: #ffffff;
+  background-color: var(--background-color);
+  color: var(--text-color);
   text-align: center;
-  padding: 1.25rem;
+  padding-top: 21rem;
 }
 
 .welcome-title {
@@ -270,8 +397,8 @@ main::after {
 }
 
 .view-projects-button {
-  background-color: #c25553;
-  color: #ffffff;
+  background-color: var(--accent-color);
+  color: var(--text-color);
   border: none;
   padding: 0.3rem 3rem; /* 10px 15px / 16px = 0.625rem 0.9375rem */
   font-size: 1rem;
@@ -286,7 +413,7 @@ main::after {
 
 .view-projects-button:hover {
   cursor: pointer;
-  background-color: #a94442b2;
+  background-color: var(--accent2-color);
 }
 
 /* Lock scrolling on the welcome screen */
@@ -329,7 +456,7 @@ body.welcome-screen-visible {
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #c25553;
+  background: var(--accent-color);
   border-radius: 10px;
 }
 
@@ -362,15 +489,12 @@ body.welcome-screen-visible {
   border-radius: 8px;
 }
 
-/* Fade transition for content */
-.fade-transition {
-  transition: opacity 0.5s ease;
-}
-
 .fade-out {
+  transition: opacity 200ms ease;
   opacity: 0;
 }
 
 .fade-in {
+  transition: opacity 200ms ease;
   opacity: 1;
 }

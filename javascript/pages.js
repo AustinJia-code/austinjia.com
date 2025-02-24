@@ -2,10 +2,128 @@ document.addEventListener("DOMContentLoaded", function () {
   const content = document.getElementById("content");
   const tocList = document.getElementById("toc-list");
   const tocLinks = document.querySelectorAll(".toc-link");
+  const tocTitle = document.getElementById("menu-button");
+  const tocSubtitle = document.getElementById("menu-button2");
+  const toc = document.querySelector(".toc");
+  let carouselActive = false;
+  let currentPage = null; // Track the current active page
 
-  // Function to fetch and display content (Markdown or HTML)
+  // Function to fade out content
+  async function fadeOutContent() {
+    content.classList.add("fade-out");
+    await new Promise((resolve) => {
+      setTimeout(resolve, 200); // Wait for the fade-out transition to complete (0.5 seconds)
+    });
+  }
+
+  // Function to fade in content
+  async function fadeInContent() {
+    content.classList.remove("fade-out"); // Remove fade-out class before fading in
+    content.classList.add("fade-in");
+    await new Promise((resolve) => {
+      setTimeout(resolve, 200); // Wait for the fade-in transition to complete (0.5 seconds)
+    });
+    content.classList.remove("fade-in"); // Remove fade-in class after transition
+  }
+
+  // Function to create the carousel
+  function createCarousel() {
+    content.innerHTML = `
+      <div id="vertical-carousel" class="carousel-container">
+        <div class="carousel-track">
+          <div class="carousel-item">
+            <img src="/images/Lautie.png" alt="Image 1">
+          </div>
+          <div class="carousel-item">
+            <img src="/images/Lettuce.png" alt="Image 2">
+          </div>
+          <!-- Add more carousel items as needed -->
+        </div>
+      </div>
+    `;
+
+    // Add class to TOC for initial page styling
+    toc.classList.add("initial-page");
+
+    const track = document.querySelector(".carousel-track");
+    const carousel = document.getElementById("vertical-carousel");
+
+    // Clone items to ensure seamless looping
+    function cloneItems() {
+      const items = document.querySelectorAll(".carousel-item");
+      items.forEach(item => {
+        const clone = item.cloneNode(true);
+        track.appendChild(clone);
+      });
+    }
+
+    // Initial clone to ensure seamless looping
+    cloneItems();
+
+    let scrollAmount = 0;
+    let isScrolling = true;
+
+    function autoScroll() {
+      if (!isScrolling) return;
+
+      scrollAmount += 1; // Adjust scroll speed
+      track.style.transform = `translateY(-${scrollAmount}px)`;
+
+      // Check if the first item is out of view
+      const firstItem = track.firstElementChild;
+      const firstItemRect = firstItem.getBoundingClientRect();
+      const carouselRect = carousel.getBoundingClientRect();
+
+      if (firstItemRect.bottom < carouselRect.top) {
+        // Pause scrolling temporarily
+        isScrolling = false;
+
+        // Move the first item to the end of the track
+        track.appendChild(firstItem);
+
+        // Adjust scrollAmount to account for the moved item
+        scrollAmount -= firstItem.clientHeight;
+
+        // Smoothly reset the transform
+        track.style.transition = "none";
+        track.style.transform = `translateY(-2rem)`;
+
+        // Re-enable transitions and resume scrolling
+        requestAnimationFrame(() => {
+          track.style.transition = "transform 0.3s linear";
+          isScrolling = true;
+        });
+      }
+
+      requestAnimationFrame(autoScroll);
+    }
+
+    requestAnimationFrame(autoScroll);
+  }
+
+  // Function to reset to the vertical carousel
+  async function resetToCarousel() {
+    if (currentPage === "carousel") return; // Don't fade if already on the carousel
+    currentPage = "carousel";
+
+    await fadeOutContent(); // Fade out current content
+    createCarousel(); // Load the carousel
+    await fadeInContent(); // Fade in the new content
+
+    tocLinks.forEach(link => link.classList.remove("active"));
+    toc.classList.add("initial-page"); // Add class for initial page styling
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Function to load Markdown content
   async function loadProject(file) {
+    if (currentPage === file) return; // Don't fade if the same page is clicked
+    currentPage = file;
+
+    await fadeOutContent(); // Fade out current content
+
     try {
+      carouselActive = false;
       const response = await fetch('/md/' + file); // Adjust the path as needed
       const text = await response.text();
 
@@ -16,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
         content.innerHTML = `<section class="section">${html}</section>`;
       } else if (file.endsWith('.html')) {
         content.innerHTML = text;
-      
+
         // Execute any <script> tags inside the loaded HTML
         content.querySelectorAll("script").forEach((oldScript) => {
           const newScript = document.createElement("script");
@@ -32,6 +150,11 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error(`Error loading ${file}:`, error);
       content.innerHTML = `<p>Error loading ${file}</p>`;
     }
+
+    await fadeInContent(); // Fade in the new content
+
+    // Remove class from TOC when Markdown page is loaded
+    toc.classList.remove("initial-page");
   }
 
   // Add click event listeners to TOC links
@@ -51,11 +174,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Add click event listener to TOC title to reset to the carousel
+  tocTitle.addEventListener("click", resetToCarousel);
+  tocSubtitle.addEventListener("click", resetToCarousel);
+
+  // Load the vertical carousel by default
+  resetToCarousel();
+
   // Enable the button once all content is loaded
-  viewProjectsButton.disabled = false;
-  viewProjectsButton.style.opacity = "1";
+  if (viewProjectsButton) {
+    viewProjectsButton.disabled = false;
+    viewProjectsButton.style.opacity = "1";
+  }
 
   // Run on scroll and page load
-  window.addEventListener("scroll", updateActiveLink);
-  updateActiveLink(); // Run immediately to highlight the correct section on load
+  if (updateActiveLink) {
+    window.addEventListener("scroll", updateActiveLink);
+    updateActiveLink(); // Run immediately to highlight the correct section on load
+  }
 });
