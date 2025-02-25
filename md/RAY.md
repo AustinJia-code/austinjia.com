@@ -1,5 +1,9 @@
 # Raytracer
 
+Repository: Private
+
+Languages: C++
+
 Whitted-style raytracer with Phong interpolation, cubemapping, textures, and kd-trees.
 
 ### General

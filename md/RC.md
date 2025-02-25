@@ -5,6 +5,7 @@ Group project with some friends from the Carother's residence hall basement. </b
 # Software
 Unity Repository: https://github.com/Basement-Builders-Club/RC-VR-Application
 Microcontroller Repository: https://github.com/Basement-Builders-Club/RC-Radxa
+Languages: C, C#
 
 ## Goals
 * Control an RC car using inputs from Unity3D

@@ -7,6 +7,8 @@ Led design, manufacturing, and programming of 18in<sup>3</sup> robot.
 
 ## Software
 Repository: https://github.com/AustinJia-code/14361-Worlds
+
+Languages: Java
 ### Autonomous
 * Used pathing libraries to generate and follow consistent splines for fully computer-driven movement
 * Used three passive rotary encoders to calculate change in position for accurate 2D pose tracking

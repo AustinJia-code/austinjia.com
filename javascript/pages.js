@@ -46,6 +46,9 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="carousel-item">
             <img src="/images/RC/Master_V2_Square.png" alt="Image 5">
           </div>
+          <div class="carousel-item">
+            <img src="/images/adaptive.png" alt="Image 6">
+          </div>
           <!-- Add more carousel items as needed -->
         </div>
       </div>

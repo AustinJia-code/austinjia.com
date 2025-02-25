@@ -365,13 +365,12 @@ main::after {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   color: var(--text-color);
   text-align: center;
-  padding-top: 22rem;
   background-color: var(--background-color);
-
+  transform: translateY(-3%);
 }
 
 .welcome-title {
