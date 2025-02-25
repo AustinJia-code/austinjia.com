@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <img src="/images/Lautie.png" alt="Image 1">
           </div>
           <div class="carousel-item">
-            <img src="/images/ray-refract.bmp" alt="Image 2">
+            <img src="/images/RAY/refract-alias.bmp" alt="Image 2">
           </div>
           <div class="carousel-item">
             <img src="/images/Burta-Render-Square.png" alt="Image 3">

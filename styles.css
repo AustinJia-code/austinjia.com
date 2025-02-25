@@ -475,7 +475,7 @@ main::after {
 /* Track */
 ::-webkit-scrollbar-track {
   margin-top: 2.75rem;
-  margin-bottom: 2.75rem;
+  margin-bottom: 4rem;
   box-shadow: none;
   border-radius: 10px;
 }
