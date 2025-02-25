@@ -5,6 +5,7 @@
   --highlight-color: #929292;
   --accent-color: #c25553;
   --accent2-color: #a94442b2;
+  --accent3-color: #ebebeb;
   --sun-color: #fffb00b2;
   /* Link colors for dark mode */
   /* Gradient colors for dark mode */
@@ -31,6 +32,7 @@
   --highlight-color: #838383;
   --accent-color: #d46b6a;
   --accent2-color: #a94442b2;
+  --accent3-color: #2c2c2c;
   --sun-color: #fffd77b2;
   /* Link colors for light mode */
   /* Gradient colors for light mode */
@@ -250,7 +252,7 @@ main::after {
 
 /* Icon Styling */
 .social-links a {
-  color: var(--text-color);
+  color: var(--accent3-color);
   font-size: 1.5rem;
   text-decoration: none;
   transition: color 0.3s ease;
@@ -267,7 +269,7 @@ main::after {
   border: none;
   padding: 0;
   cursor: pointer;
-  color: var(--text-color);
+  color: var(--accent3-color);
   font-size: 1.5rem;
   transition: color 0.3s ease;
 }
@@ -297,7 +299,7 @@ main::after {
   justify-content: center;
   width: 3rem;
   height: 1.5rem;
-  background-color: var(--text-color);
+  background-color: var(--accent3-color);
   border-radius: 1rem;
   cursor: pointer;
   position: relative;

@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
   async function fadeOutContent() {
     content.classList.add("fade-out");
     await new Promise((resolve) => {
-      setTimeout(resolve, 200); // Wait for the fade-out transition to complete (0.5 seconds)
+      setTimeout(resolve, 200); // Wait for the fade-out transition to complete (0.2 seconds)
     });
   }
 
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
     content.classList.remove("fade-out"); // Remove fade-out class before fading in
     content.classList.add("fade-in");
     await new Promise((resolve) => {
-      setTimeout(resolve, 200); // Wait for the fade-in transition to complete (0.5 seconds)
+      setTimeout(resolve, 200); // Wait for the fade-in transition to complete (0.2 seconds)
     });
     content.classList.remove("fade-in"); // Remove fade-in class after transition
   }
@@ -35,7 +35,16 @@ document.addEventListener("DOMContentLoaded", function () {
             <img src="/images/Lautie.png" alt="Image 1">
           </div>
           <div class="carousel-item">
-            <img src="/images/Lettuce.png" alt="Image 2">
+            <img src="/images/ray-refract.bmp" alt="Image 2">
+          </div>
+          <div class="carousel-item">
+            <img src="/images/Burta-Render-Square.png" alt="Image 3">
+          </div>
+          <div class="carousel-item">
+            <img src="/images/Goose-Render-Square.jpg" alt="Image 4">
+          </div>
+          <div class="carousel-item">
+            <img src="/images/RC/Master_V2_Square.png" alt="Image 5">
           </div>
           <!-- Add more carousel items as needed -->
         </div>
@@ -108,11 +117,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     await fadeOutContent(); // Fade out current content
     createCarousel(); // Load the carousel
+    content.scrollTo(0, 0) // Scroll the main content area to the top
     await fadeInContent(); // Fade in the new content
 
     tocLinks.forEach(link => link.classList.remove("active"));
     toc.classList.add("initial-page"); // Add class for initial page styling
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // Function to load Markdown content
@@ -150,7 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error(`Error loading ${file}:`, error);
       content.innerHTML = `<p>Error loading ${file}</p>`;
     }
-
+    content.scrollTo(0, 0) // Scroll the main content area to the top
     await fadeInContent(); // Fade in the new content
 
     // Remove class from TOC when Markdown page is loaded
@@ -185,11 +194,5 @@ document.addEventListener("DOMContentLoaded", function () {
   if (viewProjectsButton) {
     viewProjectsButton.disabled = false;
     viewProjectsButton.style.opacity = "1";
-  }
-
-  // Run on scroll and page load
-  if (updateActiveLink) {
-    window.addEventListener("scroll", updateActiveLink);
-    updateActiveLink(); // Run immediately to highlight the correct section on load
   }
 });
