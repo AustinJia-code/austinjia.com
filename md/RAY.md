@@ -1,10 +1,10 @@
 # Raytracer
+Whitted-style raytracer with Phong interpolation, cubemapping, textures, and kd-trees.</br>
+<hr>
 
 Repository: Private
 
 Languages: C++
-
-Whitted-style raytracer with Phong interpolation, cubemapping, textures, and kd-trees.
 
 ### General
 - Rays are shot through each screen pixel and intersected with geometry in the scene
