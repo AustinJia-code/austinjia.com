@@ -452,6 +452,8 @@ main::after {
   padding: 1rem;
   width: 30rem;
   height: 30rem;
+  transition: 500ms ease;
+  position: relative;
 }
 
 .carousel-item img {
@@ -459,6 +461,34 @@ main::after {
   width: 100%;
   height: 100%;
   border-radius: 8px;
+  transition: 600ms ease;
+}
+
+.carousel-item:hover img {
+  filter: blur(0.5px) brightness(0.5) grayscale(0.85);
+  transform: scale(1.025);
+}
+
+.overlay-text {
+  transition: 600ms ease;
+  text-shadow: 0px 0px 12px #fa6462;
+  text-align: center;
+  font-family: 'Raleway', serif;
+  font-size: 26px;
+  font-weight: 450;
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-item:hover .overlay-text {
+  transition: 600ms ease;
+  opacity: 1;
 }
 
 .fade-out {

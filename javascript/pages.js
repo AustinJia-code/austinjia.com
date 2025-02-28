@@ -32,22 +32,28 @@ document.addEventListener("DOMContentLoaded", function () {
       <div id="vertical-carousel" class="carousel-container">
         <div class="carousel-track">
           <div class="carousel-item">
-            <img src="/images/Lautie.png" alt="Image 1">
+            <img src="/images/Lautie.png" alt="Image 1" class = "carousel-image">
+            <span class="overlay-text">Lautie Carnival Clone</span>
           </div>
           <div class="carousel-item">
             <img src="/images/RAY/refract-alias.bmp" alt="Image 2">
+            <span class="overlay-text">Raytracer</br>Refraction Demo</span>
           </div>
           <div class="carousel-item">
             <img src="/images/Burta-Render-Square.png" alt="Image 3">
+            <span class="overlay-text">Binary Mechanical Calculator </br>Inspired by The Curta</span>
           </div>
           <div class="carousel-item">
             <img src="/images/Goose-Render-Square.jpg" alt="Image 4">
+            <span class="overlay-text">FTC Robotics</br>Team 14361, Power Play</span>
           </div>
           <div class="carousel-item">
             <img src="/images/RC/Master_V2_Square.png" alt="Image 5">
+            <span class="overlay-text">FPV RC Car</span>
           </div>
           <div class="carousel-item">
             <img src="/images/adaptive.png" alt="Image 6">
+            <span class="overlay-text">Adaptive PID</br>Resistance Map</span>
           </div>
           <!-- Add more carousel items as needed -->
         </div>
