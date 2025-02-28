@@ -244,6 +244,7 @@ main::after {
   bottom: 1.25rem;
   left: 1.25rem;
   display: flex;
+  align-items: center; /* Add this line */
   gap: 0.9375rem;
   z-index: 1000;
   margin-left: 3.125rem;
@@ -308,6 +309,10 @@ main::after {
   margin-right: 1rem;
 }
 
+.theme-toggle-label:hover {
+  background-color: var(--accent-color);
+}
+
 /* Icons inside the toggle switch */
 .theme-toggle-label i {
   position: absolute;
@@ -352,6 +357,7 @@ main::after {
   transform: translateY(1.25rem);
   transition: opacity 0.3s ease, transform 0.3s ease;
   z-index: 1001;
+  pointer-events: none;
 }
 
 /* Show Notification */
