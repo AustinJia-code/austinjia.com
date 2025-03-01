@@ -31,34 +31,67 @@ document.addEventListener("DOMContentLoaded", function () {
     content.innerHTML = `
       <div id="vertical-carousel" class="carousel-container">
         <div class="carousel-track">
-          <div class="carousel-item">
-            <img src="/images/Lautie.png" alt="Image 1" class = "carousel-image">
+          <div class="carousel-item" data-md-file="LAUTIE.md">
+            <img src="/images/Lautie.png" alt="Image 1" class="carousel-image">
             <span class="overlay-text">Lautie Carnival Clone</span>
           </div>
-          <div class="carousel-item">
+          <div class="carousel-item" data-md-file="RAY.md">
             <img src="/images/RAY/refract-alias.bmp" alt="Image 2">
             <span class="overlay-text">Raytracer</br>Refraction Demo</span>
           </div>
-          <div class="carousel-item">
-            <img src="/images/Burta-Render-Square.png" alt="Image 3">
-            <span class="overlay-text">Binary Mechanical Calculator </br>Inspired by The Curta</span>
-          </div>
-          <div class="carousel-item">
-            <img src="/images/Goose-Render-Square.jpg" alt="Image 4">
-            <span class="overlay-text">FTC Robotics</br>Team 14361, Power Play</span>
-          </div>
-          <div class="carousel-item">
-            <img src="/images/RC/Master_V2_Square.png" alt="Image 5">
+          <div class="carousel-item" data-md-file="RC.md">
+            <img src="/images/RC/Master_V2_Square.png" alt="Image 3">
             <span class="overlay-text">FPV RC Car</span>
           </div>
-          <div class="carousel-item">
-            <img src="/images/adaptive.png" alt="Image 6">
+          <div class="carousel-item" data-md-file="5DP.md">
+            <img src="/images/5DPSquare.png" alt="Image 4">
+            <span class="overlay-text">5DOF 3D Printer</br>Concept</span>
+          </div>
+          <div class="carousel-item" data-md-file="FTC.md">
+            <img src="/images/Goose-Render-Square.jpg" alt="Image 5">
+            <span class="overlay-text">FTC Robotics</br>Team 14361, Power Play</span>
+          </div>
+          <div class="carousel-item" data-md-file="PID.md">
+            <img src="/images/adaptive.png" alt="Image 6" class="carousel-image">
             <span class="overlay-text">Adaptive PID</br>Resistance Map</span>
+          </div>
+          <div class="carousel-item" data-md-file="CURTA.md">
+            <img src="/images/Burta-Render-Square.png" alt="Image 7">
+            <span class="overlay-text">Binary Mechanical Calculator </br>Inspired by The Curta</span>
           </div>
           <!-- Add more carousel items as needed -->
         </div>
       </div>
     `;
+
+    // Add event listeners to carousel items
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    carouselItems.forEach(item => {
+      item.addEventListener('click', async () => {
+        const mdFile = item.getAttribute('data-md-file');
+        const correspondingLink = document.querySelector(`.toc-link[data-md-file="${mdFile}"]`);
+
+        if (correspondingLink) {
+          // Remove active class from all links
+          tocLinks.forEach(link => link.classList.remove("active"));
+
+          // Add active class to the corresponding link
+          correspondingLink.classList.add("active");
+
+          // Load the selected project
+          await loadProject(mdFile);
+        } else {
+          // If no corresponding link is found, shake the image
+          const image = item.querySelector('img');
+          image.classList.add('shake');
+
+          // Remove the shake class after the animation ends
+          image.addEventListener('animationend', () => {
+            image.classList.remove('shake');
+          }, { once: true });
+        }
+      });
+    });
 
     // Add class to TOC for initial page styling
     toc.classList.add("initial-page");
@@ -126,7 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     await fadeOutContent(); // Fade out current content
     createCarousel(); // Load the carousel
-    content.scrollTo(0, 0) // Scroll the main content area to the top
+    content.scrollTo(0, 0); // Scroll the main content area to the top
     await fadeInContent(); // Fade in the new content
 
     tocLinks.forEach(link => link.classList.remove("active"));
@@ -168,7 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error(`Error loading ${file}:`, error);
       content.innerHTML = `<p>Error loading ${file}</p>`;
     }
-    content.scrollTo(0, 0) // Scroll the main content area to the top
+    content.scrollTo(0, 0); // Scroll the main content area to the top
     await fadeInContent(); // Fade in the new content
 
     // Remove class from TOC when Markdown page is loaded
@@ -198,10 +231,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Load the vertical carousel by default
   resetToCarousel();
-
-  // Enable the button once all content is loaded
-  if (viewProjectsButton) {
-    viewProjectsButton.disabled = false;
-    viewProjectsButton.style.opacity = "1";
-  }
 });

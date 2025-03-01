@@ -469,6 +469,10 @@ main::after {
   transform: scale(1.025);
 }
 
+.carousel-item:hover {
+  cursor: pointer;
+}
+
 .overlay-text {
   transition: 600ms ease;
   text-shadow: 0px 0px 12px #fa6462;
@@ -519,4 +523,16 @@ main::after {
 ::-webkit-scrollbar-thumb {
   background: var(--accent-color);
   border-radius: 10px;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
 }
