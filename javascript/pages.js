@@ -51,12 +51,16 @@ document.addEventListener("DOMContentLoaded", function () {
             <img src="/images/Goose-Render-Square.jpg" alt="Image 5">
             <span class="overlay-text">FTC Robotics</br>Team 14361, Power Play</span>
           </div>
+          <div class="carousel-item" data-md-file="BEZ.md">
+            <img src="/images/BEZ.png" alt="Image 6">
+            <span class="overlay-text">Bezier Visualizer</br>Concept</span>
+          </div>
           <div class="carousel-item" data-md-file="PID.md">
-            <img src="/images/adaptive.png" alt="Image 6" class="carousel-image">
+            <img src="/images/adaptive.png" alt="Image 7" class="carousel-image">
             <span class="overlay-text">Adaptive PID</br>Resistance Map</span>
           </div>
           <div class="carousel-item" data-md-file="CURTA.md">
-            <img src="/images/Burta-Render-Square.png" alt="Image 7">
+            <img src="/images/Burta-Render-Square.png" alt="Image 8">
             <span class="overlay-text">Binary Mechanical Calculator </br>Inspired by The Curta</span>
           </div>
           <!-- Add more carousel items as needed -->
