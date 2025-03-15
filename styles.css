@@ -165,7 +165,7 @@ html, body {
 .toc a {
   font-family: 'Inter', sans-serif;
   font-size: 0.85rem;
-  font-weight: 650;
+  font-weight: 550;
   text-decoration: none;
   display: block;
   padding: 0.625rem 0;
@@ -176,6 +176,8 @@ html, body {
 
 /* Hover TOC link box color change */
 .toc a:hover {
+  font-size: 1.0rem;
+  font-weight: 650;
   color: var(--highlight-color);
 }
 
@@ -183,8 +185,8 @@ html, body {
 .toc a.active {
   font-family: 'Inter', sans-serif;
   color: var(--accent-color);
-  font-size: 0.9rem;
-  font-weight: 1000;
+  font-size: 1.0rem;
+  font-weight: 650;
 }
 
 /* Content */
@@ -465,7 +467,7 @@ main::after {
 }
 
 .carousel-item:hover img {
-  filter: blur(0.5px) brightness(0.5) grayscale(0.85);
+  filter: blur(0.5px) brightness(0.4) grayscale(0.9);
   transform: scale(1.025);
 }
 
@@ -475,17 +477,18 @@ main::after {
 
 .overlay-text {
   transition: 600ms ease;
-  text-shadow: 0px 0px 12px #fa6462;
+  text-shadow: 0px 0px 12px #ecb4b3;
   text-align: center;
-  font-family: 'Raleway', serif;
+  font-family: 'Inter', sans-serif;
   font-size: 26px;
-  font-weight: 450;
+  font-stretch: expanded;
+  font-weight: 300;
   position: absolute;
   width: 100%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: white;
+  color: lightgray;
   opacity: 0;
   transition: opacity 0.3s ease;
 }

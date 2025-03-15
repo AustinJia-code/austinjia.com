@@ -1,5 +1,5 @@
 # Adaptive PID
-A self-tuning PID controller demo </br>
+A self-tuning PID controller demo. </br>
 <hr>
 
 Repository: https://github.com/AustinJia-code/Adaptive-PID

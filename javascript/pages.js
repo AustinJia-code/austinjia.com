@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
           </div>
           <div class="carousel-item" data-md-file="BEZ.md">
             <img src="/images/BEZ.png" alt="Image 6">
-            <span class="overlay-text">Bezier Visualizer</br>Concept</span>
+            <span class="overlay-text">Bezier Visualizer</span>
           </div>
           <div class="carousel-item" data-md-file="PID.md">
             <img src="/images/adaptive.png" alt="Image 7" class="carousel-image">
