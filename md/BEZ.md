@@ -9,7 +9,10 @@ Languages: C++
 Generates n-degree Bezier curves with and displays them with SFML visualization.\
 Calculations are done with De Casteljau's algorithm, which although naive and expensive, allows for the classic Bezier visualization.
 
-<center><img src="/images/BEZ.png" width="600" style="height: auto;"></center>
+<center>
+    <img src="/images/BEZ.png" width="600" 
+         style="height: auto;">
+</center>
 
 ### More on Beziers
 Bezier curves can be extended into splines by chaining them end to end. This

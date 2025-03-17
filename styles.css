@@ -165,7 +165,7 @@ html, body {
 .toc a {
   font-family: 'Inter', sans-serif;
   font-size: 0.85rem;
-  font-weight: 550;
+  font-weight: 475;
   text-decoration: none;
   display: block;
   padding: 0.625rem 0;
@@ -176,8 +176,8 @@ html, body {
 
 /* Hover TOC link box color change */
 .toc a:hover {
-  font-size: 1.0rem;
-  font-weight: 650;
+  font-size: 0.92rem;
+  font-weight: 475;
   color: var(--highlight-color);
 }
 
@@ -185,8 +185,8 @@ html, body {
 .toc a.active {
   font-family: 'Inter', sans-serif;
   color: var(--accent-color);
-  font-size: 1.0rem;
-  font-weight: 650;
+  font-size: 0.92rem;
+  font-weight: 550;
 }
 
 /* Content */
