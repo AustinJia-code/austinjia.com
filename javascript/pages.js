@@ -108,6 +108,28 @@ document.addEventListener("DOMContentLoaded", function () {
       const items = document.querySelectorAll(".carousel-item");
       items.forEach(item => {
         const clone = item.cloneNode(true);
+        // Add the same click event listener to the cloned item
+        clone.addEventListener('click', async () => {
+          const mdFile = clone.getAttribute('data-md-file');
+          const correspondingLink = document.querySelector(`.toc-link[data-md-file="${mdFile}"]`);
+
+          if (correspondingLink) {
+            // Remove active class from all links
+            tocLinks.forEach(link => link.classList.remove("active"));
+            // Add active class to the corresponding link
+            correspondingLink.classList.add("active");
+            // Load the selected project
+            await loadProject(mdFile);
+          } else {
+            // If no corresponding link is found, shake the image
+            const image = clone.querySelector('img');
+            image.classList.add('shake');
+            // Remove the shake class after the animation ends
+            image.addEventListener('animationend', () => {
+              image.classList.remove('shake');
+            }, { once: true });
+          }
+        });
         track.appendChild(clone);
       });
     }
