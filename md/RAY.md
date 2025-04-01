@@ -13,6 +13,7 @@ Languages: C++
 - Secondary rays are shot to determine shadow, occlusion, etc.
 - Super-sampled anti-aliasing
 - Vertex, normal, and material interpolation
+- Scroll past the showcase to see more of the math!
 
 ### KD-Trees
 - Over 100x speed increase
@@ -73,4 +74,5 @@ In another project, I implemented this with frame transforms. The algorithm look
 8. If X and Z and these values are within the radius, cap intersection
 9. Nearest intersection is at the smallest t-value along the world vector that hit\
 Demo:
-<center><video src="/images/RAY/interactivity.mp4" width="600" style="height: auto;"></center>
+
+<center><video src="/images/RAY/interactivity.mp4" width="600" height=auto controls></video></center>
