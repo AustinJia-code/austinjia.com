@@ -23,5 +23,4 @@ PID is perfectly fine for linear (or linearized) systems, so the map is populate
 
 In practice a properly tuned classical controller would still outperform the adaptive version here, but you can imagine a scenario with completely random or unpredictable "resistance" from external forces. 
 
-The GitHub has has been updated to more accurately compare the standard and adaptive
-controllers.
+The GitHub has been updated to more accurately compare the standard and adaptive controllers.
