@@ -1,26 +1,43 @@
 # Bezier Visualizer</br>
-N-Degree Bezier curve visualizer. </br>
+N-Degree Bezier curve visualizer and 3D Path Generation & Modelling </br>
 <hr>
 
 Repository: https://github.com/AustinJia-code/Bezier-Visualizer
  
-Languages: C++
+Languages: C++, Python
 
+# Basic Beziers
 Generates n-degree Bezier curves with and displays them with SFML visualization.\
 Calculations are done with De Casteljau's algorithm, which although naive and expensive, allows for the classic Bezier visualization.
 
 <center>
-    <img src="/images/BEZ.png" width="600" 
+    <img src="/images/BEZ.png" width="400" 
          style="height: auto;">
 </center>
 
-### More on Beziers
-Bezier curves can be extended into splines by chaining them end to end. This
-is commonly done using cubic Beziers (four total control points). Their beginning
-and end control points are called "knots", and define points that the spline must
-intersect. These are commonly used in computer graphics, animation, and vector graphics (such as fonts!).
+### Extending to 3D
+Beziers are easily extended to 3D. I used closed form cubic beziers to build a waypoint path for a drone.
+The curves form a C1 continous spline, which promises a visually smooth output.
 
-If the two control points with authority over a knot are kept colinear
-with the knot and are equal in magnitude, the line is considered a "C1" spline,
-where velocity is kept continuous and the Bezier curves smoothly transition over
-each other.
+One consideration for using Beziers as a path was node density. There is no guarantee for uniform output density when using fixed-step delta-t sampling: 
+
+<center>
+    <img src="/images/BEZ/FixedSampling.png" width="500" 
+         style="height: auto;">
+</center>
+
+Instead, I recursively built the path by sampling halfway between control points until their euclidean distance was lower than a constant δ:
+
+<center>
+    <img src="/images/BEZ/RecursiveSampling.png" width="500" 
+         style="height: auto;">
+</center>
+
+This means that the path follower will not need to exceed δ lookahead distance while actively on the path, and also reduces redundant nodes to improve search time.
+
+The following demo uses a chained PID (position -> velocity -> acceleration) to model a drone
+following this path. I included a KD-tree to optimize node-lookahead intersection time:
+<center>
+    <img src="/images/BEZ/Bezier.gif" width="500" 
+         style="height: auto;">
+</center>
