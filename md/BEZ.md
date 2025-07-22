@@ -41,3 +41,17 @@ following this path. I included a KD-tree to optimize node-lookahead intersectio
     <img src="/images/BEZ/Bezier.gif" width="500" 
          style="height: auto;">
 </center>
+
+I also added an RRT* path planner for dynamic planning. This allows the drone to follow a valid path
+between two points:
+<center>
+    <img src="/images/BEZ/RRT.gif" width="500" 
+         style="height: auto;">
+</center>
+
+This is especially useful for obstacle avoidance. If we set the original bezier spline and an
+object along its path, we can patch the spline with an RRT* path between the cut off sections:
+<center>
+    <img src="/images/BEZ/RRTPatch.gif" width="500" 
+         style="height: auto;">
+</center>
