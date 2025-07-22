@@ -52,8 +52,8 @@ document.addEventListener("DOMContentLoaded", function () {
             <span class="overlay-text">FTC Robotics</br>Team 14361, Power Play</span>
           </div>
           <div class="carousel-item" data-md-file="BEZ.md">
-            <img src="/images/BEZ.png" alt="Image 6">
-            <span class="overlay-text">Bezier Visualizer</span>
+            <img src="/images/BEZ/RecursiveSamplingPretty.png" alt="Image 6">
+            <span class="overlay-text">Pathing</span>
           </div>
           <div class="carousel-item" data-md-file="PID.md">
             <img src="/images/adaptive.png" alt="Image 7" class="carousel-image">

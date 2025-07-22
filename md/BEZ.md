@@ -1,5 +1,5 @@
-# Bezier Visualizer</br>
-N-Degree Bezier curve visualizer and 3D Path Generation & Modelling </br>
+# Pathing </br>
+3D Path Generation & Modelling </br>
 <hr>
 
 Repository: https://github.com/AustinJia-code/Bezier-Visualizer
