@@ -9,16 +9,18 @@ Computer Architecture</br>
 Operating Systems</br>
 Object-Oriented Programming</br>
 Discrete Mathematics</br>
+Gateway to Robotics</br>
+Computer Graphics</br>
+Energy Efficient Computing</br>
 
 Statistics</br>
 Linear Algebra</br>
 Calculus I, II</br>
 
 **Ongoing:**</br>
-Gateway to Robotics</br>
-Computer Graphics</br>
-Energy Efficient Computing</br>
-
+Principles of Machine Learning I</br>
+Algorithms and Complexity </br>
+Feedback Controls</br>
 
 ### <ins>Orgs</ins>
 ECLAIR\
@@ -27,6 +29,7 @@ LRA
 
 
 ### <ins>Notable Coursework</ins>
+Raytracer, *C++*\
 Basic Shell, *C*\
 PintOS implementations, *C*\
 &nbsp;&nbsp;&nbsp;- Threading\
