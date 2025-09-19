@@ -23,8 +23,11 @@ Algorithms and Complexity </br>
 Feedback Controls</br>
 
 ### <ins>Orgs</ins>
-ECLAIR\
+ECLAIR
+* Autonomous Drone Team\
 LRA
+* Vertical Active Stabilization
+* Electronics and Recovery
 </br>
 
 
