@@ -19,7 +19,7 @@ Implemented laser-dot detection with OpenCV
 
 UV coordinate of the detection are transformed from camera space to world space.
 This point is then set that to arm's IK target. I got my camera's (Logitech HD 
-Pro Webcam C920) intrinsics from [this site](https://calibdb.net/#){:target="_blank"}. After
+Pro Webcam C920) intrinsics from <a href="https://calibdb.net/#" target="_blank">this site</a>. After
 camera transformations, the detection point's world position is calculated with
 a ray-collision from the camera to a the "paper" plane projected into the world.
 

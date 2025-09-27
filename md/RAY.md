@@ -17,7 +17,7 @@ Languages: C++
 
 ### KD-Trees
 - Over 100x speed increase
-- Use [SAH](https://en.wikipedia.org/wiki/Bounding_interval_hierarchy#:~:text=Surface%20area%20heuristic%3A%20calculate%20the,be%20fulfilled%20in%20real%20life.){:target="_blank"} to build a KD-tree, splitting geometry (triangles) along axes, separating them into many nodes
+- Use <a href="https://en.wikipedia.org/wiki/Bounding_interval_hierarchy#:~:text=Surface%20area%20heuristic%3A%20calculate%20the,be%20fulfilled%20in%20real%20life." target="_blank">SAH</a> to build a KD-tree, splitting geometry (triangles) along axes, separating them into many nodes
 - As we intersect, traverse through this tree instead of intersecting with all geometry
 
 ### Showcase

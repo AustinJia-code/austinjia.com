@@ -24,7 +24,8 @@ Feedback Controls</br>
 
 ### <ins>Orgs</ins>
 ECLAIR
-* Autonomous Drone Team\
+* Autonomous Drone Team
+
 LRA
 * Vertical Active Stabilization
 * Electronics and Recovery

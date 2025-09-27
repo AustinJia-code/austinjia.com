@@ -67,7 +67,7 @@ ___
   
   I had not learned about control loops at the time of programming this, and barely knew how encoders worked. I ended up implementing a very sketchy P loop.
 
-  Repository: [https://github.com/AustinJia-code/14361-Off-Season](https://github.com/AustinJia-code/14361-Off-Season){:target="_blank"} 
+  Repository: <a href="https://github.com/AustinJia-code/14361-Off-Season" target="_blank">https://github.com/AustinJia-code/14361-Off-Season</a> 
 </details>
 </br>
 <video src="/images/SwerveVid.mp4" controls="controls" height="600"></video>

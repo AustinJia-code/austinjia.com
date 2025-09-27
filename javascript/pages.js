@@ -19,6 +19,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+  // Function to update active tab highlighting
+  function updateActiveTab(file) {
+    // Remove active class from all links
+    tocLinks.forEach(link => link.classList.remove("active"));
+    
+    // Find and activate the correct tab
+    const activeLink = document.querySelector(`[data-md-file="${file}"]`);
+    if (activeLink) {
+      activeLink.classList.add("active");
+    }
+  }
+
   // Function to create the default content area
   function createDefaultContent() {
     content.innerHTML = `
@@ -29,6 +41,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Add class to TOC for initial page styling
     toc.classList.add("initial-page");
+    
+    // Remove active class from all links when showing default content
+    tocLinks.forEach(link => link.classList.remove("active"));
   }
 
   // Function to reset to the default content
@@ -56,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
       content.scrollTo(0, 0);
     }
 
-    tocLinks.forEach(link => link.classList.remove("active"));
+    // Clear active tab highlighting (handled in createDefaultContent)
     toc.classList.add("initial-page"); // Add class for initial page styling
   }
 
@@ -65,6 +80,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (currentPage === file && !forceReload) return; // Don't fade if the same page is loaded
     currentPage = file;
     lastHoveredPage = file;
+
+    // Update active tab immediately to prevent mismatch
+    updateActiveTab(file);
 
     // Cancel any existing request
     if (currentController) {
@@ -155,6 +173,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Remove class from TOC when Markdown page is loaded
         toc.classList.remove("initial-page");
+        
+        // Ensure active tab is properly synchronized
+        updateActiveTab(file);
       }
     } catch (error) {
       // Only show error if this wasn't an aborted request
@@ -193,18 +214,17 @@ document.addEventListener("DOMContentLoaded", function () {
           clearTimeout(debounceTimeout);
         }
         
-        // Remove active class from all links
-        tocLinks.forEach(link => link.classList.remove("active"));
-        // Add active class to the hovered link
-        link.classList.add("active");
+        // Update active tab highlighting immediately
+        updateActiveTab(file);
         
-        // Debounce the loading to prevent rapid requests
+        // Start loading immediately for better responsiveness
+        // But still debounce to prevent excessive requests
         debounceTimeout = setTimeout(async () => {
           // Double-check we're still hovering over this link
           if (isHovering && link.classList.contains("active")) {
             await loadProject(file);
           }
-        }, 50); // 50ms debounce delay
+        }, 10); // Very short debounce delay for responsiveness
       });
       
       link.addEventListener('mouseleave', async () => {
@@ -220,6 +240,13 @@ document.addEventListener("DOMContentLoaded", function () {
         window.globalHoverTimeout = setTimeout(async () => {
           // Only return to last hovered if not hovering over any TOC item
           if (!isHovering) {
+            // If we're currently showing this tab's content, keep it highlighted
+            if (currentPage === file) {
+              // Keep the current tab highlighted since content is loaded
+              return;
+            }
+            
+            // Otherwise return to the last hovered page
             if (lastHoveredPage === "default") {
               await resetToDefault();
             } else {
@@ -229,7 +256,7 @@ document.addEventListener("DOMContentLoaded", function () {
               }
             }
           }
-        }, 200);
+        }, 150); // Slightly reduced delay for better responsiveness
       });
     });
     
@@ -247,6 +274,15 @@ document.addEventListener("DOMContentLoaded", function () {
         
         // Add a delay before returning to last hovered page
         window.globalHoverTimeout = setTimeout(async () => {
+          // If we're currently showing content that matches a tab, keep it highlighted
+          if (currentPage && currentPage !== "default") {
+            const currentLink = document.querySelector(`[data-md-file="${currentPage}"]`);
+            if (currentLink && currentLink.classList.contains("active")) {
+              // Keep current tab highlighted since content is loaded
+              return;
+            }
+          }
+          
           if (lastHoveredPage === "default") {
             await resetToDefault();
           } else {
@@ -255,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
               await loadProject(lastHoveredPage);
             }
           }
-        }, 200);
+        }, 150); // Consistent delay
       });
     }
   }
