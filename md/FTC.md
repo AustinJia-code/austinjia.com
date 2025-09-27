@@ -6,7 +6,7 @@ Led design, manufacturing, and programming of 18in<sup>3</sup> robot.
 <center><iframe src="https://myk121955.autodesk360.com/shares/public/SHd38bfQT1fb47330c99fbb0397123948b27?mode=embed" width="640" height="480" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"  frameborder="0"></iframe></center>
 
 ## Software
-Repository: https://github.com/AustinJia-code/14361-Worlds
+Repository: [https://github.com/AustinJia-code/14361-Worlds](https://github.com/AustinJia-code/14361-Worlds){:target="_blank"}
 
 Languages: Java
 ### Autonomous
@@ -44,9 +44,9 @@ Languages: Java
 * GEMS League Innovate Award
 
 ## More Media
-Additional Demos: [Slides](https://docs.google.com/presentation/d/1dTwO7PWyXhxN_TuxE1vDzKqWSC01g5XIa0AgGqSyuTI/edit#slide=id.g221d12c2b9d_3_22) </br>
-Reveal Video: [YouTube](https://www.youtube.com/watch?v=s8i4yNfq5Vc) </br>
-Behind the Bot: [YouTube](https://www.youtube.com/watch?v=NnrN0CFJuCk) </br>
-Team Portfolio: [Drive](https://drive.google.com/file/d/1YEnrqd4HQ3ZwJdOLofbUDQQAA02ZM7qT/view?usp=sharing) </br>
-Control Award Submission: [Drive](https://drive.google.com/file/d/18GLa6WcWBZWruJJtiRe8RPb1HwOt09JV/view?usp=sharing) </br>
+Additional Demos: [Slides](https://docs.google.com/presentation/d/1dTwO7PWyXhxN_TuxE1vDzKqWSC01g5XIa0AgGqSyuTI/edit#slide=id.g221d12c2b9d_3_22){:target="_blank"} </br>
+Reveal Video: [YouTube](https://www.youtube.com/watch?v=s8i4yNfq5Vc){:target="_blank"} </br>
+Behind the Bot: [YouTube](https://www.youtube.com/watch?v=NnrN0CFJuCk){:target="_blank"} </br>
+Team Portfolio: [Drive](https://drive.google.com/file/d/1YEnrqd4HQ3ZwJdOLofbUDQQAA02ZM7qT/view?usp=sharing){:target="_blank"} </br>
+Control Award Submission: [Drive](https://drive.google.com/file/d/18GLa6WcWBZWruJJtiRe8RPb1HwOt09JV/view?usp=sharing){:target="_blank"} </br>
 </br>

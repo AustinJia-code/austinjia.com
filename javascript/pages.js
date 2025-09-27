@@ -9,6 +9,12 @@ document.addEventListener("DOMContentLoaded", function () {
   let currentPage = null; // Track the current active page
   let lastHoveredPage = "default"; // Track the last hovered page
   let isHovering = false; // Track if currently hovering over a TOC item
+  
+  // Performance optimizations
+  let contentCache = new Map(); // Cache for loaded content
+  let currentController = null; // AbortController for current request
+  let loadingSequence = 0; // Track loading sequence to ignore stale requests
+  let debounceTimeout = null; // Debounce timer
 
 
 
@@ -54,11 +60,36 @@ document.addEventListener("DOMContentLoaded", function () {
     toc.classList.add("initial-page"); // Add class for initial page styling
   }
 
-  // Function to load Markdown content
+  // Function to load Markdown content with optimizations
   async function loadProject(file, forceReload = false) {
     if (currentPage === file && !forceReload) return; // Don't fade if the same page is loaded
     currentPage = file;
     lastHoveredPage = file;
+
+    // Cancel any existing request
+    if (currentController) {
+      currentController.abort();
+    }
+
+    // Check cache first (unless force reload)
+    if (!forceReload && contentCache.has(file)) {
+      const cachedContent = contentCache.get(file);
+      const shouldFade = content.innerHTML.trim() === '';
+      
+      if (shouldFade) {
+        content.style.opacity = '0';
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      
+      content.innerHTML = cachedContent;
+      content.scrollTo(0, 0);
+      toc.classList.remove("initial-page");
+      
+      if (shouldFade) {
+        content.style.opacity = '1';
+      }
+      return;
+    }
 
     // Only fade if we're actually changing content
     const shouldFade = forceReload || content.innerHTML.trim() === '';
@@ -71,18 +102,31 @@ document.addEventListener("DOMContentLoaded", function () {
       await new Promise(resolve => setTimeout(resolve, 100));
     }
 
+    // Create new abort controller for this request
+    currentController = new AbortController();
+    const currentSequence = ++loadingSequence; // Increment sequence number
+
     try {
       carouselActive = false;
-      const response = await fetch('/md/' + file); // Adjust the path as needed
+      const response = await fetch('/md/' + file, {
+        signal: currentController.signal
+      });
+      
+      // Check if this is still the most recent request
+      if (currentSequence !== loadingSequence) {
+        return; // Ignore stale requests
+      }
+      
       const text = await response.text();
+      let processedContent;
 
       // Check file extension
       if (file.endsWith('.md')) {
         // Parse Markdown
         const html = marked.parse(text);
-        content.innerHTML = `<section class="section">${html}</section>`;
+        processedContent = `<section class="section">${html}</section>`;
       } else if (file.endsWith('.html')) {
-        content.innerHTML = text;
+        processedContent = text;
 
         // Execute any <script> tags inside the loaded HTML
         content.querySelectorAll("script").forEach((oldScript) => {
@@ -93,22 +137,41 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       } else {
         console.error(`Unsupported file type: ${file}`);
-        content.innerHTML = `<p>Unsupported file type: ${file}</p>`;
+        processedContent = `<p>Unsupported file type: ${file}</p>`;
+      }
+
+      // Cache the processed content
+      contentCache.set(file, processedContent);
+      
+      // Double-check this is still the most recent request before updating DOM
+      if (currentSequence === loadingSequence) {
+        content.innerHTML = processedContent;
+        content.scrollTo(0, 0); // Scroll the main content area to the top
+        
+        if (shouldFade) {
+          // Fade in the new content
+          content.style.opacity = '1';
+        }
+
+        // Remove class from TOC when Markdown page is loaded
+        toc.classList.remove("initial-page");
       }
     } catch (error) {
-      console.error(`Error loading ${file}:`, error);
-      content.innerHTML = `<p>Error loading ${file}</p>`;
+      // Only show error if this wasn't an aborted request
+      if (!currentController.signal.aborted && currentSequence === loadingSequence) {
+        console.error(`Error loading ${file}:`, error);
+        content.innerHTML = `<p>Error loading ${file}</p>`;
+        
+        if (shouldFade) {
+          content.style.opacity = '1';
+        }
+      }
+    } finally {
+      // Clean up controller if this was the current request
+      if (currentSequence === loadingSequence) {
+        currentController = null;
+      }
     }
-    
-    content.scrollTo(0, 0); // Scroll the main content area to the top
-    
-    if (shouldFade) {
-      // Fade in the new content
-      content.style.opacity = '1';
-    }
-
-    // Remove class from TOC when Markdown page is loaded
-    toc.classList.remove("initial-page");
   }
 
   // Add hover functionality to TOC links
@@ -125,17 +188,34 @@ document.addEventListener("DOMContentLoaded", function () {
           window.globalHoverTimeout = null;
         }
         
+        // Clear any existing debounce timeout
+        if (debounceTimeout) {
+          clearTimeout(debounceTimeout);
+        }
+        
         // Remove active class from all links
         tocLinks.forEach(link => link.classList.remove("active"));
         // Add active class to the hovered link
         link.classList.add("active");
         
-        // Load the markdown content on hover
-        await loadProject(file);
+        // Debounce the loading to prevent rapid requests
+        debounceTimeout = setTimeout(async () => {
+          // Double-check we're still hovering over this link
+          if (isHovering && link.classList.contains("active")) {
+            await loadProject(file);
+          }
+        }, 50); // 50ms debounce delay
       });
       
       link.addEventListener('mouseleave', async () => {
         isHovering = false;
+        
+        // Clear any pending debounce timeout
+        if (debounceTimeout) {
+          clearTimeout(debounceTimeout);
+          debounceTimeout = null;
+        }
+        
         // Add a delay before returning to last hovered page
         window.globalHoverTimeout = setTimeout(async () => {
           // Only return to last hovered if not hovering over any TOC item
@@ -158,6 +238,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (tocContainer) {
       tocContainer.addEventListener('mouseleave', async () => {
         isHovering = false;
+        
+        // Clear any pending debounce timeout
+        if (debounceTimeout) {
+          clearTimeout(debounceTimeout);
+          debounceTimeout = null;
+        }
+        
         // Add a delay before returning to last hovered page
         window.globalHoverTimeout = setTimeout(async () => {
           if (lastHoveredPage === "default") {
@@ -181,6 +268,12 @@ document.addEventListener("DOMContentLoaded", function () {
       window.globalHoverTimeout = null;
     }
     
+    // Clear any pending debounce timeout
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout);
+      debounceTimeout = null;
+    }
+    
     lastHoveredPage = "default";
     resetToDefault();
   });
@@ -189,6 +282,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.globalHoverTimeout) {
       clearTimeout(window.globalHoverTimeout);
       window.globalHoverTimeout = null;
+    }
+    
+    // Clear any pending debounce timeout
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout);
+      debounceTimeout = null;
     }
     
     lastHoveredPage = "default";

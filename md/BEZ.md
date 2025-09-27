@@ -2,7 +2,7 @@
 3D Path Generation & Modelling </br>
 <hr>
 
-Repository: https://github.com/AustinJia-code/Bezier-Visualizer
+Repository: [https://github.com/AustinJia-code/Bezier-Visualizer](https://github.com/AustinJia-code/Bezier-Visualizer){:target="_blank"}
  
 Languages: C++, Python
 
