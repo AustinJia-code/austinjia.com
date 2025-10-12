@@ -6,8 +6,6 @@ Repository: Private
  
 Languages: Python
 
-Programmed for a bonus assignment in RBT350 Gateway to Robotics
-
 <center><video src="images/RBT/Bonus.mp4" width="600" height=auto controls></video></center>
 
 ### Vision
@@ -29,6 +27,11 @@ clamping so points are evaluated in their nearest reachable position. Points
 outside the reachable sphere have their magnitude shrunk, while points in the 
 center deadzone have their magnitude grown. Also implemented is are some 
 condition number checks to minimize seizures at singularities.
+
+Not demoed is collision avoidant path planning. By using an A* search on the
+arm's configuration space it becomes very simple to ensure the arm never
+(intentionally) collides with itself when trying to move between two 
+end-effector targets.
 
 ### Playback
 To handle playback, the arm's joint positions are stored every 50ms. When 
