@@ -33,6 +33,7 @@ LRA
 
 
 ### <ins>Notable Coursework</ins>
+Portal Recreation, *TypeScript*\
 Raytracer, *C++*\
 Basic Shell, *C*\
 PintOS implementations, *C*\
@@ -41,5 +42,5 @@ PintOS implementations, *C*\
 &nbsp;&nbsp;&nbsp;- File Systems\
 Accelerated Raytracer, *C++*\
 Allocators, *C and C++*\
-Pipeline Emulator, *C*\
+CPU Pipeline Emulator, *C*\
 Huffman En/Decoder, *Java*
