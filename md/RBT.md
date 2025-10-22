@@ -25,10 +25,10 @@ a ray-collision from the camera to a the "paper" plane projected into the world.
 IK is done through numerical methods (iterative Jacobian). I added workspace
 clamping so points are evaluated in their nearest reachable position. Points
 outside the reachable sphere have their magnitude shrunk, while points in the 
-center deadzone have their magnitude grown. Also implemented is are some 
+center deadzone have their magnitude grown. Also implemented are a handful of 
 condition number checks to minimize seizures at singularities.
 
-Not demoed is collision avoidant path planning. By using an A* search on the
+Not demo-ed is collision avoidant path planning. By using an A* search on the
 arm's configuration space it becomes very simple to ensure the arm never
 (intentionally) collides with itself when trying to move between two 
 end-effector targets.
