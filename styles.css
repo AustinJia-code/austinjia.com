@@ -112,6 +112,19 @@ html, body {
   color: var(--background-color);
 }
 
+/* Rounded corners for images and videos */
+img, video {
+  border-radius: 0.5rem;
+}
+
+/* Ensure inline images also get rounded corners */
+.section img,
+.section video,
+main img,
+main video {
+  border-radius: 0.5rem;
+}
+
 /* Mobile Content */
 #mobile-content {
   display: flex;
