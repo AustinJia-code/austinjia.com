@@ -3,38 +3,34 @@ document.addEventListener("DOMContentLoaded", function () {
   const root = document.documentElement;
   const body = document.body;
 
-  // Check for saved theme in localStorage
+  // Get saved theme or default to light
   const savedTheme = localStorage.getItem("theme");
-  if (savedTheme) {
-    root.setAttribute("data-theme", savedTheme);
-    body.setAttribute("data-theme", savedTheme);
-    if (savedTheme === "light") {
+  const currentTheme = savedTheme || "light";
+
+  // Apply theme
+  applyTheme(currentTheme);
+
+  // Update toggle state
+  themeToggle.checked = currentTheme === "light";
+
+  // Handle toggle change
+  themeToggle.addEventListener("change", () => {
+    const newTheme = themeToggle.checked ? "light" : "dark";
+    applyTheme(newTheme);
+    localStorage.setItem("theme", newTheme);
+  });
+
+  // Helper function to apply theme styles
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    body.setAttribute("data-theme", theme);
+
+    if (theme === "light") {
       root.classList.add("light-theme");
       body.classList.add("light-theme");
-      themeToggle.checked = true; // Set the toggle to light mode
     } else {
       root.classList.remove("light-theme");
       body.classList.remove("light-theme");
     }
   }
-
-  // Toggle theme on switch click
-  themeToggle.addEventListener("change", () => {
-    const newTheme = themeToggle.checked ? "light" : "dark";
-    
-    // Update data attributes
-    root.setAttribute("data-theme", newTheme);
-    body.setAttribute("data-theme", newTheme);
-    
-    // Update CSS classes
-    if (newTheme === "light") {
-      root.classList.add("light-theme");
-      body.classList.add("light-theme");
-    } else {
-      root.classList.remove("light-theme");
-      body.classList.remove("light-theme");
-    }
-    
-    localStorage.setItem("theme", newTheme); // Save theme preference
-  });
 });

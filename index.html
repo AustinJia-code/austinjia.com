@@ -1,5 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+  
+<head>
+  <script>
+    // Run immediately before styles load
+    (function() {
+      const savedTheme = localStorage.getItem("theme") || "light";
+      if (savedTheme === "light") {
+        document.documentElement.classList.add("light-theme");
+        document.documentElement.setAttribute("data-theme", "light");
+      } else {
+        document.documentElement.classList.remove("light-theme");
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
 
 <head>
     <meta charset="UTF-8">
