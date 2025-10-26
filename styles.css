@@ -1,11 +1,11 @@
 /* Default (Dark Mode) */
 :root {
-  --background-color: #100c0c;
-  --text-color: #ffffff;
+  --background-color: #00000090;
+  --text-color: #ffffffc6;
   --highlight-color: #929292;
   --accent-color: #c25553;
   --accent2-color: #a94442b2;
-  --accent3-color: #ebebeb;
+  --accent3-color: #ffffff;
   --sun-color: #fffb00b2;
   /* Link colors for dark mode */
   /* Gradient colors for dark mode */
@@ -31,7 +31,7 @@ body[data-theme="light"],
 .light-theme {
   --background-color: #ffffff;
   --text-color: #100c0c;
-  --highlight-color: #838383;
+  --highlight-color: #5a5a5a;
   --accent-color: #d46b6a;
   --accent2-color: #a94442b2;
   --accent3-color: #2c2c2c;
@@ -80,6 +80,7 @@ body, main {
 /* TOC specific transitions */
 .toc {
   transition: background-color 0.3s ease, color 0.3s ease;
+  box-sizing: border-box;
 }
 
 .toc-title, .toc-subtitle {
@@ -215,7 +216,7 @@ main video {
   position: fixed;
   top: 0;
   left: 0;
-  width: 20rem;
+  width: 25rem;
   height: 100%;
   background-color: var(--background-color);
   padding: 1.875rem;
@@ -229,7 +230,7 @@ main video {
 .toc-title {
   font-family: "Newsreader", serif;
   font-size: 3.75rem;
-  font-weight: 300;
+  font-weight: 350;
   padding: 0;
   margin-top: 2rem;
   margin-bottom: 0;
@@ -240,7 +241,7 @@ main video {
 .toc-subtitle {
   font-family: "Raleway", serif;
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: 350;
   padding: 0;
   margin-top: 0.625rem;
   margin-bottom: 0.625rem;
@@ -254,7 +255,7 @@ main video {
 
 .toc-header:hover .toc-title {
   color: var(--highlight-color);
-  font-weight: 250;
+  font-weight: 325;
   cursor: pointer;
 }
 
@@ -317,7 +318,7 @@ main video {
 /* Content */
 main {
   height: 100vh;
-  margin-left: 20rem;
+  margin-left: 25rem;
   padding: 1.875rem;
   padding-top: 0rem;
   flex-grow: 1;
@@ -366,6 +367,7 @@ main::after {
   margin-top: 4rem;
   line-height: 150%;
   box-sizing: border-box;
+  margin-left: -5rem;
 }
 
 /* Social Links Container */
@@ -447,12 +449,19 @@ main::after {
   background-color: var(--accent-color);
 }
 
-/* Icons inside the toggle switch */
+/* Default: dark mode */
 .theme-toggle-label i {
   position: absolute;
   font-size: 1rem;
-  color: var(--background-color);
+  color: #100c0c; /* dark mode icon color (almost black) */
   transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Light mode */
+:root[data-theme="light"] .theme-toggle-label i,
+body[data-theme="light"] .theme-toggle-label i,
+.light-theme .theme-toggle-label i {
+  color: #e5e5e5; /* light mode icon color (dark gray) */
 }
 
 /* Moon icon (dark mode) */
@@ -537,8 +546,6 @@ main::after {
   line-height: 1.6;
   transition: color 0.3s ease;
 }
-
-
 
 /** SCROLL BAR **/
 /* Width */
