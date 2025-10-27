@@ -1,11 +1,11 @@
 /* Default (Dark Mode) */
 :root {
   --background-color: #00000090;
-  --text-color: #ffffffc6;
+  --text-color: #fffff0;
   --highlight-color: #929292;
   --accent-color: #c25553;
   --accent2-color: #a94442b2;
-  --accent3-color: #ffffff;
+  --accent3-color: #fffff0;
   --sun-color: #fffb00b2;
   /* Link colors for dark mode */
   /* Gradient colors for dark mode */
