@@ -9,6 +9,6 @@ Languages: C++
 <center><img src="/images/DEP/raw_left.jpg" width="320" style="height: auto;">   <img src="/images/DEP/disparity_color.jpg" width="320" style="height: auto;"></center>
 
 ### Motivation
-As a part of my ongoing autonomous drone project, I am working on depth mapping for obstacle avoidance and tracking.
+As a part of my ongoing autonomous drone project, I am working on depth mapping for obstacle avoidance and tracking with a homebrew stereo setup (no COTS depth camera such as RealSense or OAK-D).
 
 More info coming soon.
