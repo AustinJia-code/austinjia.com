@@ -41,3 +41,7 @@ Poor Fred is lost in the sauce! However, we can definitely reduce some of the cl
 
 Fred says "Boo!":
 <center><img src="/images/DEP/pumpkin.gif" width="500" style="height: auto;"></center>
+
+### Future Work
+* Fix the camera quality
+* Improve block-matching to work on plain surfaces
