@@ -144,9 +144,9 @@ main video {
 }
 
 .mobile-title {
-  font-family: "Raleway", serif;
+  font-family: "Newsreader", serif;
   font-size: 4rem;
-  font-weight: 200;
+  font-weight: 400;
   margin: 0 0 0.5rem 0;
   color: var(--text-color);
 }
