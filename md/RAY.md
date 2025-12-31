@@ -1,10 +1,10 @@
 # Raytracer
-Whitted-style raytracer with Phong interpolation, cubemapping, textures, and kd-trees.</br>
+A whitted-style raytracer with Phong interpolation, cubemapping and textures.
+
+***Repository**: Private*
+
+***Language**: C++*
 <hr>
-
-Repository: Private
-
-Languages: C++
 
 ### General
 - Rays are shot through each screen pixel and intersected with geometry in the scene
@@ -13,6 +13,7 @@ Languages: C++
 - Secondary rays are shot to determine shadow, occlusion, etc.
 - Super-sampled anti-aliasing
 - Vertex, normal, and material interpolation
+- Multithreaded and spatially optimized
 - Scroll past the showcase to see more of the math!
 
 ### KD-Trees
@@ -21,24 +22,24 @@ Languages: C++
 - As we intersect, traverse through this tree instead of intersecting with all geometry
 
 ### Showcase
-#### OBJ Log
 <center><img src="/images/RAY/log.bmp" width="600" style="height: auto;"></center>
+<center><i>OBJ Log</i></center></br>
 
-#### Dragon - 10000 faces, 5 recursive calls - 180s raw, 0.3s with multithreading and KD-trees
 <center><img src="/images/RAY/dragon.bmp" width="600" style="height: auto;"></center>
+<center><i>Dragon - 10000 faces, 5 recursive calls - 180s raw, 0.3s optimized</i></center></br>
 
-#### Trimesh scene (debugging world view on left) - soft shadows
 <center><img src="/images/RAY/easy3a.bmp" width="600" style="height: auto;"></center>
+<center><i>Trimesh scene (debugging world view on left) - soft shadows</i></center></br>
 
-#### Refraction Circle - Without/With Anti-Aliasing
 <center>
 <img src="/images/RAY/ray-alias.jpg" width="600" style="height: auto;">
 </center>
+<center><i>Refraction Circle - Without/With Anti-Aliasing</i></center></br>
 
 ### Intersection Math
 Triangle intersections were performed with plane calculations:
 1. Ray intersections with a plane is given by the formula:\
-   t = - (N⋅P + d) / (N⋅d)\
+   t = - (N · P + d) / (N · d)$\
    This determines the ratio between the plane normal and ray direction, and returns the ray's time of flight at intersection.\
    If the plane normal and ray direction are equal, then the denominator will result in 0 indicating no intersection or infinite intersections (which we disregard for simplicity)
 2. Get the intersection point using t

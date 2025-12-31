@@ -12,15 +12,18 @@ Discrete Mathematics</br>
 Gateway to Robotics</br>
 Computer Graphics</br>
 Energy Efficient Computing</br>
+Principles of Machine Learning I</br>
+Algorithms and Complexity </br>
+Feedback Controls</br>
 
 Statistics</br>
 Linear Algebra</br>
 Calculus I, II</br>
 
 **Ongoing:**</br>
-Principles of Machine Learning I</br>
-Algorithms and Complexity </br>
-Feedback Controls</br>
+Wireless Networks
+Autonomous Planning for Robots
+Robot Mechanism Design
 
 ### <ins>Orgs</ins>
 ECLAIR
@@ -34,13 +37,11 @@ LRA
 
 ### <ins>Notable Coursework</ins>
 Portal Recreation, *TypeScript*\
-Raytracer, *C++*\
 Basic Shell, *C*\
 PintOS implementations, *C*\
 &nbsp;&nbsp;&nbsp;- Threading\
 &nbsp;&nbsp;&nbsp;- Virtual Memory\
 &nbsp;&nbsp;&nbsp;- File Systems\
-Accelerated Raytracer, *C++*\
 Allocators, *C and C++*\
 CPU Pipeline Emulator, *C*\
 Huffman En/Decoder, *Java*

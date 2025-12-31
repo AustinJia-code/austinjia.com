@@ -1,11 +1,12 @@
 # Pupper Arm
-Point-tracking 3dof servo arm </br>
+A vision-guided servo arm.
+
+***Repository**: Private*
+ 
+***Language**: Python*
 <hr>
 
-Repository: Private
- 
-Languages: Python
-
+### Demo
 <center><video src="images/RBT/Bonus.mp4" width="600" height=auto controls></video></center>
 
 ### Vision

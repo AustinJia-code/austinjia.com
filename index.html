@@ -6,12 +6,21 @@
     // Run immediately before styles load
     (function() {
       const savedTheme = localStorage.getItem("theme") || "light";
+      // Create favicon link
+      const favicon = document.createElement("link");
+      favicon.id = "favicon";
+      favicon.rel = "icon";
+      favicon.type = "image/png";
+      document.head.appendChild(favicon);
+      
       if (savedTheme === "light") {
         document.documentElement.classList.add("light-theme");
         document.documentElement.setAttribute("data-theme", "light");
+        favicon.href = "favicon-light.png";
       } else {
         document.documentElement.classList.remove("light-theme");
         document.documentElement.setAttribute("data-theme", "dark");
+        favicon.href = "favicon-dark.png";
       }
     })();
   </script>
@@ -46,6 +55,7 @@
           <h2 id="menu-button2" class="toc-subtitle">CS & Robotics Student at UT</h2>
         </div> 
         <ul id="toc-list">
+          <li><a href="#timeseries-db" class="toc-link" data-md-file="TSDB.md">Timeseries DB</a></li>
           <li><a href="#yield-regression" class="toc-link" data-md-file="MLK.md">Milk Regression</a></li>
           <li><a href="#depth-map" class="toc-link" data-md-file="DEP.md">Depth Map</a></li>
           <li><a href="#rag-rank" class="toc-link" data-md-file="RAG.md">RAGRank</a></li>

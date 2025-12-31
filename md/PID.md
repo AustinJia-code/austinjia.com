@@ -1,15 +1,17 @@
 # Adaptive PID
-A self-tuning PID controller demo. </br>
+A self-tuning PID controller.
+
+***Repository**: <a href="https://github.com/AustinJia-code/Adaptive-PID" target="_blank">https://github.com/AustinJia-code/Adaptive-PID</a>*
+ 
+***Language**: Python*
 <hr>
 
-Repository: <a href="https://github.com/AustinJia-code/Adaptive-PID" target="_blank">https://github.com/AustinJia-code/Adaptive-PID</a>
- 
-Languages: Python
-
+### About
 A project to explore Python.
 Uses matplotlib to display a comparison between a traditional PID controller and a self-tuning PID controller.
 The user selects "target" points on the map, and the controllers attempt to move to them.
 
+### Demo
 Adaptive controller in blue:
 
 <center><video src="images/PID/PID.mp4" width="600" height=auto controls></video></center>

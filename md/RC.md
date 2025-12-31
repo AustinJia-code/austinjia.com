@@ -1,18 +1,21 @@
 # FPV RC Car
-Group project with some friends from the Carother's residence hall basement. </br>
+Group project with some friends from the Carother's residence hall basement.
+
+***Unity Repository**: <a href="https://github.com/Basement-Builders-Club/RC-VR-Application" target="_blank">https://github.com/Basement-Builders-Club/RC-VR-Application</a>*
+
+***Microcontroller Repository**: <a href="https://github.com/Basement-Builders-Club/RC-Radxa" target="_blank">https://github.com/Basement-Builders-Club/RC-Radxa</a>*
+
+***Languages**: C, C#*
 <hr>
 
-# Software
-Unity Repository: <a href="https://github.com/Basement-Builders-Club/RC-VR-Application" target="_blank">https://github.com/Basement-Builders-Club/RC-VR-Application</a>
-Microcontroller Repository: <a href="https://github.com/Basement-Builders-Club/RC-Radxa" target="_blank">https://github.com/Basement-Builders-Club/RC-Radxa</a>
-Languages: C, C#
+### Demo
+<center><iframe src="https://utexas3541.autodesk360.com/shares/public/SH30dd5QT870c25f12fc660fc0d44467380f?mode=embed" width="600" height="600" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"  frameborder="0"></iframe></center>
 
-## Goals
+### Software
 * Control an RC car using inputs from Unity3D
 * View live camera feed from said car in Unity3D
 * Low latency and intuitive control
 
-## Tools
 ### Unity3D
 Physics were done using <a href="https://github.com/ExtendRealityLtd/Tilia.Interactions.Controllables.Unity/tree/master" target="_blank">Tilia</a> controllables and <a href="https://github.com/ExtendRealityLtd/VRTK" target="_blank">VRTK</a>. Wheel model by Anish Agarwal.
 
@@ -36,16 +39,12 @@ Radxa-Zero
 <hr>
 </br>
 
-# Hardware
+### Hardware
 Files: <a href="https://github.com/Basement-Builders-Club/RC-Mechanical" target="_blank">https://github.com/Basement-Builders-Club/RC-Mechanical</a>
-<center><iframe src="https://utexas3541.autodesk360.com/shares/public/SH30dd5QT870c25f12fc660fc0d44467380f?mode=embed" width="600" height="600" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"  frameborder="0"></iframe></center>
-
-## Goals
 * The car should be small to manage 3D printability
 * It should contain as many mechanisms found in actual cars as possible
 * Minimize usage of COTS components where custom pieces would be more interesting to design
 
-## Mechanisms
 ### Ackermann Steering Geometry
 Approximation via <a href="https://en.wikipedia.org/wiki/Ackermann_steering_geometry" target="_blank">Wikipedia</a>.</br>
 Allows the front wheels to follow their appropriate turn radius, rather than a fixed and equal angle.

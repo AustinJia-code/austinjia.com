@@ -1,12 +1,12 @@
 # Pathing </br>
-3D Path Generation & Modelling </br>
+3D search, path generation, and modelling.
+
+***Repository**: <a href="https://github.com/AustinJia-code/Bezier-Visualizer" target="_blank">https://github.com/AustinJia-code/Bezier-Visualizer</a>*
+ 
+***Languages**: C++, Python*
 <hr>
 
-Repository: <a href="https://github.com/AustinJia-code/Bezier-Visualizer" target="_blank">https://github.com/AustinJia-code/Bezier-Visualizer</a>
- 
-Languages: C++, Python
-
-# Basic Beziers
+### Basic Beziers
 Generates n-degree Bezier curves with and displays them with SFML visualization.\
 Calculations are done with De Casteljau's algorithm, which although naive and expensive, allows for the classic Bezier visualization.
 

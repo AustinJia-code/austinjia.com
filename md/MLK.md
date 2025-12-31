@@ -1,13 +1,14 @@
 # Milk Yield Regression</br>
-Final project for Principles of Machine Learning, where my group had the
-lowest RMSE on milk yield predictions out of 52 competing teams. </br>
-<hr>
-Kaggle: <a href="https://www.kaggle.com/competitions/fall-2025-ml-course-project/leaderboard" target="_blank">https://www.kaggle.com/competitions/fall-2025-ml-course-project/leaderboard</a>
-Repository: <a href="https://github.com/AustinJia-code/Yield-Regression" target="_blank">https://github.com/AustinJia-code/Yield-Regression</a>
+Final project for CS363M Principles of Machine Learning, placing 1st of 52. </br>
 
-Languages: Python
+***Kaggle**: <a href="https://www.kaggle.com/competitions/fall-2025-ml-course-project/leaderboard" target="_blank">https://www.kaggle.com/competitions/fall-2025-ml-course-project/leaderboard</a>*
+
+***Repository**: <a href="https://github.com/AustinJia-code/Yield-Regression" target="_blank">https://github.com/AustinJia-code/Yield-Regression</a>*
+
+***Language**: Python*
 <hr>
 
+### About
 All teams were given tabular data (~200k rows) with various data on cows and their
 milk yields. The goal was to predict the milk yield of a separate dataset and
 minimize the RMSE.
@@ -26,7 +27,7 @@ SEED = int ("".join (str (ord (c)) for c in
                       so much milk -> """       )) % (2 ** 32)
 ```
 
-## Feature Engineering
+### Feature Engineering
 We were limited to modelling techniques taught in class, so the most important 
 effort that set our group apart was feature engineering. We evaluated all features
 on correlation with the label, checked for irregularities (noise, outliers, etc.),
@@ -71,7 +72,7 @@ need to worry about things like this, so it would be interesting to see what
 patterns could be extracted by ensembling further with varied model types. We did
 not have time to try that out.
 
-## Modeling Approach
+### Modeling Approach
 Brief Summary:
 * Tried Random Forest to moderate success, then switched to Neural Net (NN)
 * A NN is trained on each of five folds, then a final NN is trained on all the data with the largest max iteration count amongst the five folds

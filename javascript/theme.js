@@ -28,9 +28,19 @@ document.addEventListener("DOMContentLoaded", function () {
     if (theme === "light") {
       root.classList.add("light-theme");
       body.classList.add("light-theme");
+      // Update favicon for light mode
+      const favicon = document.getElementById("favicon");
+      if (favicon) {
+        favicon.href = "favicon-light.png";
+      }
     } else {
       root.classList.remove("light-theme");
       body.classList.remove("light-theme");
+      // Update favicon for dark mode
+      const favicon = document.getElementById("favicon");
+      if (favicon) {
+        favicon.href = "favicon-dark.png";
+      }
     }
   }
 });
