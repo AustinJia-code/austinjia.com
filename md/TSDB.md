@@ -12,6 +12,7 @@ Receives and stores timeseries data (logs, sensors, etc.) over http.
 Multithreaded to handle many input feeds, robust to crashes using a write-ahead-log, and memory-friendly using periodic writes from memory to disk (Gorilla compression, ~30% ratio).
 
 Queries return data from both long-term storage and RAM.
+</br>
 
 ## Load Generator
 To simulate sensors, the load generator launches a thread with a generator function lambda:

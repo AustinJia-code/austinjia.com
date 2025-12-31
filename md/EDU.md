@@ -21,9 +21,9 @@ Linear Algebra</br>
 Calculus I, II</br>
 
 **Ongoing:**</br>
-Wireless Networks
-Autonomous Planning for Robots
-Robot Mechanism Design
+Wireless Networks</br>
+Autonomous Planning for Robots</br>
+Robot Mechanism Design</br>
 
 ### <ins>Orgs</ins>
 ECLAIR
