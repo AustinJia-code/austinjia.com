@@ -9,7 +9,7 @@ A database implementation for timeseries data.
 ## About
 Receives and stores timeseries data (logs, sensors, etc.) over http.
 
-Multithreaded to handle many input feeds, robust to crashes using a write-ahead-log, and memory-friendly using periodic writes from memory to disk (gorilla compression, ~30% ratio).
+Multithreaded to handle many input feeds, robust to crashes using a write-ahead-log, and memory-friendly using periodic writes from memory to disk (Gorilla compression, ~30% ratio).
 
 Queries return data from both long-term storage and RAM.
 
@@ -22,7 +22,7 @@ void start_worker (id_t device_id, time_t rate_ms, std::atomic<size_t>& total_co
 
 This allows for intuitive simulator-esque modules, for example:
 ```cpp
-threads.emplace_back ([&] ()
+modules.emplace_back ([&] ()
 {
     lg.start_worker (id_t {1},
                      time_t {1},
@@ -61,17 +61,17 @@ These are then saved to a write-locked memory table addressed by tag (sensor
 name). A separate flush thread monitors the number of entries into the memory 
 table and writes it to a disk once it reaches ~1MB. To do this efficiently, the
 memory table is moved to a separate object and the now clean original reference 
-continues to store data the server receives, while the new object is transfered
+continues to store data the server receives while the new object is transferred
 to disk.
 
-A writeahead log is maintained with every additional piece of data, and is
+A writeahead log is maintained with every additional piece of data and is
 recovered on cold boot.
 
 ## Compression
 When flushed, the memory table data is compressed using Gorilla encoding.
 
 Timestamps are stored as delta-of-delta which is extremely efficient when data
-is ingested at a near-constant rate. For example, your my timestamps are:
+is ingested at a near-constant rate. For example, if your timestamps are:
 `[122, 123, 124, 126, 127]`, all you need to encode is `[122, 1, 0, 1, -1]`.
 An indicator bit is used to indicate when data is stored as a DOD or true value,
 which you would do if the DOD is longer than some bit length (I used 7, for a 
