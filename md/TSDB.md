@@ -9,9 +9,10 @@ A database implementation for timeseries data.
 ## About
 Receives and stores timeseries data (logs, sensors, etc.) over http.
 
-Multithreaded to handle many input feeds, robust to crashes using a write-ahead-log, and memory-friendly using periodic writes from memory to disk (Gorilla compression, ~30% ratio).
+Multithreaded to handle many input feeds, robust to crashes using a write-ahead-log, and memory-friendly using periodic writes from memory to disk (Gorilla compression, as good as ~15% ratio).
 
-Queries return data from both long-term storage and RAM.
+Queries returns data from RAM. Long-term reads work as well, but until I add time-based
+querying, it is very slow (currently ALL data for a tag is returned).
 </br>
 
 ## Load Generator
@@ -23,7 +24,7 @@ void start_worker (id_t device_id, time_t rate_ms, std::atomic<size_t>& total_co
 
 This allows for intuitive simulator-esque modules, for example:
 ```cpp
-modules.emplace_back ([&] ()
+sensor_threads.emplace_back ([&] ()
 {
     lg.start_worker (id_t {1},
                      time_t {1},
@@ -134,13 +135,16 @@ Response sample:
 ]
 ```
 
+## Dashboard
+I had Cursor write me a front end that polls the server for active (in-memory) tags
+and display their data:
+<center><img src="images/TSDB/dash.png" width="600" height=auto></img></center>
+
 ## Possible Future Work:
 * More benchmarking
-* Visualization
 * Compacting
 * Bloom filter
 * More comprehensive API
-* Generalizable file paths
 * Further optimization
 
 ## Acknowledgments

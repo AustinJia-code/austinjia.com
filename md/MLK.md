@@ -81,7 +81,7 @@ Brief Summary:
 * Hyperparameters, models used, and general preprocessing were tested beforehand using a properly separated validation set
 
 If you are interested in seeing more of the process of how we reached the final model,
-see [/GORDOBOB.ipynb](https://github.com/AustinJia-code/Yield-Regression/blob/main/GORDOBOB.ipynb)
+see [/GORDOBOB.ipynb](https://github.com/AustinJia-code/Yield-Regression/blob/main/GORDOBOB.ipynb).
 
 The first neural net we tried was trained on all of the data, with a max iteration
 found from a test set with 20% of the data held out. However, we were pretty
