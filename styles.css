@@ -113,6 +113,48 @@ html, body {
   color: var(--background-color);
 }
 
+/* Code selection - use red highlight like everything else */
+pre ::selection,
+pre code ::selection,
+code ::selection,
+pre ::-moz-selection,
+pre code ::-moz-selection,
+code ::-moz-selection,
+pre[class*="language-"] ::selection,
+pre[class*="language-"] code ::selection,
+pre[class*="language-"] code[class*="language-"] ::selection,
+pre[class*="language-"] ::-moz-selection,
+pre[class*="language-"] code ::-moz-selection,
+pre[class*="language-"] code[class*="language-"] ::-moz-selection,
+pre[class*="language-"] .token ::selection,
+pre[class*="language-"] code[class*="language-"] .token ::selection,
+pre[class*="language-"] .token ::-moz-selection,
+pre[class*="language-"] code[class*="language-"] .token ::-moz-selection,
+pre[class*="language-"] code[class*="language-"] .token * ::selection,
+pre[class*="language-"] code[class*="language-"] .token * ::-moz-selection {
+  background-color: var(--accent-color) !important;
+  color: var(--background-color) !important;
+  text-shadow: none !important;
+}
+
+/* Override any Prism theme selection colors - most aggressive override */
+pre[class*="language-"] *::selection,
+pre[class*="language-"] *::-moz-selection,
+code[class*="language-"] *::selection,
+code[class*="language-"] *::-moz-selection,
+pre[class*="language-"] code[class*="language-"] *::selection,
+pre[class*="language-"] code[class*="language-"] *::-moz-selection,
+pre[class*="language-"] code[class*="language-"] .token::selection,
+pre[class*="language-"] code[class*="language-"] .token::-moz-selection,
+pre[class*="language-"] code[class*="language-"] .token *::selection,
+pre[class*="language-"] code[class*="language-"] .token *::-moz-selection {
+  background-color: var(--accent-color) !important;
+  background: var(--accent-color) !important;
+  color: var(--background-color) !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: var(--background-color) !important;
+}
+
 /* Rounded corners for images and videos */
 img, video {
   border-radius: 0.5rem;
@@ -862,9 +904,21 @@ body[data-theme="light"],
   -webkit-text-fill-color: currentColor !important;
 }
 
-/* Ensure Prism theme doesn't add unwanted effects */
-:root:not([data-theme="light"]):not(.light-theme) pre[class*="language-"],
-:root:not([data-theme="light"]):not(.light-theme) code[class*="language-"] {
+/* Ensure Prism theme doesn't add unwanted effects - both light and dark mode */
+pre[class*="language-"] .token,
+code[class*="language-"] .token,
+pre[class*="language-"] .token *,
+code[class*="language-"] .token * {
+  text-shadow: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-text-stroke: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+pre[class*="language-"],
+code[class*="language-"] {
   text-shadow: none !important;
 }
 
