@@ -158,13 +158,13 @@ The most important output is the second to last section, which shows that the
 6-model residual stacker was the best performer. The gains may not seem like
 a lot, but the leaderboards were decided by margins as small as .0002!
 
-```python
-  __________________
-< THANKS FOR READING! >
-  ------------------
-           \   ^__^
-            \  (oo)\________
-               (__)\        )\
-                   ||----w-||
-                   ||      ||
+```bash
+                  __________________
+                < THANKS FOR READING! >
+                  ------------------
+                           \   ^__^
+                            \  (oo)\________
+                               (__)\        )\
+                                   ||----w-||
+                                   ||      ||
 ```

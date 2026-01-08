@@ -21,7 +21,8 @@ To simulate sensors, the load generator launches a thread with a generator funct
 void add_stream (tag_t device_tag, time_t rate_ms,
                  std::function<data_t (time_t)> generator_func)
 {
-    sensor_threads.emplace_back ([this, device_tag, rate_ms, generator_func] ()
+    sensor_threads.emplace_back ([this, device_tag,
+                                  rate_ms, generator_func] ()
     {
         start_worker (device_tag, rate_ms, generator_func);
     });
@@ -32,12 +33,11 @@ This allows for intuitive simulator-esque modules, for example:
 ```cpp
 load_gen.add_stream ([&] ()
 {
-    lg.start_worker (tag_t {"temp"}, time_t {1},
-                     [&](time_t t)
-                     {
-                        return lg.get_sine_wave (data_t {25.0}, data_t {5.0},
-                                                 time_t {60000}, t);
-                     }); 
+    lg.start_worker (tag_t {"temp"}, time_t {1}, [&](time_t t)
+    {
+      return lg.get_sine_wave (data_t {25.0}, data_t {5.0},
+                                time_t {60000}, t);
+    }); 
 });
 ```
 
@@ -84,13 +84,13 @@ DOD range of [-63, 64]).
 Values are stored using XOR encoding. Sensor/timeseries data tends to be
 very similar value-by-value, so when stored as a double that causes the exponent
 and many of the mantissa bits to be the same:
-```cpp
+```java
 a = 0000 0011 1110 1000   (1000)
 b = 0000 0011 1110 1001   (1001)
 ```
 You can store the number of leading and trailing zeros in the XOR as well as the
 "useful" digits for massive space savings.
-```cpp
+```java
 a^b = 0000 0000 0000 0001
 
 lz = 15
@@ -99,7 +99,7 @@ meaningful bits = 1
 ```
 To illustrate the best-case scenario, assume `lz` and `tz` are unchanged from
 the previous encoding. We can simply write:
-```cpp
+```java
 101
 
 1: XOR not 0
@@ -124,7 +124,7 @@ Request sample:
 curl -s "http://localhost:9090/read?tag=device_1" | python3 -m json.tool
 ```
 Response sample:
-```json
+```bash
 [
     {
         "ts": 1767199623405,

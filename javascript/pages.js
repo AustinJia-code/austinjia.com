@@ -10,6 +10,156 @@ document.addEventListener("DOMContentLoaded", function () {
   let lastHoveredPage = "default"; // Track the last hovered page
   let isHovering = false; // Track if currently hovering over a TOC item
   
+  // Configure marked.js to add language classes to code blocks
+  if (typeof marked !== 'undefined') {
+    marked.setOptions({
+      highlight: function(code, lang) {
+        // Normalize language names for Prism
+        if (lang) {
+          lang = lang.toLowerCase();
+          // Handle C++ variations
+          if (lang === 'c++' || lang === 'cpp' || lang === 'cxx') {
+            lang = 'cpp';
+          }
+        }
+        // Return unhighlighted code - Prism will handle highlighting
+        // But we need to preserve the language class
+        return code;
+      },
+      langPrefix: 'language-'
+    });
+  }
+  
+  // Function to apply syntax highlighting and LaTeX rendering
+  function enhanceContent(element) {
+    // Apply Prism syntax highlighting
+    if (typeof Prism !== 'undefined') {
+      // Find all code blocks and highlight them
+      const codeBlocks = element.querySelectorAll('pre code[class*="language-"], code[class*="language-"]');
+      codeBlocks.forEach(block => {
+        // Normalize language class for C++
+        const classList = block.className.split(' ');
+        const langClass = classList.find(cls => cls.startsWith('language-'));
+        if (langClass) {
+          let lang = langClass.replace('language-', '').toLowerCase();
+          // Normalize C++ language names
+          if (lang === 'c++' || lang === 'cxx' || lang === 'cpp') {
+            block.className = block.className.replace(langClass, 'language-cpp');
+          }
+        }
+        Prism.highlightElement(block);
+      });
+    }
+    
+    // Render LaTeX with KaTeX
+    if (typeof renderMathInElement !== 'undefined') {
+      renderMathInElement(element, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '\\(', right: '\\)', display: false}
+        ],
+        throwOnError: false
+      });
+    }
+    
+    // Add click handlers to images for lightbox
+    addImageLightbox(element);
+  }
+  
+  // Initialize lightbox modal handlers (only once)
+  let lightboxInitialized = false;
+  function initializeLightbox() {
+    if (lightboxInitialized) return;
+    lightboxInitialized = true;
+    
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('image-modal-img');
+    const modalCaption = document.getElementById('image-modal-caption');
+    const closeBtn = document.querySelector('.image-modal-close');
+    
+    if (!modal || !modalImg) return;
+    
+    // Close modal function with smooth animation
+    function closeModal() {
+      modal.classList.remove('show');
+      // Wait for animation to complete before hiding
+      setTimeout(() => {
+        if (!modal.classList.contains('show')) {
+          modal.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      }, 300); // Match CSS transition duration
+    }
+    
+    // Close button handler
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+    
+    // Close on background click
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+    
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  
+  // Function to add lightbox functionality to images
+  function addImageLightbox(element) {
+    // Initialize lightbox handlers if not already done
+    initializeLightbox();
+    
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('image-modal-img');
+    const modalCaption = document.getElementById('image-modal-caption');
+    
+    if (!modal || !modalImg) return;
+    
+    // Get all images in the element (excluding those in code blocks)
+    const images = element.querySelectorAll('img:not(pre img):not(code img)');
+    
+    images.forEach(img => {
+      // Skip if already has lightbox handler
+      if (img.dataset.lightboxAdded) return;
+      img.dataset.lightboxAdded = 'true';
+      
+      img.addEventListener('click', function() {
+        // Show modal first
+        modal.style.display = 'flex';
+        // Force reflow to ensure display change is applied
+        void modal.offsetWidth;
+        // Then add show class for animation
+        setTimeout(() => {
+          modal.classList.add('show');
+        }, 10);
+        
+        modalImg.src = this.src;
+        modalImg.alt = this.alt || '';
+        
+        // Set caption from alt text or nearby text
+        const caption = this.alt || this.title || '';
+        if (caption) {
+          modalCaption.textContent = caption;
+          modalCaption.style.display = 'block';
+        } else {
+          modalCaption.style.display = 'none';
+        }
+        
+        // Prevent body scroll when modal is open
+        document.body.style.overflow = 'hidden';
+      });
+    });
+  }
+  
   // Performance optimizations
   let contentCache = new Map(); // Cache for loaded content
   let currentController = null; // AbortController for current request
@@ -158,6 +308,10 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       
       content.innerHTML = cachedContent;
+      
+      // Apply syntax highlighting and LaTeX rendering
+      enhanceContent(content);
+      
       content.scrollTo(0, 0);
       toc.classList.remove("initial-page");
       
@@ -229,6 +383,10 @@ document.addEventListener("DOMContentLoaded", function () {
       // Double-check this is still the most recent request before updating DOM
       if (currentSequence === loadingSequence) {
         content.innerHTML = processedContent;
+        
+        // Apply syntax highlighting and LaTeX rendering
+        enhanceContent(content);
+        
         content.scrollTo(0, 0); // Scroll the main content area to the top
         
         if (shouldFade) {

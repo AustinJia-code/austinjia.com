@@ -33,6 +33,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (favicon) {
         favicon.href = "favicon-light.png";
       }
+      // Update Prism theme for light mode
+      const prismDarkTheme = document.getElementById("prism-dark-theme");
+      if (prismDarkTheme) {
+        prismDarkTheme.media = "not all";
+      }
     } else {
       root.classList.remove("light-theme");
       body.classList.remove("light-theme");
@@ -40,6 +45,11 @@ document.addEventListener("DOMContentLoaded", function () {
       const favicon = document.getElementById("favicon");
       if (favicon) {
         favicon.href = "favicon-dark.png";
+      }
+      // Update Prism theme for dark mode
+      const prismDarkTheme = document.getElementById("prism-dark-theme");
+      if (prismDarkTheme) {
+        prismDarkTheme.media = "all";
       }
     }
   }

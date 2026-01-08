@@ -39,10 +39,8 @@ A whitted-style raytracer with Phong interpolation, cubemapping and textures.
 
 ### Intersection Math
 Triangle intersections were performed with plane calculations:
-1. Ray intersections with a plane is given by the formula:\
-   `t = - (N · P + d) / (N · d)`\
-   This determines the ratio between the plane normal and ray direction, and returns the ray's time of flight at intersection.\
-   If the plane normal and ray direction are equal, then the denominator will result in 0 indicating no intersection or infinite intersections (which we disregard for simplicity)
+1. Ray/plane intersection is given by: $t = - \frac{(N · P + d)}{(N · d)}$\
+   This determines the ratio between the plane normal and ray direction, and returns the ray's time of flight at intersection. If the plane normal and ray direction are equal, then the denominator will result in 0 indicating no intersection or infinite intersections (which we disregard for simplicity)
 2. Get the intersection point using t
 3. Calculate barycentric coordinates of this intersection relative to the triangle
 4. Calculate the area of the triangle (half the magnitude of any two leg's cross product)\
