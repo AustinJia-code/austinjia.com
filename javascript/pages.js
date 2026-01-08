@@ -19,6 +19,26 @@ document.addEventListener("DOMContentLoaded", function () {
   // Content synchronization
   let displayedContent = "default"; // Track what content is actually displayed (not just requested)
   let hoveredContent = null; // Track what's being hovered (temporary state)
+  
+  // Hash to file mapping
+  const hashToFile = {
+    'timeseries-db': 'TSDB.md',
+    'milk-regression': 'MLK.md',
+    'depth-map': 'DEP.md',
+    'ragrank': 'RAG.md',
+    'pupper-arm': 'RBT.md',
+    'pathing': 'BEZ.md',
+    'raytracer': 'RAY.md',
+    'fpv-rc-car': 'RC.md',
+    'ftc-robotics': 'FTC.md',
+    'education': 'EDU.md'
+  };
+  
+  // File to hash mapping (reverse lookup)
+  const fileToHash = {};
+  Object.keys(hashToFile).forEach(hash => {
+    fileToHash[hashToFile[hash]] = hash;
+  });
 
 
 
@@ -70,10 +90,15 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Function to reset to the default content
-  async function resetToDefault(forceReload = false) {
+  async function resetToDefault(forceReload = false, updateHash = true) {
     if (currentPage === "default" && !forceReload) return; // Don't fade if already on the default page
     currentPage = "default";
     lastHoveredPage = "default";
+    
+    // Clear hash for default page
+    if (updateHash && window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
 
     // Only fade if we're actually changing content
     if (forceReload || content.innerHTML.trim() === '') {
@@ -99,10 +124,23 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Function to load Markdown content with optimizations
-  async function loadProject(file, forceReload = false) {
+  async function loadProject(file, forceReload = false, updateHash = true) {
     if (currentPage === file && !forceReload) return; // Don't fade if the same page is loaded
     currentPage = file;
     lastHoveredPage = file;
+    
+    // Update URL hash if requested
+    if (updateHash && fileToHash[file]) {
+      const hash = fileToHash[file];
+      if (window.location.hash !== '#' + hash) {
+        window.history.replaceState(null, '', '#' + hash);
+      }
+    } else if (updateHash && file === "default") {
+      // Clear hash for default page
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
 
     // Cancel any existing request
     if (currentController) {
@@ -226,6 +264,29 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Function to handle hash changes
+  function handleHashChange() {
+    const hash = window.location.hash.substring(1); // Remove the #
+    if (hash && hashToFile[hash]) {
+      const file = hashToFile[hash];
+      loadProject(file, false, false); // Don't update hash since we're responding to hash change
+    } else if (!hash) {
+      resetToDefault(false, false); // Don't update hash since we're responding to hash change
+    }
+  }
+  
+  // Add click handlers to TOC links to update hash
+  function addClickHandlers() {
+    tocLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const hash = link.getAttribute('href').substring(1); // Remove the #
+        window.location.hash = hash;
+        // handleHashChange will be called by hashchange event
+      });
+    });
+  }
+  
   // Add hover functionality to TOC links
   function addHoverEffects() {
     tocLinks.forEach(link => {
@@ -376,9 +437,20 @@ document.addEventListener("DOMContentLoaded", function () {
     resetToDefault();
   });
 
+  // Add click handlers for hash navigation
+  addClickHandlers();
+  
   // Add hover effects
   addHoverEffects();
-
-  // Load the default content by default
-  resetToDefault();
+  
+  // Listen for hash changes
+  window.addEventListener('hashchange', handleHashChange);
+  
+  // Check initial hash on page load
+  if (window.location.hash) {
+    handleHashChange();
+  } else {
+    // Load the default content if no hash
+    resetToDefault();
+  }
 });
