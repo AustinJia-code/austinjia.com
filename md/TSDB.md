@@ -18,23 +18,25 @@ querying, it is very slow (currently ALL data for a tag is returned).
 ## Load Generator
 To simulate sensors, the load generator launches a thread with a generator function lambda:
 ```cpp
-void start_worker (id_t device_id, time_t rate_ms, std::atomic<size_t>& total_count,
-                   std::function<data_t (time_t)> generator_func)
+void add_stream (tag_t device_tag, time_t rate_ms,
+                 std::function<data_t (time_t)> generator_func)
+{
+    sensor_threads.emplace_back ([this, device_tag, rate_ms, generator_func] ()
+    {
+        start_worker (device_tag, rate_ms, generator_func);
+    });
+}
 ```
 
 This allows for intuitive simulator-esque modules, for example:
 ```cpp
-sensor_threads.emplace_back ([&] ()
+load_gen.add_stream ([&] ()
 {
-    lg.start_worker (id_t {1},
-                     time_t {1},
-                     total_count,
+    lg.start_worker (tag_t {"temp"}, time_t {1},
                      [&](time_t t)
                      {
-                        return lg.get_sine_wave (data_t {25.0},
-                                                 data_t {5.0},
-                                                 time_t {60000},
-                                                 t);
+                        return lg.get_sine_wave (data_t {25.0}, data_t {5.0},
+                                                 time_t {60000}, t);
                      }); 
 });
 ```
@@ -137,7 +139,7 @@ Response sample:
 
 ## Dashboard
 I had Cursor write me a front end that polls the server for active (in-memory) tags
-and display their data:
+to display their data:
 <center><img src="images/TSDB/dash.png" width="600" height=auto></img></center>
 
 ## Possible Future Work:

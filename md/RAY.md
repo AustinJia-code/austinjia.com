@@ -20,6 +20,7 @@ A whitted-style raytracer with Phong interpolation, cubemapping and textures.
 - Over 100x speed increase
 - Use <a href="https://en.wikipedia.org/wiki/Bounding_interval_hierarchy#:~:text=Surface%20area%20heuristic%3A%20calculate%20the,be%20fulfilled%20in%20real%20life." target="_blank">SAH</a> to build a KD-tree, splitting geometry (triangles) along axes, separating them into many nodes
 - As we intersect, traverse through this tree instead of intersecting with all geometry
+- Intuitive explanation: binary search for 3D space :)
 
 ### Showcase
 <center><img src="/images/RAY/log.bmp" width="600" style="height: auto;"></center>
@@ -39,7 +40,7 @@ A whitted-style raytracer with Phong interpolation, cubemapping and textures.
 ### Intersection Math
 Triangle intersections were performed with plane calculations:
 1. Ray intersections with a plane is given by the formula:\
-   t = - (N · P + d) / (N · d)$\
+   `t = - (N · P + d) / (N · d)`\
    This determines the ratio between the plane normal and ray direction, and returns the ray's time of flight at intersection.\
    If the plane normal and ray direction are equal, then the denominator will result in 0 indicating no intersection or infinite intersections (which we disregard for simplicity)
 2. Get the intersection point using t
