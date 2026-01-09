@@ -6,7 +6,7 @@ A whitted-style raytracer with Phong interpolation, cubemapping and textures.
 ***Language**: C++*
 <hr>
 
-### General
+## General
 - Rays are shot through each screen pixel and intersected with geometry in the scene
 - Landing spot determines color
 - Recursive rays are shot to determine reflection and refraction, modifying color
@@ -16,13 +16,13 @@ A whitted-style raytracer with Phong interpolation, cubemapping and textures.
 - Multithreaded and spatially optimized
 - Scroll past the showcase to see more of the math!
 
-### KD-Trees
+## KD-Trees
 - Over 100x speed increase
 - Use <a href="https://en.wikipedia.org/wiki/Bounding_interval_hierarchy#:~:text=Surface%20area%20heuristic%3A%20calculate%20the,be%20fulfilled%20in%20real%20life." target="_blank">SAH</a> to build a KD-tree, splitting geometry (triangles) along axes, separating them into many nodes
 - As we intersect, traverse through this tree instead of intersecting with all geometry
 - Intuitive explanation: binary search for 3D space :)
 
-### Showcase
+## Showcase
 <center><img src="/images/RAY/log.bmp" width="600" style="height: auto;"></center>
 <center><i>OBJ Log</i></center></br>
 
@@ -37,7 +37,7 @@ A whitted-style raytracer with Phong interpolation, cubemapping and textures.
 </center>
 <center><i>Refraction Circle - Without/With Anti-Aliasing</i></center></br>
 
-### Intersection Math
+## Intersection Math
 Triangle intersections were performed with plane calculations:
 1. Ray/plane intersection is given by: $t = - \frac{(N · P + d)}{(N · d)}$\
    This determines the ratio between the plane normal and ray direction, and returns the ray's time of flight at intersection. If the plane normal and ray direction are equal, then the denominator will result in 0 indicating no intersection or infinite intersections (which we disregard for simplicity)
@@ -61,7 +61,7 @@ alpha + beta + upsilon - 1 if inside triangle
 There may be some bugs, as I didn't implement every check
 <iframe src="https://www.desmos.com/3d/emhmtqyta1" width="800" height="600" style="border: 1px solid black;"></iframe>
 
-### More Intersections
+## More Intersections
 Intersections can be performed on other primitives, such as cylinders.\
 In another project, I implemented this with frame transforms. The algorithm looked something like:
 1. Unproject screen vector into world space
