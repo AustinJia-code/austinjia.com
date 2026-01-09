@@ -6,12 +6,12 @@ A self-tuning PID controller.
 ***Language**: Python*
 <hr>
 
-## About
+### About
 A project to explore Python.
 Uses matplotlib to display a comparison between a traditional PID controller and a self-tuning PID controller.
 The user selects "target" points on the map, and the controllers attempt to move to them.
 
-## Demo
+### Demo
 Adaptive controller in blue:
 
 <center><video src="images/PID/PID.mp4" width="600" height=auto controls></video></center>
@@ -25,7 +25,7 @@ Another (probably better) implementation I considered for impedance control was:
   - set gains from an interpolated lookup table
 
 
-## Further Thoughts
+### Further Thoughts
 PID is perfectly fine for linear (or linearized) systems, so the map is populated with varying discrete resistance tiles to help illustrate a scenario where the adaptive controller may be useful. 
 
 In practice a properly tuned classical controller would still outperform the adaptive version here, but you can imagine a scenario with completely random or unpredictable "resistance" from external forces. 

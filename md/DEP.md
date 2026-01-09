@@ -6,17 +6,14 @@ Building a depth map using stereo vision.
 ***Languages**: C++, Python*
 <hr>
 
-## Demo
+### Demo
 <center><img src="/images/DEP/raw_left.jpg" width="320" style="height: auto;">   <img src="/images/DEP/depth.png" width="320" style="height: auto;"></center>
 <center><i>2D Captures</i></center>
 </br>
 <center><img src="/images/DEP/PCLFront.png" width="320" style="height: auto;">   <img src="/images/DEP/PCLTop.png" width="320" style="height: auto;"></center>
 <center><i>3D Recreations</i></center>
 
-## Motivation
-As a part of my ongoing autonomous drone project, I am working on depth mapping for obstacle avoidance and tracking with a homebrew stereo setup (no COTS depth camera such as RealSense or OAK-D).
-
-## Scanning
+### Scanning
 As you may be able to tell from the image above, a point cloud from a singular frame of reference is not all that useful. They become a lot more interesting when you combine them from multiple angles! As an example, this is a "scan" of my pumpkin Fred VanBrocklin, where I kept the camera fixed and rotated Fred to eight different angles to get a 3D version of him.
 
 Left and right outputs from the camera:
@@ -42,6 +39,6 @@ Poor Fred is lost in the sauce! However, we can definitely reduce some of the cl
 Fred says "Boo!":
 <center><img src="/images/DEP/pumpkin.gif" width="500" style="height: auto;"></center>
 
-## Future Work
+### Future Work
 * Fix the camera quality
 * Improve block-matching to work on plain surfaces

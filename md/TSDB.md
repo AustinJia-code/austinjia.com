@@ -6,16 +6,15 @@ A database implementation for timeseries data.
 ***Language**: C++*
 <hr>
 
-## About
+### About
 Receives and stores timeseries data (logs, sensors, etc.) over http.
 
 Multithreaded to handle many input feeds, robust to crashes using a write-ahead-log, and memory-friendly using periodic writes from memory to disk (Gorilla compression, as good as ~15% ratio).
 
 Queries returns data from RAM. Long-term reads work as well, but until I add time-based
-querying, it is very slow (currently ALL data for a tag is returned).
-</br>
+querying, it is very slow, so it is disabled for now.
 
-## Load Generator
+### Load Generator
 To simulate sensors, the load generator launches a thread with a generator function lambda:
 ```cpp
 void add_stream (tag_t device_tag, time_t rate_ms,
@@ -45,7 +44,7 @@ The current generator functions are sine wave (emulates sensors, temperatures, e
 
 These are all posted to the server.
 
-## Server
+### Server
 The server receives data from sensors, then parses it into Data structs:
 ```cpp
 struct Data
@@ -71,7 +70,7 @@ to disk.
 A writeahead log is maintained with every additional piece of data and is
 recovered on cold boot.
 
-## Compression
+### Compression
 When flushed, the memory table data is compressed using Gorilla encoding.
 
 Timestamps are stored as delta-of-delta which is extremely efficient when data
@@ -113,7 +112,7 @@ Zip encoding, but there are diminishing returns and those are boring.
 Gorilla encoding saw ~10-30% storage to verbose bit length ratio on the
 simulated data explained above.
 
-## Polling
+### Polling
 Currently very barebones, with a simple ```read``` of a device ```tag```.
 This returns all of the device's readings (from RAM and disk) as a json. There
 is lots of room for improvement here, mainly in expanded parameters and search 
@@ -137,18 +136,18 @@ Response sample:
 ]
 ```
 
-## Dashboard
+### Dashboard
 I had Cursor write me a front end that polls the server for active (in-memory) tags
 to display their data:
 <center><img src="images/TSDB/dash.png" width="600" height=auto></img></center>
 
-## Possible Future Work:
+### Possible Future Work:
 * More benchmarking
 * Compacting
 * Bloom filter
 * More comprehensive API
 * Further optimization
 
-## Acknowledgments
+### Acknowledgments
 I used [httplib.h](https://github.com/yhirose/cpp-httplib/blob/master/httplib.h)
 to handle networking.

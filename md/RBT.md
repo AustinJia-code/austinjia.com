@@ -6,10 +6,10 @@ A vision-guided servo arm.
 ***Language**: Python*
 <hr>
 
-## Demo
+### Demo
 <center><video src="images/RBT/Bonus.mp4" width="600" height=auto controls></video></center>
 
-## Vision
+### Vision
 Implemented laser-dot detection with OpenCV
  - Mask the frame for red HSV
  - Find the largest contour
@@ -22,7 +22,7 @@ Pro Webcam C920) intrinsics from <a href="https://calibdb.net/#" target="_blank"
 camera transformations, the detection point's world position is calculated with
 a ray-collision from the camera to a the "paper" plane projected into the world.
 
-## Inverse Kinematics
+### Inverse Kinematics
 IK is done through numerical methods (iterative Jacobian). I added workspace
 clamping so points are evaluated in their nearest reachable position. Points
 outside the reachable sphere have their magnitude shrunk, while points in the 
@@ -34,14 +34,14 @@ arm's configuration space it becomes very simple to ensure the arm never
 (intentionally) collides with itself when trying to move between two 
 end-effector targets.
 
-## Playback
+### Playback
 To handle playback, the arm's joint positions are stored every 50ms. When 
 playback is requested, the arm scrubs back and forth along the array of stored 
 positions. If joint positions are requested from the Animation program in 
 between 50ms frames, it returns a linear interpolation along the previous and 
 next joint positions.
 
-## Misc
+### Misc
 Keyboard debounce was implemented with a Key class that tracks previous and 
 current key states, allowing for rising-edge detection for user inputs.
 

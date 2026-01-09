@@ -6,7 +6,7 @@
 ***Languages**: C++, Python*
 <hr>
 
-## Basic Beziers
+### Basic Beziers
 Generates n-degree Bezier curves with and displays them with SFML visualization.\
 Calculations are done with De Casteljau's algorithm, which although naive and expensive, allows for the classic Bezier visualization.
 
@@ -15,7 +15,7 @@ Calculations are done with De Casteljau's algorithm, which although naive and ex
          style="height: auto;">
 </center>
 
-## Extending to 3D
+### Extending to 3D
 Beziers are easily extended to 3D. I used closed form cubic beziers to build a waypoint path for a drone.
 The curves form a C1 continous spline, which promises a visually smooth output.
 
