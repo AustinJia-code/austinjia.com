@@ -30,14 +30,21 @@ void add_stream (tag_t device_tag, time_t rate_ms,
 
 This allows for intuitive simulator-esque modules, for example:
 ```cpp
-load_gen.add_stream ([&] ()
-{
-    lg.start_worker (tag_t {"temp"}, time_t {1}, [&](time_t t)
+lg.add_stream
+(
+    tag_t {"temp"},
+    time_t {1},
+    [&](time_t t)
     {
-      return lg.get_sine_wave (data_t {25.0}, data_t {5.0},
-                                time_t {60000}, t);
-    }); 
-});
+        return lg.get_sine_wave
+               (
+                    data_t {25.0},      // Base
+                    data_t {5.0},       // Amplitude
+                    time_t {60000},     // Period
+                    t                   // Current Time
+               );
+    }
+);
 ```
 
 The current generator functions are sine wave (emulates sensors, temperatures, etc), and sawtooth (emulates counters, encoders, etc). There is also a random noise module.
