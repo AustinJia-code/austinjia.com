@@ -172,6 +172,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
   // Hash to file mapping
   const hashToFile = {
+    'n-body': 'GPU.md',
     'timeseries-db': 'TSDB.md',
     'milk-regression': 'MLK.md',
     'depth-map': 'DEP.md',
