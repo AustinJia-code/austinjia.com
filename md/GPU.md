@@ -76,7 +76,7 @@ Each CUDA thread is responsible for updating one particle. Threads are grouped
 into blocks of size 256, so each block cooperatively processes the entire
 particle set in tiles of 256 particles at a time.
 
-**Tiling and Shared Memory**
+**Tiling and Shared Memory**\
 Rather than reading every interacting particle directly from global memory
 (shared GPU memory), the kernel stages particles into shared memory (on-chip
 cache):
@@ -91,7 +91,7 @@ This converts what would be repeated global loads into fast, on-chip shared
 memory accesses. Each particle loaded into shared memory is reused by all 256
 threads in the block, drastically improving memory efficiency.
 
-**Compute**
+**Compute**\
 Once a tile is loaded:
 - Each thread computes the gravitational contribution from every particle in the
   tile.
@@ -103,12 +103,12 @@ Once a tile is loaded:
 - The inner loop is explicitly unrolled with ```#pragma unroll```, encouraging
   the compiler to reduce loop overhead and maximize instruction throughput.
 
-**Synchronization**
+**Synchronization**\
 Two synchronizations are required per tile:
 1. After loading shared memory, to ensure all particles are visible.
 2. After computation, before the next tile overwrites shared memory.
 
-**Conclusion**
+**Conclusion**\
 While more advanced methods (Barnes–Hut, spatial partitioning,
 multi-kernel pipelines) could further improve asymptotic performance, this
 implementation demonstrates a clear and measurable advantage of GPU parallelism
