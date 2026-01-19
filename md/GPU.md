@@ -35,7 +35,8 @@ comparison across all implementations.
 
 This can be further optimized with the Barnes-Hut algorithm by treating groups
 of particles as one, but I was more interested in the parallelization than
-actual performance.
+actual performance. It is important to remember that algorithm choice
+is the most important part of writing fast programs :).
 
 ### Comparison
 All tests were run with 5000 particles over ~10 seconds with no limit on step
