@@ -181,6 +181,7 @@ document.addEventListener("DOMContentLoaded", function () {
     'pathing': 'BEZ.md',
     'raytracer': 'RAY.md',
     'fpv-rc-car': 'RC.md',
+    'burta': 'CALC.md',
     'ftc-robotics': 'FTC.md',
     'education': 'EDU.md'
   };
