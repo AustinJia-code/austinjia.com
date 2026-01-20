@@ -11,17 +11,18 @@ A mechanical binary calculator, inspired by the [Curta](https://en.wikipedia.org
 
 ### About
 The calculator uses a sequence of gears and carry levers to demonstrate binary
-addition and subtraction. 
+addition and subtraction.
 
 To add, set the levers at the base, then crank the handle clockwise once. When a
-lever is depressed (input bit 1), its gear is able to interface with the lowest
-central gear, rotating the output bevel once:
+lever is depressed (input bit $1$), its gear is able to interface with the
+lowest central gear, rotating the output bevel once:
 
 <center><img src="/images/CALC/input0.png" width="320" style="height: auto;">   <img src="/images/CALC/input1.png" width="320" style="height: auto;"></center>
 <center><i>Input Options</i></center>
 
-When an output gear rotates to one, a tab on the output bevel depresses the
-carry lever, which then triggers a rotation on the next most significant bit:
+When an output gear rotates to from $1$ to $0$, a tab on the output bevel
+depresses the carry lever, which then triggers a rotation on the next most
+significant bit:
 <center><img src="/images/CALC/carry.png" width="500" style="height: auto;"></center>
 <center><i>LSB Carry Lever</i></center>
 
@@ -32,12 +33,13 @@ crank by raising them:
 
 To subtract, you simply lift the crank, which causes it to disengage from
 depressed levers and engage with zeroed levers. The least significant bit
-uniquely has a gear that engages with the subtract central gear (second from the
-bottom) when it is set to one in subtract mode:
+has a unique upper gear that engages with the subtract central gear (second from
+the bottom) when it is set to one in subtract mode:
 <center><img src="/images/CALC/subtract.png" width="500" style="height: auto;"></center>
 <center><i>Subtract Mode</i></center>
 
-Another central gear (top in the above image) has twice the number of teeth as
-the other central gears, and is responsible for spinning the least significant
-shaft twice when the LSB is set to zero in subtract mode. This ensures proper
-two's complement subtraction.
+This unique upper subtract gear also interfaces with a unique central gear
+(top in the above image), which has twice the number of teeth as the normal
+central gears. It is responsible for spinning the least significant shaft twice
+when it is set to $0$ in subtract mode. This ensures proper two's complement
+subtraction.
