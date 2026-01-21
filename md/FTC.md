@@ -30,7 +30,7 @@ Led design, manufacturing, and programming of 18in<sup>3</sup> robot.
 * Used color sensors to adjust to tape on the game field
 * Used OpenCV and a webcam to read the position of objects on the field based on color and size
 
-<img src="/images/FTC/Slide 4.gif" width="600" style="height: auto;">
+<center><img src="/images/FTC/Slide 4.gif" width="600" style="height: auto;"></center>
 
 ### Teleop
 * Used PID control loops to precisely move components
@@ -39,7 +39,7 @@ Led design, manufacturing, and programming of 18in<sup>3</sup> robot.
 * Used finite state machine to fluidly control all subsystems
 * Developed program to monitor all sensors and cut off specific ones in the case of malfunction
 
-<img src="/images/FTC/Slide 8.gif" width="600" style="height: auto;">
+<center><img src="/images/FTC/Slide 8.gif" width="600" style="height: auto;"></center>
 
 ### Hardware
 * Iterated over a 10 month period in Fusion 360
