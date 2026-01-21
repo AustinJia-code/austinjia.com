@@ -2,14 +2,38 @@
 Group project with some friends from the Carother's residence hall basement.
 
 ***Unity Repository**: <a href="https://github.com/Basement-Builders-Club/RC-VR-Application" target="_blank">https://github.com/Basement-Builders-Club/RC-VR-Application</a>*
-
 ***Microcontroller Repository**: <a href="https://github.com/Basement-Builders-Club/RC-Radxa" target="_blank">https://github.com/Basement-Builders-Club/RC-Radxa</a>*
-
-***Languages**: C, C#*
+***Hardware**: <a href="https://a360.co/3XeZulH" target="_blank">https://a360.co/3XeZulH</a>*
 <hr>
 
-### Demo
-<center><iframe src="https://utexas3541.autodesk360.com/shares/public/SH30dd5QT870c25f12fc660fc0d44467380f?mode=embed" width="600" height="600" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"  frameborder="0"></iframe></center>
+### Model
+<center>
+  <model-viewer
+    src="/images/RC/RC.glb"
+    style="width: 100%; height: 400px;"
+    camera-controls
+    tone-mapping="neutral"
+    poster="poster.webp"
+    shadow-intensity="0.48"
+    exposure="0.2"
+    shadow-softness="0.39"
+    camera-orbit="-33.38deg 63.75deg 0m"
+    field-of-view="60deg"
+    camera-target="0m -0.015m 0.02m"
+  >
+    <button class="Hotspot" slot="hotspot-1" data-position="0.027539948182165333m 0.030024433491452587m 0.0640967016859641m" data-normal="-0.00011502674935721416m 0.08715564185792957m 0.9961947002776012m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Ackermann Linkage
+        </div>
+    </button><button class="Hotspot" slot="hotspot-2" data-position="-0.02729955164197328m -0.008530291580338389m 0.10924129169555931m" data-normal="0m 0m 1m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Suspension Mount</div>
+    </button><button class="Hotspot" slot="hotspot-3" data-position="-0.01655026341700197m 0.022321588405448248m -0.08587402729950076m" data-normal="-0.5123241196438401m 0.4815235711019652m 0.7110970727716259m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Differential</div>
+    </button>
+    <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+    </div>
+  </model-viewer>
+</center>
 
 ### Software
 * Control an RC car using inputs from Unity3D

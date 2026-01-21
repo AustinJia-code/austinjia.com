@@ -2,12 +2,28 @@
 A mechanical binary calculator, inspired by the [Curta](https://en.wikipedia.org/wiki/Curta).
 
 ***Repository**: <a href="https://a360.co/4cxcY0r" target="_blank">https://a360.co/4cxcY0r</a>*
-
-***Software**: Fusion360*
 <hr>
 
-### Demo
-<center><iframe src="https://utexas3541.autodesk360.com/g/shares/SH30dd5QT870c25f12fc65e415688a46f927?mode=embed" width="640" height="480" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"  frameborder="0"></iframe></center>
+### Model
+<center>
+<model-viewer src="/images/CALC/Burta.glb" style="width: 100%; height: 500px;" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1.47" exposure="0.3" environment-image="legacy" shadow-softness="1" camera-orbit="406.9deg 63deg 0.2605m" field-of-view="30deg" camera-target="0m 0.02m 0m">
+    <button class="Hotspot" slot="hotspot-1" data-position="0.043168294859473245m 0.051434467075687926m 0.009674357841249728m" data-normal="0.6344661192567151m -0.004908074105167982m 0.7729350906278625m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Carry Lever</div>
+    </button><button class="Hotspot" slot="hotspot-2" data-position="0.057697815328487764m 0.008962207776377766m 0.022058733914802613m" data-normal="0.9702957057419038m 0m 0.24192197795739995m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Input</div>
+    </button><button class="Hotspot" slot="hotspot-3" data-position="0.025304946978951505m 0.07444952604727707m 0.05133155949630412m" data-normal="0.5044953911239978m 0.8299628193913358m -0.23800445114037147m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Output</div>
+    </button><button class="Hotspot" slot="hotspot-7" data-position="-0.017054191366635305m 0.029412288764332696m -0.01751690526943634m" data-normal="-0.9405269839774709m 0m 0.3397189903585647m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">LSB Gear</div>
+    </button><button class="Hotspot" slot="hotspot-8" data-position="-0.017544690161032266m 0.013160316681924918m -0.019057042169410066m" data-normal="-0.9793852209076912m 0m 0.20200145808283954m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Subtraction Gear</div>
+    </button><button class="Hotspot" slot="hotspot-9" data-position="-0.017461661624387288m 0.005290140890962913m -0.018654486056818326m" data-normal="-0.9793852209076912m 0m 0.20200145808283954m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Addition Gear</div>
+    </button><button class="Hotspot" slot="hotspot-10" data-position="-0.01654269275400331m 0.050137863204520954m -0.01683841219506861m" data-normal="-0.5582319841595342m -0.0033765650216206287m -0.8296780403686507m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Carry Gear</div>
+    </button>
+</model-viewer>
+</center>
 
 ### About
 The calculator uses a sequence of gears and carry levers to demonstrate binary

@@ -1,11 +1,8 @@
 # Milk Yield Regression</br>
 Final project for CS363M Principles of Machine Learning, placing 1st of 52. </br>
 
-***Kaggle**: <a href="https://www.kaggle.com/competitions/fall-2025-ml-course-project/leaderboard" target="_blank">https://www.kaggle.com/competitions/fall-2025-ml-course-project/leaderboard</a>*
-
+***Kaggle**: <a href="https://www.kaggle.com/competitions/fall-2025-ml-course-project/leaderboard" target="_blank">https://www.kaggle.com/.../fall-2025-ml-course-project/leaderboard</a>*\
 ***Repository**: <a href="https://github.com/AustinJia-code/Yield-Regression" target="_blank">https://github.com/AustinJia-code/Yield-Regression</a>*
-
-***Language**: Python*
 <hr>
 
 ### About

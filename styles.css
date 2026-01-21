@@ -932,3 +932,19 @@ code[class*="language-"] {
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+.Hotspot {
+  background: rgba(0, 0, 0, 0.75);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.HotspotAnnotation {
+  white-space: nowrap;
+}

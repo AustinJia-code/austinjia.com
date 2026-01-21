@@ -2,8 +2,6 @@
 A vision-guided servo arm.
 
 ***Repository**: Private*
- 
-***Language**: Python*
 <hr>
 
 ### Demo

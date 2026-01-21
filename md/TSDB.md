@@ -2,8 +2,6 @@
 A database implementation for timeseries data.
 
 ***Repository**: <a href="https://github.com/AustinJia-code/TimeseriesDB" target="_blank">https://github.com/AustinJia-code/TimeseriesDB</a>*
-
-***Language**: C++*
 <hr>
 
 ### About

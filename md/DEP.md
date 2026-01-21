@@ -2,8 +2,6 @@
 Building a depth map using stereo vision.
 
 ***Repository**: <a href="https://github.com/AustinJia-code/Splat" target="_blank">https://github.com/AustinJia-code/Splat</a>*
- 
-***Languages**: C++, Python*
 <hr>
 
 ### Demo

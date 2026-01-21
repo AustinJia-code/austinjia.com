@@ -2,8 +2,6 @@
 A self-tuning PID controller.
 
 ***Repository**: <a href="https://github.com/AustinJia-code/Adaptive-PID" target="_blank">https://github.com/AustinJia-code/Adaptive-PID</a>*
- 
-***Language**: Python*
 <hr>
 
 ### About

@@ -2,8 +2,6 @@
 A whitted-style raytracer with Phong interpolation, cubemapping and textures.
 
 ***Repository**: Private*
-
-***Language**: C++*
 <hr>
 
 ### General

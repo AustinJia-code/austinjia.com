@@ -1,14 +1,28 @@
 # FTC Robotics</br>
 President of FTC Robotics team 14361 CPHS ROBOLOBOS GREEN, 2022-2023. </br>
 
-***Repository**: <a href="https://github.com/AustinJia-code/14361-Worlds" target="_blank">https://github.com/AustinJia-code/14361-Worlds</a>*
-
-***Languages**: Java*
+***Repository**: <a href="https://github.com/AustinJia-code/14361-Worlds" target="_blank">https://github.com/AustinJia-code/14361-Worlds</a>*\
+***Hardware**: <a href="https://a360.co/3NTXahv" target="_blank">https://a360.co/3NTXahv</a>*
 <hr>
 
 ### About
 Led design, manufacturing, and programming of 18in<sup>3</sup> robot.
-<center><iframe src="https://myk121955.autodesk360.com/shares/public/SHd38bfQT1fb47330c99fbb0397123948b27?mode=embed" width="640" height="480" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"  frameborder="0"></iframe></center>
+<center>
+<model-viewer src="/images/FTC/Goose.glb" style="width: 100%; height: 500px;"  ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1.19" exposure="0.26" environment-image="legacy" camera-orbit="64.87deg 70.5deg 121.7m" field-of-view="35deg" camera-target="0m 13m 0m">
+    <button class="Hotspot" slot="hotspot-1" data-position="7.359832048416138m 11.749303768592606m 12.990467779067876m" data-normal="1m 0m 0m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Counterspring</div>
+    </button><button class="Hotspot" slot="hotspot-2" data-position="2.7751087935311602m -1.5996859321476347m 13.856965952772972m" data-normal="0m -1.3435883843274954e-7m 0.9999999999999911m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Odometry</div>
+    </button><button class="Hotspot" slot="hotspot-3" data-position="6.083744395378261m 23.275917705084296m 1.8314347172323178m" data-normal="-0.08295221798992283m 0.016640070223285165m 0.9964145912186938m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Linebreak Sensor</div>
+    </button><button class="Hotspot" slot="hotspot-4" data-position="8.751331794880628m 0.6222736338965458m -3.8447055361281794m" data-normal="0m -0.9999999999999911m -1.3435883843274954e-7m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Color Sensor</div>
+    </button><button class="Hotspot" slot="hotspot-5" data-position="16.10594181014659m 6.0093715277619m -12.75843089298865m" data-normal="0.7114175396949739m 0.5388652556133766m 0.4511200732699452m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Mecanum Wheel</div>
+    </button>
+</model-viewer>
+
+</center>
 
 ### Autonomous
 * Used pathing libraries to generate and follow consistent splines for fully computer-driven movement

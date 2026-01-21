@@ -2,8 +2,6 @@
 3D search, path generation, and modelling.
 
 ***Repository**: <a href="https://github.com/AustinJia-code/Bezier-Visualizer" target="_blank">https://github.com/AustinJia-code/Bezier-Visualizer</a>*
- 
-***Languages**: C++, Python*
 <hr>
 
 ### Basic Beziers

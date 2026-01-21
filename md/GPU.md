@@ -2,8 +2,6 @@
 A weekend toy simulator exploring CUDA.
 
 ***Repository**: <a href="https://github.com/AustinJia-code/N-Body" target="_blank">https://github.com/AustinJia-code/N-Body</a>*
-
-***Languages**: C++, CUDA*
 <hr>
 
 ### About
