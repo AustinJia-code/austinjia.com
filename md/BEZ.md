@@ -5,8 +5,13 @@
 <hr>
 
 ### Basic Beziers
-Generates n-degree Bezier curves with and displays them with SFML visualization.\
-Calculations are done with De Casteljau's algorithm, which although naive and expensive, allows for the classic Bezier visualization.
+Beziers are a useful and simple way to represent/generate smooth splines found
+in fields such as graphics, robotics, and more.
+
+The C++ code generates n-degree Bezier curves and displays them with SFML visualization. You can modify the control points and see intuitively how
+it effects interpolation.
+
+Calculations are done with De Casteljau's algorithm, which although naive and expensive, allows for the classic interpolated visualization:
 
 <center>
     <img src="/images/BEZ.png" width="400" 
@@ -14,8 +19,9 @@ Calculations are done with De Casteljau's algorithm, which although naive and ex
 </center>
 
 ### Extending to 3D
-Beziers are easily extended to 3D. I used closed form cubic beziers to build a waypoint path for a drone.
+Beziers are easily extended to 3D. I used closed form cubic beziers to build a waypoint path for a simulated drone.
 The curves form a C1 continous spline, which promises a visually smooth output.
+In mathematial terms, these curves have a continuous velocity function.
 
 One consideration for using Beziers as a path was node density. There is no guarantee for uniform output density when using fixed-step delta-t sampling: 
 
@@ -24,7 +30,7 @@ One consideration for using Beziers as a path was node density. There is no guar
          style="height: auto;">
 </center>
 
-Instead, I recursively built the path by sampling halfway between control points until their euclidean distance was lower than a constant δ:
+To fix the inconsistent euclidean spacing, I recursively built the path by sampling halfway between control points until their distance was lower than some constant δ:
 
 <center>
     <img src="/images/BEZ/RecursiveSampling.png" width="500" 
@@ -40,16 +46,22 @@ following this path. I included a KD-tree to optimize node-lookahead intersectio
          style="height: auto;">
 </center>
 
-I also added an RRT* path planner for dynamic planning. This allows the drone to follow a valid path
-between two points:
+I also added an RRT* path planner for dynamic planning. This allows the drone to buuld and follow a valid path between two points. 
+
+RRT* is a path-planner akin to A*. However, while A* is designed for search in discretized space (graphs, grids, etc), RRT* is designed to work for continuous domains. Compared to discretizing the domain, this allows for faster computation and interesting movement:
 <center>
     <img src="/images/BEZ/RRT.gif" width="500" 
          style="height: auto;">
 </center>
 
-This is especially useful for obstacle avoidance. If we set the original bezier spline and an
-object along its path, we can patch the spline with an RRT* path between the cut off sections:
+I set a maximum iteration count, which is why the path is not quite optimal.
+
+Having this tool is especially useful for implementing obstacle avoidance. If we set the original bezier spline and an object along its path, we can patch the spline with an RRT* path between the cut off sections:
 <center>
     <img src="/images/BEZ/RRTPatch.gif" width="500" 
          style="height: auto;">
 </center>
+
+### Future Work
+This project feels incomplete without motion profiling, fast replanning, and
+task integration. More to come :-).

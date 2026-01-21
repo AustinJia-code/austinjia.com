@@ -142,7 +142,7 @@ Response sample:
 ```
 
 ### Dashboard
-I had Cursor write me a front end that polls the server for active (in-memory) tags
+I had Cursor write me a frontend that polls the server for active (in-memory) tags
 to display their data:
 <center><img src="images/TSDB/dash.png" width="600" height=auto></img></center>
 
