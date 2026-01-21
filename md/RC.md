@@ -9,7 +9,7 @@ Group project with some friends from the Carother's residence hall basement.
 ### Model
 <center>
   <model-viewer
-    src="/images/RC/RC.glb"
+    src="/images/RC/RCCompressed.glb"
     style="width: 100%; height: 400px;"
     camera-controls
     tone-mapping="neutral"

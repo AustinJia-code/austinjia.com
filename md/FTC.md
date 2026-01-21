@@ -8,7 +8,7 @@ President of FTC Robotics team 14361 CPHS ROBOLOBOS GREEN, 2022-2023. </br>
 ### About
 Led design, manufacturing, and programming of 18in<sup>3</sup> robot.
 <center>
-<model-viewer src="/images/FTC/Goose.glb" style="width: 100%; height: 500px;"  ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1.19" exposure="0.26" environment-image="legacy" camera-orbit="64.87deg 70.5deg 121.7m" field-of-view="35deg" camera-target="0m 13m 0m">
+<model-viewer src="/images/FTC/GooseCompressed.glb" style="width: 100%; height: 500px;"  ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1.19" exposure="0.26" environment-image="legacy" camera-orbit="64.87deg 70.5deg 121.7m" field-of-view="35deg" camera-target="0m 13m 0m">
     <button class="Hotspot" slot="hotspot-1" data-position="7.359832048416138m 11.749303768592606m 12.990467779067876m" data-normal="1m 0m 0m" data-visibility-attribute="visible">
         <div class="HotspotAnnotation">Counterspring</div>
     </button><button class="Hotspot" slot="hotspot-2" data-position="2.7751087935311602m -1.5996859321476347m 13.856965952772972m" data-normal="0m -1.3435883843274954e-7m 0.9999999999999911m" data-visibility-attribute="visible">

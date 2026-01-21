@@ -6,7 +6,7 @@ A mechanical binary calculator, inspired by the [Curta](https://en.wikipedia.org
 
 ### Model
 <center>
-<model-viewer src="/images/CALC/Burta.glb" style="width: 100%; height: 500px;" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1.47" exposure="0.3" environment-image="legacy" shadow-softness="1" camera-orbit="406.9deg 63deg 0.2605m" field-of-view="30deg" camera-target="0m 0.02m 0m">
+<model-viewer src="/images/CALC/BurtaCompressed.glb" style="width: 100%; height: 500px;" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1.47" exposure="0.3" environment-image="legacy" shadow-softness="1" camera-orbit="406.9deg 63deg 0.2605m" field-of-view="30deg" camera-target="0m 0.02m 0m">
     <button class="Hotspot" slot="hotspot-1" data-position="0.043168294859473245m 0.051434467075687926m 0.009674357841249728m" data-normal="0.6344661192567151m -0.004908074105167982m 0.7729350906278625m" data-visibility-attribute="visible">
         <div class="HotspotAnnotation">Carry Lever</div>
     </button><button class="Hotspot" slot="hotspot-2" data-position="0.057697815328487764m 0.008962207776377766m 0.022058733914802613m" data-normal="0.9702957057419038m 0m 0.24192197795739995m" data-visibility-attribute="visible">
