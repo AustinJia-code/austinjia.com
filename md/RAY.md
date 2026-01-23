@@ -57,20 +57,33 @@ alpha + beta + upsilon - 1 if inside triangle
 
 
 There may be some bugs, as I didn't implement every check
-<iframe src="https://www.desmos.com/3d/emhmtqyta1" width="800" height="600" style="border: 1px solid black;"></iframe>
+<center>
+<iframe src="https://www.desmos.com/3d/emhmtqyta1" width="600" height="600"></iframe>
+</center>
 
 ### More Intersections
 Intersections can be performed on other primitives, such as cylinders.\
 In another project, I implemented this with frame transforms. The algorithm looked something like:
 1. Unproject screen vector into world space
-2. Calculate the transformation that moves the cylinder to start at (0, 0, 0)
-3. Calculate the rotation quaternion that aligns the cylinder to (0, 1, 0)
+2. Calculate the transformation that moves the cylinder to start at $(0, 0, 0)$
+3. Calculate the rotation quaternion that aligns the cylinder to $(0, 1, 0)$
 4. Apply this frame transformation to the world vector (essentially getting the world vector in cylinder local space)
-5. Project the world vector onto XZ (simply disregard the Z value)
+5. Project the world vector onto $XZ$ (simply disregard the $Z$ value)
 6. Calculate this vector's intersection with the cylinder's radius - this will return any body intersections
-7. Calculate the world vector's position when y is at 0 and h (h = cylinder height)
-8. If X and Z and these values are within the radius, cap intersection
+7. Calculate the world vector's position when $y$ is at $0$ and $h$ ($h$ = cylinder height)
+8. If $X$ and $Z$ and these values are within the radius, cap intersection
 9. Nearest intersection is at the smallest t-value along the world vector that hit\
 Demo:
 
-<center><video src="/images/RAY/interactivity.mp4" width="600" height=auto controls></video></center>
+<center>
+  <video 
+    src="images/RAY/interactivity-fast.mp4" 
+    width="600" 
+    height="auto" 
+    autoplay 
+    muted 
+    loop 
+    playsinline 
+    controls>
+  </video>
+</center>
