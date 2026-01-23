@@ -5,7 +5,18 @@ A vision-guided servo arm.
 <hr>
 
 ### Demo
-<center><video src="images/RBT/Bonus.mp4" width="600" height=auto controls></video></center>
+<center>
+  <video 
+    src="images/RBT/Bonus-Fast.mp4" 
+    width="600" 
+    height="auto" 
+    autoplay 
+    muted 
+    loop 
+    playsinline 
+    controls>
+  </video>
+</center>
 
 ### Vision
 Implemented laser-dot detection with OpenCV

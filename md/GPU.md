@@ -39,6 +39,7 @@ is the most important part of writing fast programs :).
 ### Comparison
 All tests were run with 5000 particles over ~10 seconds with no limit on step
 speed besides significant display and memory overhead:
+
 <div style = "display: flex; align-items: center; gap: 16px;">
     <img src = "/images/GPU/CPU.gif" width = "320" style = "height: auto;">
     <div>

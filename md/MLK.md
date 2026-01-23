@@ -35,13 +35,13 @@ as there are far too many unique values for a neural net to extract meaningful d
 However, when year is removed and the yields are plotted by season, an obvious
 pattern emerges:
     
-<img src="/images/MLK/GORDOBOB_7_0.png" width="600" style="height: auto;">
+<center><img src="/images/MLK/GORDOBOB_7_0.png" width="600" style="height: auto;"></center>
     
 To take advantage of this, we converted all dates to season and one-hot encoded them.
 
 Another interesting feature was age:
 
-<img src="/images/MLK/GORDOBOB_9_0.png" width="600" style="height: auto;">
+<center><img src="/images/MLK/GORDOBOB_9_0.png" width="600" style="height: auto;"></center>
     
 Unfortunately, dairy cows often die around five years old, and those who make it
 are weak :(. There is clearly a strong signal here, but it is non-linear. While
