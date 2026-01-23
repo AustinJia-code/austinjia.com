@@ -32,7 +32,7 @@ Combining eight such point clouds with transformations:
 
 Poor Fred is lost in the sauce! However, we can definitely reduce some of the clutter with the following masks:
 1. The background doesn't matter, so we can mask out anything too far from the world origin. 
-2. The algorithm color matches directly from the images, so any sharp color changes may be reflected at edges where depth also changes rapidly. Empirically for this scene, we need to filter out black pixels that attach to the pumpking (likely sampled from my backpack).
+2. The algorithm color matches directly from the images, so any sharp color changes may be reflected at edges where depth also changes rapidly. Empirically for this scene, we need to filter out black pixels that attach to the pumpkin (likely sampled from my backpack).
 
 Fred says "Boo!":
 <center><img src="/images/DEP/pumpkin.gif" width="300" style="height: auto;"></center>
