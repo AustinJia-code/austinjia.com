@@ -49,5 +49,5 @@ on the result. If the confidence of a pixel disparity is low, a Weighted-Least-S
 filter uses nearby high confidence pixels to fill in the value.
 
 ## Future Work
-There are still obvious issues, which I believe stem from hardware and calibration,
+There are still obvious issues, which I believe stem from hardware and calibration.
 Hopefully I can address these soon :-).
