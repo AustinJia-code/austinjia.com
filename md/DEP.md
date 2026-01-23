@@ -41,7 +41,7 @@ Fred says "Boo!":
 There is a lot of splotchiness to be addressed. To get rid of as much as possible,
 we can tune some parameters as well as use left/right matching:
 
-<center><img src="/images/DEP/pumpkin_disparity.jpg" width="320" style="height: auto;"><img src="/images/DEP/disp_filtered.png" width="320" style="height: auto;"></center>
+<center><img src="/images/DEP/pumpkin_disparity.jpg" width="320" style="height: auto;">   <img src="/images/DEP/disp_filtered.png" width="320" style="height: auto;"></center>
 <center><i>Naive vs. Filtered Disparity</i></center></br>
 Originally, my code tried to find how far a pixel from the left image shifted
 in the left image, we can compare the results and make a more educated decision
