@@ -1,8 +1,15 @@
 # Run in root: ./run
-### ctrl-f5 to reload after edit, use incognito\
-### add MD, link it in index.html, add an image to pages.js\
 
-Video compression:
+### Adding a page:
+1. Write the ```.md``` in ```/md```
+2. Add the url extension to ```hashToFile``` in ```/javascript/pages.js```
+3. Add the TOC link in ```index.html``` under ```<!-- TOC -->```
+
+### Run:
+1. ./run
+2. ctrl-f5 to reload after edit, use incognito
+
+### Video compression cmd:
 ```
 ffmpeg -i original_video.mp4 -vcodec libx264 -preset slow -crf 28 -vf "scale=-2:720" -r 30 -g 60 -pix_fmt yuv420p -movflags +faststart -acodec aac -b:a 96k output_web.mp4
 ```
