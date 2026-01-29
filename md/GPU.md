@@ -67,6 +67,7 @@ speed besides significant display and memory overhead:
     </div>
 </div>
 
+
 ### GPU Implementation
 The GPU version uses a tiled CUDA kernel to reduce global memory traffic and
 expose as much parallelism as possible while keeping the algorithm identical to
@@ -108,8 +109,7 @@ Two synchronizations are required per tile:
 1. After loading shared memory, to ensure all particles are visible.
 2. After computation, before the next tile overwrites shared memory.
 
-**Conclusion**\
-While more advanced methods (Barnes–Hut, spatial partitioning,
-multi-kernel pipelines) could further improve asymptotic performance, this
-implementation demonstrates a clear and measurable advantage of GPU parallelism
-over both single-threaded and OMP CPU approaches.
+**Final Thoughts**\
+While more advanced methods (Barnes–Hut, spatial partitioning, multi-kernel
+pipelines) could further improve asymptotic performance, this implementation
+helped me build a stronger mental model on the advantages and strengths of GPU parallelism over both single/multi-threaded CPU implementations.
