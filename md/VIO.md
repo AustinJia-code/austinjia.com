@@ -236,7 +236,7 @@ while (imu_batch.size () < 1000)
     // Collect samples from the "idle" period at the start of the dataset
 }
 
-Eigen::Vector3d avg_gyro = sum_gyro / (double) imu_batch.siz e();
+Eigen::Vector3d avg_gyro = sum_gyro / (double) imu_batch.size ();
 ekf.set_bias (initial_accel_bias, avg_gyro);
 ```
 
