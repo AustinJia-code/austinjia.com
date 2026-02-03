@@ -4,13 +4,26 @@ Fused stereo vision and IMU dead reckoning.
 ***Repository**: <a href="https://github.com/AustinJia-code/VIO" target="_blank">https://github.com/AustinJia-code/VIO</a>*
 <hr>
 
+### Demo
+<center>
+  <video 
+    src="images/VIO/VIO_web.mp4" 
+    width="600" 
+    height="auto" 
+    autoplay 
+    muted 
+    loop 
+    playsinline 
+    controls
+    style="display: block; margin: 0 auto; border: none; outline: none; clip-path: inset(0 2px 2px 0);">
+  </video>
+</center>
+
 ### Preface
 This repo started as an extension of [Depth Mapping](austinjia.vercel.app/#depth-map).
 It got a bit out of hand and is hopelessly broken for all practical applications,
 but the technical stuff is quite interesting so I decided to write it up.
 Hopefully I am able to fix things up once I learn a bit more :-).
-
-Images and videos coming soon.
 
 
 ### Goal
@@ -42,22 +55,22 @@ IMU readings, and motion-capture ground truth.
 The system is a pipeline with three main stages:
 
 ```
-Stereo Images (20 Hz)          IMU Samples (80 Hz)
-       |                              |
-       v                              v
-  Visual Odometry                EKF Predict
-  (feature tracking,            (integrate accel
-   depth estimation,             and gyro between
-   PnP RANSAC)                   camera frames)
-       |                              |
-       +-------> EKF Update <---------+
-                    |
-                    v
-              Fused 6-DOF Pose
-                    |
-                    v
-            UDP Telemetry Stream
-            (Python 3D Plotter)
+        Stereo Images (20 Hz)          IMU Samples (80 Hz)
+                |                              |
+                v                              v
+          Visual Odometry                EKF Predict
+          (feature tracking,            (integrate accel
+          depth estimation,             and gyro between
+           PnP RANSAC)                   camera frames)
+                |                              |
+                +-------> EKF Update <---------+
+                               |
+                               v
+                        Fused 6-DOF Pose
+                               |
+                               v
+                      UDP Telemetry Stream
+                       (Python 3D Plotter)
 ```
 
 For every camera frame, roughly 4 IMU samples have arrived since the last
@@ -92,6 +105,9 @@ P2 = 32 * 3 * blockSize * blockSize;   // Large disparity jumps (penalized more)
 
 ORB matches were noisy, inconsistent between frames, and produced terrible
 motion estimates.
+
+<center><img src="/images/VIO/ORB.png" width="600" style="height: auto;"></center>
+<center><i>ORB Stereo Matches</i></center></br>
 
 **Lucas-Kanade optical flow**
 Instead of independently detecting and matching features in each frame, you
