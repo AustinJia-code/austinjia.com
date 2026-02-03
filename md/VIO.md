@@ -22,7 +22,8 @@ Fused stereo vision and IMU dead reckoning.
 ### Preface
 This repo started as an extension of [Depth Mapping](austinjia.vercel.app/#depth-map).
 It got a bit out of hand and is hopelessly broken for all practical applications,
-but the technical stuff is quite interesting so I decided to write it up.
+hence the lack of any meaningful benchmarking or ground-truth comparison.
+Regardless, the technical stuff is quite interesting so I decided to write it up.
 Hopefully I am able to fix things up once I learn a bit more :-).
 
 
