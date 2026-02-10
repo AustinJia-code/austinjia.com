@@ -367,6 +367,8 @@ main video {
   align-items: flex-start;
   z-index: 1000;
   overflow: hidden;
+  /* Reserve space so the TOC list doesn't run under the git/email icons */
+  padding-bottom: 7rem;
 }
 
 .toc-title {
@@ -424,8 +426,108 @@ main video {
   list-style: none;
   padding: 0;
   margin: 0;
-  width: 100%;
+  /* Shift the scroll area right so the left scrollbar sits closer to the text */
+  margin-left: 1.25rem;
+  width: calc(100% - 1.25rem);
   margin-top: 1.25rem;
+  /* Fill remaining height between title area and bottom icons */
+  flex: 1 1 auto;
+  min-height: 0; /* critical for flex + overflow scrolling */
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Put scrollbar on the left while keeping content left-to-right */
+  direction: rtl;
+  text-align: left;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--accent-color) transparent; /* Firefox */
+
+  /* Fade overlays (do NOT affect scrollbar/buttons like mask-image does) */
+  position: relative;
+  --toc-fade-top-opacity: 0;
+  --toc-fade-bottom-opacity: 0;
+  --toc-fade-height: 1.6rem;
+  /* Leave the scrollbar area un-faded */
+  --toc-scrollbar-safe-area: 0.75rem;
+}
+
+.toc ul::before,
+.toc ul::after {
+  content: "";
+  display: block;
+  pointer-events: none;
+  z-index: 5;
+  margin-left: var(--toc-scrollbar-safe-area);
+  width: calc(100% - var(--toc-scrollbar-safe-area));
+}
+
+.toc ul::before {
+  position: sticky;
+  top: 0;
+  height: var(--toc-fade-height);
+  margin-bottom: calc(-1 * var(--toc-fade-height));
+  background: linear-gradient(to bottom, var(--background-color) 0%, rgba(0, 0, 0, 0) 100%);
+  opacity: var(--toc-fade-top-opacity);
+}
+
+.toc ul::after {
+  position: sticky;
+  bottom: 0;
+  height: var(--toc-fade-height);
+  margin-top: calc(-1 * var(--toc-fade-height));
+  background: linear-gradient(to top, var(--background-color) 0%, rgba(0, 0, 0, 0) 100%);
+  opacity: var(--toc-fade-bottom-opacity);
+}
+
+/* Restore normal text direction for TOC contents */
+.toc ul > * {
+  direction: ltr;
+}
+
+.toc ul li {
+  width: 100%;
+}
+
+/* TOC scrollbar styling (match main scrollbar, but scoped) */
+.toc ul::-webkit-scrollbar {
+  width: 0.22rem;
+}
+
+/* Disable scrollbar arrows/buttons (Edge/Chromium) */
+.toc ul::-webkit-scrollbar-button {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Edge can be picky: disable all button variants explicitly */
+.toc ul::-webkit-scrollbar-button:single-button,
+.toc ul::-webkit-scrollbar-button:single-button:vertical:decrement,
+.toc ul::-webkit-scrollbar-button:single-button:vertical:increment,
+.toc ul::-webkit-scrollbar-button:single-button:horizontal:decrement,
+.toc ul::-webkit-scrollbar-button:single-button:horizontal:increment,
+.toc ul::-webkit-scrollbar-button:start:decrement,
+.toc ul::-webkit-scrollbar-button:end:increment {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.toc ul::-webkit-scrollbar-track {
+  /* Make the scrollbar much shorter (responsive for short viewports) */
+  margin-top: clamp(0.75rem, 4vh, 2.75rem);
+  margin-bottom: clamp(0.75rem, 4vh, 2.75rem);
+  box-shadow: none;
+  border-radius: 10px;
+}
+
+.toc ul::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 10px;
+}
+
+/* Keep the divider aligned with links (overrides inline style) */
+.toc ul hr {
+  margin-left: 1.875rem !important;
 }
 
 /* Each link */
@@ -438,7 +540,8 @@ main video {
   padding: 0.625rem 0;
   transition: color 0.3s ease, font-weight 0.3s ease, font-size 0.3s ease;
   color: var(--text-color);
-  margin-left: 3.125rem;
+  /* Compensate for the TOC scroll area shift */
+  margin-left: 1.875rem;
   width: fit-content;
 }
 
@@ -516,13 +619,16 @@ main::after {
 .social-links {
   position: fixed;
   bottom: 1.25rem;
-  left: 1.25rem;
+  left: 1.875rem;
   display: flex;
   align-items: center; /* Add this line */
   gap: 0.9375rem;
   z-index: 1000;
   margin-left: 3.125rem;
   margin-bottom: 0.9375rem;
+  /* When the TOC scrollbar appears (short heights), Edge shifts TOC text right.
+     JS mirrors that shift here to keep the icons aligned with the TOC column. */
+  transform: translateX(var(--toc-scrollbar-shift, 0px));
 }
 
 /* Icon Styling */

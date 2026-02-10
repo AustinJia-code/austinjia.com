@@ -5,10 +5,36 @@ document.addEventListener("DOMContentLoaded", function () {
   const tocTitle = document.getElementById("menu-button");
   const tocSubtitle = document.getElementById("menu-button2");
   const toc = document.querySelector(".toc");
+  const tocScroll = document.querySelector(".toc ul");
   let carouselActive = false;
   let currentPage = null; // Track the current active page
   let lastHoveredPage = "default"; // Track the last hovered page
   let isHovering = false; // Track if currently hovering over a TOC item
+
+  // TOC fade: only fade when there is more content to scroll.
+  function updateTocFade() {
+    if (!tocScroll) return;
+    // If there's no overflow, no fades.
+    const maxScroll = tocScroll.scrollHeight - tocScroll.clientHeight;
+    if (maxScroll <= 1) {
+      tocScroll.style.setProperty('--toc-fade-top-opacity', '0');
+      tocScroll.style.setProperty('--toc-fade-bottom-opacity', '0');
+      document.documentElement.style.setProperty('--toc-scrollbar-shift', '0px');
+      return;
+    }
+
+    const top = tocScroll.scrollTop;
+    const atTop = top <= 1;
+    const atBottom = top >= (maxScroll - 1);
+
+    // Fade only when there is more content in that direction.
+    tocScroll.style.setProperty('--toc-fade-top-opacity', atTop ? '0' : '1');
+    tocScroll.style.setProperty('--toc-fade-bottom-opacity', atBottom ? '0' : '1');
+
+    // Keep git/email icons aligned with the TOC text when Edge shows scrollbar UI.
+    // (Scrollbar-on-left via RTL can shift the content column when overflow starts.)
+    document.documentElement.style.setProperty('--toc-scrollbar-shift', '12px');
+  }
   
   // Configure marked.js to add language classes to code blocks
   if (typeof marked !== 'undefined') {
@@ -28,6 +54,14 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       langPrefix: 'language-'
     });
+  }
+
+  // Keep TOC fades in sync with scroll position/viewport
+  if (tocScroll) {
+    tocScroll.addEventListener('scroll', updateTocFade, { passive: true });
+    window.addEventListener('resize', updateTocFade);
+    // Initialize after first layout
+    requestAnimationFrame(updateTocFade);
   }
   
   // Function to apply syntax highlighting and LaTeX rendering
