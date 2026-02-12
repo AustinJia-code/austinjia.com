@@ -253,3 +253,7 @@ Networks are pretty fun! For a separate weekend project, check out
 [AustinJia-code/CSMA](https://github.com/AustinJia-code/CSMA), where I
 implemented 802.11a-esque CSMA. This solves multi-access readers and writers
 trying to communicate in shared airspace at the link layer. 
+
+### Future Work
+* Variable congestion management
+* Bit-flipping hazard + checksums
