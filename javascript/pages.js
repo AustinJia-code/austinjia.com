@@ -206,6 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
   // Hash to file mapping
   const hashToFile = {
+    'compiler': 'BITC.md',
     'pacer': 'NET.md',
     'dead-reckoning': 'VIO.md',
     'n-body': 'GPU.md',
