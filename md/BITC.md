@@ -15,16 +15,19 @@ validating structure/syntax for the parser down the line.
 
 ### Parser
 The parser converts tokens to an abstract syntax tree, which is ironically a
-more concrete representation of the code structure.
+more concrete representation of the code structure. I built out a 
+recursive-descent parser, which evaluates each token in order, recursively
+moving to the next token within each token eval call, and returning in order of
+precedence.
+
+The concept was a bit hard to wrap my head around, so here is an example:
 
 ### Code Generation
 The code generation converts the abstract syntax tree to x86.
 
-### Optimization
-The naive implementation was so bad that I just had to improve it a bit.
-Originally, values were individually popped and pulled to the stack to be
-operated on. For example, something as simple as ```2 + 3``` would be translated
-to:
+
+This naive implementation was so bad that I just had to improve it a bit (to a 
+naive++ implmementation). Because values were individually popped and pulled to the stack to be operated on, something as simple as ```2 + 3``` would be translated to:
 ```cpp
 push 2
 push 3
@@ -33,10 +36,19 @@ pop edx
 add eax edx
 ```
 
-Suboptimal... Instead, the parser does a run-through after generation folding
-integer expressions such that the add is never even evaluated at runtime. 
-The example above is still meaningful when adding variables (all variables are
-currently treated as volatile), so I implemented some basic register allocation.
+The aformentioned naive++ implementation is register allocation with stack
+spill.
+
+*only use 3*
+*when get deep spill no good*
+*future work here...*
+
+### Optimization
+If optimization is on, the compiler does a run-through after generation to fold
+integer expressions such that constant operations are never evaluated at
+runtime. Additionally, it checks for dead-branches where the conditional is
+either always or never true. In these cases, it treates the branch block as a
+normal block.
 
 ### Testbench (side quest)
 For better or for worse, I really dislike dependencies. One thing I've been
