@@ -138,12 +138,10 @@ files requires a separate run harness, and furthermore cross-file dependencies
 are blind to run success. Right now, the output warns for dependencies not
 initialized, and verifying their correctness is left to the programmer.
 
-Claude helped massively with actually writing the tests, which I of course
-manually validated.
+Claude helped massively with writing the actual tests, which I manually validated.
 
 ### Future Work
 Beyond the endless list of C language features I could add support for, there
 are some other huge concepts I could explore with this project. ELF files were
 one of the things I never fully understood in Computer Architecture, so
-implementing a linker would teach me a lot. However, I am totally uninspired to
-follow through, so it will be some time before I get to it.
+implementing an assembler and linker would teach me a lot. However, I am totally uninspired to follow through, so it will be some time before I get to it.
