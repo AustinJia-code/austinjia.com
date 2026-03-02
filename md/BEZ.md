@@ -62,6 +62,12 @@ Having this tool is especially useful for implementing obstacle avoidance. If we
          style="height: auto;">
 </center>
 
+It was a pretty quick change to add a naive replanner, which simply retriggers
+on a time interval. Here it is replanning threatened paths given moving obstacles:
+<center>
+    <img src="/images/BEZ/Replan.gif" width="500" 
+         style="height: auto;">
+</center>
+
 ### Future Work
-This project feels incomplete without motion profiling, fast replanning, and
-task integration. More to come :-).
+* Motion profiling
