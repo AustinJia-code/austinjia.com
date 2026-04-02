@@ -14,7 +14,7 @@ it effects interpolation.
 Calculations are done with De Casteljau's algorithm, which although naive and expensive, allows for the classic interpolated visualization:
 
 <center>
-    <img src="/images/BEZ.png" width="400" 
+    <img src="/images/ALL/BEZ.png" width="400" 
          style="height: auto;">
 </center>
 

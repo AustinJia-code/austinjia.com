@@ -13,9 +13,9 @@ Generating STLs with Signed Distance Fields  </br>
 </center>
 
 ### About
-3D-modeling is one of my few hobbies, and I have always wanted to build some
-sort of modeling engine. SDFs are an interesting and digestable avenue to doing
-that, with a few downfalls I will talk about later.
+I love CAD, and I have always wanted to build some sort of modeling engine. SDFs
+are an interesting and digestable avenue to doing that, with a few downfalls I
+will talk about later.
 
 The form above was generated in its entirety with [src/scripts/superblob.cpp](https://github.com/AustinJia-code/SDF2/blob/main/src/scripts/superblob.cpp):
 ```cpp
@@ -178,11 +178,30 @@ Here is the BambuLab decimation output, which takes the cube from 57.8MB and
 <center><img src="/images/SDF/superblob17564tris.png" width="600" style="height: auto;"></center>
 <center><i>Superblob Decimated STL</i></center></br>
 
+### Scripting
+I shrunk and adapted my [Bit-C Compiler](https://austinjia.vercel.app/#compiler)
+to cross-compile files into essentially what the `run_script` function does.
+This lets you edit scripts without having to recompile, turning the superblob
+snippet into:
+```c++
+# superblob.sdf - mirrors superblob.cpp
+
+sphere   = translate(sphere(28), 15, 15, 15)
+box      = rotate(box(40, 40, 40), Z, 10)
+cylinder = rotate(rotate(cylinder(10, 80), Y, 90), Z, 45)
+
+out      = difference(union(sphere, box, 5), cylinder, 5)
+```
+
+The out form is then turned into an STL.
+
 ### Further Thoughts
 In its current state, SDF2 is no good for engineering. This is for a multitude
 of reasons, the primary ones being marching cubes inherent inaccuracy, output
-size blowing up, and clunky controls (smooth union has a few quirks that makes
-it suboptimal as a fillet).
+size blowing up, and unintuitive controls (smooth union has a few quirks that
+makes it suboptimal as a fillet).
 
 However, it does accomplish the goal of being a fun tool to represent 3D forms
-in a cool way. I will take that : ).
+in a cool way.
+
+Not the worst outcome : )
