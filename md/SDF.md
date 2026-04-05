@@ -85,24 +85,26 @@ BoundingBox bbox () const override
 
 The beauty in this representation comes when combining objects. To illustrate,
 consider `union`. A `union` form has a pointer to two or more subforms, and its
-SDF wraps the sub-SDFs with a `min` function. Now the subforms will be related!
+SDF wraps the sub-SDFs with a `min` function. Now the subforms will be related
+via a single function, which correctly tells you how far you are from the
+combination of the two or if you are inside it!
 
 Furthermore, you can apply a smooth union by considering the relative distances
 to subforms. Intuitively, if you are close to both forms in a union, a smooth
 union SDF should report a larger distance than either of the subforms. If on
 the surface of one subform and far from the other, you can report 0.
 
-I did not go into any real detail here, so please read the code at
-[src/code/form](https://github.com/AustinJia-code/SDF2/tree/main/src/core/form)
+I don't want to fill this writeup with implementations, so if you are interested
+in that, take a look at [src/code/form](https://github.com/AustinJia-code/SDF2/tree/main/src/core/form). The code is very digestible.
 
-Also, credits to [Inigo Quilez](https://iquilezles.org/articles/distfunctions/)
-for many of the SDFs.
+Credits to [Inigo Quilez](https://iquilezles.org/articles/distfunctions/) for
+many of the SDFs.
 
 ### Marching Cubes
 To convert forms to trimeshes, I used the Marching Cubes algorithm. Simply put,
 you split the bounding box occupied by the form into a bunch of tiny cubes and 
 sample their vertices. You can then build triangles in each cube on a
-case-by-case basis.
+case-by-case basis. [Ben Anderson](https://www.cs.carleton.edu/cs_comps/0405/shape/marching_cubes.html) made a helpful visual.
 
 Initially I did this naively, truly stepping through each cube and sampling
 the form's SDF at each vertex. This was extremely slow, considering I was
