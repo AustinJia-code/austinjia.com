@@ -113,41 +113,11 @@ html, body {
   color: var(--background-color);
 }
 
-/* Code selection - use red highlight like everything else */
-pre ::selection,
-pre code ::selection,
-code ::selection,
-pre ::-moz-selection,
-pre code ::-moz-selection,
-code ::-moz-selection,
-pre[class*="language-"] ::selection,
-pre[class*="language-"] code ::selection,
-pre[class*="language-"] code[class*="language-"] ::selection,
-pre[class*="language-"] ::-moz-selection,
-pre[class*="language-"] code ::-moz-selection,
-pre[class*="language-"] code[class*="language-"] ::-moz-selection,
-pre[class*="language-"] .token ::selection,
-pre[class*="language-"] code[class*="language-"] .token ::selection,
-pre[class*="language-"] .token ::-moz-selection,
-pre[class*="language-"] code[class*="language-"] .token ::-moz-selection,
-pre[class*="language-"] code[class*="language-"] .token * ::selection,
-pre[class*="language-"] code[class*="language-"] .token * ::-moz-selection {
-  background-color: var(--accent-color) !important;
-  color: var(--background-color) !important;
-  text-shadow: none !important;
-}
-
-/* Override any Prism theme selection colors - most aggressive override */
+/* Code selection — match site accent color */
 pre[class*="language-"] *::selection,
 pre[class*="language-"] *::-moz-selection,
 code[class*="language-"] *::selection,
-code[class*="language-"] *::-moz-selection,
-pre[class*="language-"] code[class*="language-"] *::selection,
-pre[class*="language-"] code[class*="language-"] *::-moz-selection,
-pre[class*="language-"] code[class*="language-"] .token::selection,
-pre[class*="language-"] code[class*="language-"] .token::-moz-selection,
-pre[class*="language-"] code[class*="language-"] .token *::selection,
-pre[class*="language-"] code[class*="language-"] .token *::-moz-selection {
+code[class*="language-"] *::-moz-selection {
   background-color: var(--accent-color) !important;
   background: var(--accent-color) !important;
   color: var(--background-color) !important;
@@ -304,29 +274,27 @@ main video {
 
 .mobile-social {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  flex-direction: row;
+  gap: 1.5rem;
   margin-bottom: 2rem;
+  justify-content: center;
 }
 
 .mobile-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 2rem;
-  background-color: var(--accent-color);
-  color: var(--background-color);
-  text-decoration: none;
-  border-radius: 0.5rem;
   font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: 1.1rem;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-size: 1rem;
+  color: var(--accent-color);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
 .mobile-link:hover {
-  background-color: var(--accent2-color);
-  transform: translateY(-2px);
+  opacity: 0.7;
+  color: var(--accent-color);
 }
 
 .mobile-message {
@@ -347,10 +315,6 @@ main video {
     font-size: 1.1rem;
   }
   
-  .mobile-link {
-    padding: 0.8rem 1.5rem;
-    font-size: 1rem;
-  }
 }
 
 /* TOC Parameters */
@@ -707,7 +671,6 @@ main::after {
 
 /* Light mode */
 :root[data-theme="light"] .theme-toggle-label i,
-body[data-theme="light"] .theme-toggle-label i,
 .light-theme .theme-toggle-label i {
   color: #e5e5e5; /* light mode icon color (dark gray) */
 }
@@ -884,16 +847,9 @@ pre[class*="language-"] code[class*="language-"] {
   background-color: transparent !important;
 }
 
-/* Override any Prism theme background colors */
-:root:not([data-theme="light"]):not(.light-theme) pre[class*="language-"],
-:root:not([data-theme="light"]):not(.light-theme) pre[class*="language-"] code {
-  background-color: var(--code-block-bg) !important;
-}
-
-:root[data-theme="light"] pre[class*="language-"],
-:root[data-theme="light"] pre[class*="language-"] code,
-.light-theme pre[class*="language-"],
-.light-theme pre[class*="language-"] code {
+/* Ensure Prism never overrides the themed code background */
+pre[class*="language-"],
+pre[class*="language-"] code {
   background-color: var(--code-block-bg) !important;
 }
 
@@ -908,7 +864,6 @@ pre[class*="language-"] code[class*="language-"] {
 
 /* Code block variables for light mode */
 :root[data-theme="light"],
-body[data-theme="light"],
 .light-theme {
   --code-inline-bg: #f5f5f5;
   --code-inline-color: #333;
@@ -997,20 +952,7 @@ body[data-theme="light"],
   background: transparent !important;
 }
 
-/* Remove all text shadows and backgrounds from Prism tokens in dark mode */
-:root:not([data-theme="light"]):not(.light-theme) pre[class*="language-"] .token,
-:root:not([data-theme="light"]):not(.light-theme) code[class*="language-"] .token,
-:root:not([data-theme="light"]):not(.light-theme) pre[class*="language-"] .token *,
-:root:not([data-theme="light"]):not(.light-theme) code[class*="language-"] .token * {
-  text-shadow: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  filter: none !important;
-  -webkit-text-stroke: none !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-/* Ensure Prism theme doesn't add unwanted effects - both light and dark mode */
+/* Ensure Prism theme doesn't add unwanted effects */
 pre[class*="language-"] .token,
 code[class*="language-"] .token,
 pre[class*="language-"] .token *,
@@ -1053,4 +995,41 @@ code[class*="language-"] {
 
 .HotspotAnnotation {
   white-space: nowrap;
+}
+
+/* Loading Bar */
+#loading-bar {
+  position: fixed;
+  top: 0;
+  left: 25rem;
+  right: 0;
+  height: 2px;
+  z-index: 1002;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.15s ease;
+}
+
+#loading-bar.loading {
+  opacity: 1;
+}
+
+#loading-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 60%;
+  height: 100%;
+  background-color: var(--accent-color);
+}
+
+#loading-bar.loading::after {
+  animation: loading-sweep 1.2s ease-in-out infinite;
+}
+
+@keyframes loading-sweep {
+  0%   { left: -60%; }
+  100% { left: 110%; }
 }
