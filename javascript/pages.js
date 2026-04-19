@@ -9,26 +9,97 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let currentPage = null;
 
-  // === TOC FADE ===
-  function updateTocFade() {
-    if (!tocScroll) return;
-    const maxScroll = tocScroll.scrollHeight - tocScroll.clientHeight;
-    if (maxScroll <= 1) {
-      tocScroll.style.setProperty('--toc-fade-top-opacity', '0');
-      tocScroll.style.setProperty('--toc-fade-bottom-opacity', '0');
-      document.documentElement.style.setProperty('--toc-scrollbar-shift', '0px');
-      return;
-    }
-    const top = tocScroll.scrollTop;
-    tocScroll.style.setProperty('--toc-fade-top-opacity', top <= 1 ? '0' : '1');
-    tocScroll.style.setProperty('--toc-fade-bottom-opacity', top >= maxScroll - 1 ? '0' : '1');
-    document.documentElement.style.setProperty('--toc-scrollbar-shift', '12px');
-  }
-
+  // === TOC SCROLL: one entry per wheel tick ===
   if (tocScroll) {
-    tocScroll.addEventListener('scroll', updateTocFade, { passive: true });
-    window.addEventListener('resize', updateTocFade);
-    requestAnimationFrame(updateTocFade);
+    let targetIdx = null;
+    let resetTimer = null;
+
+    function itemScrollTop(item) {
+      return item.getBoundingClientRect().top - tocScroll.getBoundingClientRect().top + tocScroll.scrollTop;
+    }
+
+    function scrollByOneEntry(direction) {
+      const items = Array.from(tocScroll.querySelectorAll('li'));
+      if (items.length === 0) return;
+
+      let currentIdx;
+      if (targetIdx !== null) {
+        currentIdx = targetIdx;
+      } else {
+        const scrollTop = tocScroll.scrollTop;
+        currentIdx = 0;
+        let minDist = Infinity;
+        items.forEach((item, i) => {
+          const dist = Math.abs(itemScrollTop(item) - scrollTop);
+          if (dist < minDist) { minDist = dist; currentIdx = i; }
+        });
+      }
+
+      const nextIdx = Math.max(0, Math.min(items.length - 1, currentIdx + direction));
+      if (nextIdx === currentIdx) return;
+
+      targetIdx = nextIdx;
+      tocScroll.scrollTo({ top: itemScrollTop(items[nextIdx]), behavior: 'smooth' });
+
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { targetIdx = null; }, 400);
+    }
+
+    tocScroll.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      scrollByOneEntry(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    // === CUSTOM SCROLLBAR ===
+    const scrollbar = document.createElement('div');
+    scrollbar.className = 'toc-scrollbar';
+    const thumb = document.createElement('div');
+    thumb.className = 'toc-scrollbar-thumb';
+    scrollbar.appendChild(thumb);
+    toc.appendChild(scrollbar);
+
+    function updateScrollbar() {
+      const tocRect = toc.getBoundingClientRect();
+      const listRect = tocScroll.getBoundingClientRect();
+      scrollbar.style.top = (listRect.top - tocRect.top) + 'px';
+      scrollbar.style.height = listRect.height + 'px';
+
+      const ratio = tocScroll.clientHeight / tocScroll.scrollHeight;
+      scrollbar.style.opacity = ratio >= 1 ? '0' : '1';
+      if (ratio >= 1) return;
+
+      const trackH = scrollbar.clientHeight;
+      const thumbH = Math.max(ratio * trackH, 24);
+      const thumbTop = (tocScroll.scrollTop / (tocScroll.scrollHeight - tocScroll.clientHeight)) * (trackH - thumbH);
+      thumb.style.height = thumbH + 'px';
+      thumb.style.top = thumbTop + 'px';
+    }
+
+    tocScroll.addEventListener('scroll', updateScrollbar, { passive: true });
+    window.addEventListener('resize', updateScrollbar);
+    requestAnimationFrame(updateScrollbar);
+
+    let dragStartY, dragStartScrollTop;
+    thumb.addEventListener('mousedown', (e) => {
+      dragStartY = e.clientY;
+      dragStartScrollTop = tocScroll.scrollTop;
+      e.preventDefault();
+      document.addEventListener('mousemove', onDrag);
+      document.addEventListener('mouseup', onDragEnd);
+    });
+
+    function onDrag(e) {
+      const dy = e.clientY - dragStartY;
+      const trackH = scrollbar.clientHeight;
+      const thumbH = thumb.offsetHeight;
+      const scrollRange = tocScroll.scrollHeight - tocScroll.clientHeight;
+      tocScroll.scrollTop = dragStartScrollTop + (dy / (trackH - thumbH)) * scrollRange;
+    }
+
+    function onDragEnd() {
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('mouseup', onDragEnd);
+    }
   }
 
   // === MARKED CONFIG ===
@@ -140,8 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
     'raytracer': 'RAY.md',
     'burta': 'CALC.md',
     'rc-fpv': 'RC.md',
-    'ftc-robotics': 'FTC.md',
-    'education': 'EDU.md'
+    'ftc-robotics': 'FTC.md'
   };
 
   const fileToHash = {};
@@ -314,6 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
         window.location.hash = link.getAttribute('href').substring(1);
       });
     });
+
   }
 
 

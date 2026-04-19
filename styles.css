@@ -385,111 +385,56 @@ main video {
   font-weight: 400;
 }
 
-/* TOC Under Title */
+/* TOC list */
 .toc ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  /* Shift the scroll area right so the left scrollbar sits closer to the text */
   margin-left: 1.25rem;
   width: calc(100% - 1.25rem);
   margin-top: 1.25rem;
-  /* Fill remaining height between title area and bottom icons */
   flex: 1 1 auto;
-  min-height: 0; /* critical for flex + overflow scrolling */
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  /* Put scrollbar on the left while keeping content left-to-right */
-  direction: rtl;
-  text-align: left;
-  scrollbar-width: thin; /* Firefox */
-  scrollbar-color: var(--accent-color) transparent; /* Firefox */
-
-  /* Fade overlays (do NOT affect scrollbar/buttons like mask-image does) */
-  position: relative;
-  --toc-fade-top-opacity: 0;
-  --toc-fade-bottom-opacity: 0;
-  --toc-fade-height: 1.6rem;
-  /* Leave the scrollbar area un-faded */
-  --toc-scrollbar-safe-area: 0.75rem;
+  scrollbar-width: none;
+  scroll-snap-type: y mandatory;
 }
 
-.toc ul::before,
-.toc ul::after {
-  content: "";
-  display: block;
+.toc ul::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar */
+.toc-scrollbar {
+  position: absolute;
+  width: 2px;
+  left: 4rem;
   pointer-events: none;
-  z-index: 5;
-  margin-left: var(--toc-scrollbar-safe-area);
-  width: calc(100% - var(--toc-scrollbar-safe-area));
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-.toc ul::before {
-  position: sticky;
-  top: 0;
-  height: var(--toc-fade-height);
-  margin-bottom: calc(-1 * var(--toc-fade-height));
-  background: linear-gradient(to bottom, var(--background-color) 0%, rgba(0, 0, 0, 0) 100%);
-  opacity: var(--toc-fade-top-opacity);
+.toc-scrollbar-thumb {
+  position: absolute;
+  width: 100%;
+  background: var(--accent-color);
+  border-radius: 1px;
+  pointer-events: auto;
+  cursor: ns-resize;
+  transition: background-color 0.2s ease;
 }
 
-.toc ul::after {
-  position: sticky;
-  bottom: 0;
-  height: var(--toc-fade-height);
-  margin-top: calc(-1 * var(--toc-fade-height));
-  background: linear-gradient(to top, var(--background-color) 0%, rgba(0, 0, 0, 0) 100%);
-  opacity: var(--toc-fade-bottom-opacity);
-}
-
-/* Restore normal text direction for TOC contents */
-.toc ul > * {
-  direction: ltr;
+.toc-scrollbar-thumb:hover {
+  background: var(--accent-color);
 }
 
 .toc ul li {
   width: 100%;
+  scroll-snap-align: start;
 }
 
-/* TOC scrollbar styling (match main scrollbar, but scoped) */
-.toc ul::-webkit-scrollbar {
-  width: 0.22rem;
-}
-
-/* Disable scrollbar arrows/buttons (Edge/Chromium) */
-.toc ul::-webkit-scrollbar-button {
-  width: 0;
-  height: 0;
-  display: none;
-}
-
-/* Edge can be picky: disable all button variants explicitly */
-.toc ul::-webkit-scrollbar-button:single-button,
-.toc ul::-webkit-scrollbar-button:single-button:vertical:decrement,
-.toc ul::-webkit-scrollbar-button:single-button:vertical:increment,
-.toc ul::-webkit-scrollbar-button:single-button:horizontal:decrement,
-.toc ul::-webkit-scrollbar-button:single-button:horizontal:increment,
-.toc ul::-webkit-scrollbar-button:start:decrement,
-.toc ul::-webkit-scrollbar-button:end:increment {
-  width: 0;
-  height: 0;
-  display: none;
-}
-
-.toc ul::-webkit-scrollbar-track {
-  /* Make the scrollbar much shorter (responsive for short viewports) */
-  margin-top: clamp(0.75rem, 4vh, 2.75rem);
-  margin-bottom: clamp(0.75rem, 4vh, 2.75rem);
-  box-shadow: none;
-  border-radius: 10px;
-}
-
-.toc ul::-webkit-scrollbar-thumb {
-  background: var(--accent-color);
-  border-radius: 10px;
-}
-
-/* Keep the divider aligned with links (overrides inline style) */
+/* Keep the divider aligned with links */
 .toc ul hr {
   margin-left: 1.875rem !important;
 }
@@ -590,9 +535,6 @@ main::after {
   z-index: 1000;
   margin-left: 3.125rem;
   margin-bottom: 0.9375rem;
-  /* When the TOC scrollbar appears (short heights), Edge shifts TOC text right.
-     JS mirrors that shift here to keep the icons aligned with the TOC column. */
-  transform: translateX(var(--toc-scrollbar-shift, 0px));
 }
 
 /* Icon Styling */
@@ -627,6 +569,7 @@ main::after {
   transform: scale(1.1);
   transition: color 0.3s ease, transform 0.2s ease;
 }
+
 
 /* Toggle Switch Container */
 #theme-toggle-container {
