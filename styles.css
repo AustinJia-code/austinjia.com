@@ -485,33 +485,43 @@ main {
   transition: opacity 0.15s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Gradients */
+/* Gradient blur overlays */
 main::before {
   content: '';
   position: fixed;
   top: 0;
-  left: 0;
-  width: 100vw;
-  height: 5rem;
-  background-image: var(--gradient-top);
+  left: calc(25rem - 1.5rem);
+  width: calc(100vw - 23.5rem);
+  height: 6rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
+              linear-gradient(to bottom, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
+                      linear-gradient(to bottom, black 0%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
   z-index: 1001;
   pointer-events: none;
-  margin-top: -2rem;
-  transition: background-image 0.3s ease;
 }
 
 main::after {
   content: '';
   position: fixed;
   bottom: 0;
-  left: 0;
-  width: 100vw;
-  height: 5rem;
-  background-image: var(--gradient-bottom);
+  left: calc(25rem - 1.5rem);
+  width: calc(100vw - 23.5rem);
+  height: 6rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
+              linear-gradient(to top, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
+                      linear-gradient(to top, black 0%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
   z-index: 1001;
   pointer-events: none;
-  margin-top: -2rem;
-  transition: background-image 0.3s ease;
 }
 
 .section {
