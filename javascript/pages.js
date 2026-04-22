@@ -45,10 +45,23 @@ document.addEventListener("DOMContentLoaded", function () {
       resetTimer = setTimeout(() => { targetIdx = null; }, 400);
     }
 
+    let trackpadAccum = 0;
     tocScroll.addEventListener('wheel', (e) => {
       e.preventDefault();
-      scrollByOneEntry(e.deltaY > 0 ? 1 : -1);
+      const isTrackpad = Math.abs(e.deltaY) < 50 || e.deltaY % 1 !== 0;
+      if (isTrackpad) {
+        trackpadAccum += e.deltaY;
+        if (Math.abs(trackpadAccum) >= 50) {
+          scrollByOneEntry(trackpadAccum > 0 ? 1 : -1);
+          trackpadAccum = 0;
+        }
+      } else {
+        trackpadAccum = 0;
+        scrollByOneEntry(e.deltaY > 0 ? 1 : -1);
+      }
     }, { passive: false });
+
+
 
     // === CUSTOM SCROLLBAR ===
     const scrollbar = document.createElement('div');

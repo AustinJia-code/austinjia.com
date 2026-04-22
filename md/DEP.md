@@ -5,12 +5,14 @@ Building a depth map using stereo vision.
 <hr>
 
 ### Demo
+<center>
 <model-viewer src="/images/DEP/fred.glb" style="width: 100%; height: 500px;"  ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1" camera-orbit="10.44deg 72.12deg 11500m" field-of-view="15.4deg" orientation="0deg 180deg 0deg"  camera-target="1000m 300m -2000m">
     <div class="progress-bar hide" slot="progress-bar">
         <div class="update-bar"></div>
     </div>
 </model-viewer>
-
+</center>
+     
 ### Pipeline
 I captured my pumpkin Fred VanBrocklin from a stereo camera at various angles,
 then took him through the following pipeline for a 3D reconstruction:

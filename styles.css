@@ -461,6 +461,7 @@ main video {
   color: var(--accent-color);
 }
 
+
 /* When page is active */
 .toc a.active {
   font-family: 'Inter', sans-serif;
@@ -511,7 +512,7 @@ main::after {
   bottom: 0;
   left: calc(25rem - 1.5rem);
   width: calc(100vw - 23.5rem);
-  height: 6rem;
+  height: 9rem;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
