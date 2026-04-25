@@ -144,4 +144,4 @@ Claude helped massively with writing the actual tests, which I manually validate
 Beyond the endless list of C language features I could add support for, there
 are some other huge concepts I could explore with this project. ELF files were
 one of the things I never fully understood in Computer Architecture, so
-implementing an assembler and linker would teach me a lot. However, I am totally uninspired to follow through, so it will be some time before I get to it.
+implementing an assembler and linker would teach me a lot.
