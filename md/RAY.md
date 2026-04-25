@@ -37,11 +37,12 @@ A whitted-style raytracer with Phong interpolation, cubemapping and textures.
 
 ### Intersection Math
 Triangle intersections were performed with plane calculations:
-1. Ray/plane intersection is given by: $t = - \frac{(N · P + d)}{(N · d)}$\
-   This determines the ratio between the plane normal and ray direction, and returns the ray's time of flight at intersection. If the plane normal and ray direction are equal, then the denominator will result in 0 indicating no intersection or infinite intersections (which we disregard for simplicity)
-2. Get the intersection point using t
+1. Ray/plane intersection:
+$$t = -\frac{\mathbf{N} \cdot \mathbf{P} + d}{\mathbf{N} \cdot \mathbf{D}}$$
+   If $\mathbf{N} \cdot \mathbf{D} = 0$, the ray is parallel to the plane. No intersection (or infinite intersections), which we disregard.
+2. Get the intersection point: $\mathbf{Q} = \mathbf{P} + t\mathbf{D}$
 3. Calculate barycentric coordinates of this intersection relative to the triangle
-4. Calculate the area of the triangle (half the magnitude of any two leg's cross product)\
+4. Calculate the area of the triangle: $A = \frac{1}{2}|\mathbf{e}_1 \times \mathbf{e}_2|$\
    Note: Move counterclockwise when taking cross-products for correct signedness
 5. If the intersection lands within the triangle, its edges to each of the three corners should split the triangle into three sub-triangles.
 6. Compute the areas of these sub-triangles, again with cross products
@@ -49,11 +50,13 @@ Triangle intersections were performed with plane calculations:
 8. Barycentric coordinates can be further used for interpolation on data stored in vertices.
 
 Try it below!
-A, B, C - define the triangle\
-P - camera position\
-d1 - camera direction\
-Q - intersection point\
-alpha + beta + upsilon - 1 if inside triangle
+| | |
+|---|---|
+| $A, B, C$ | Triangle vertices |
+| $\mathbf{P}$ | Camera position |
+| $\mathbf{D}$ | Camera direction |
+| $\mathbf{Q}$ | Intersection point |
+| $\alpha + \beta + \upsilon$ | Barycentric coords — equals 1 if inside triangle |
 
 
 There may be some bugs, as I didn't implement every check
