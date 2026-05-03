@@ -201,6 +201,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // === BOTTOM BLUR ===
+  function updateBottomBlur() {
+    const atBottom = content.scrollHeight - content.scrollTop - content.clientHeight < 10;
+    content.classList.toggle('at-bottom', atBottom);
+  }
+
+  content.addEventListener('scroll', updateBottomBlur, { passive: true });
+
   // === PERFORMANCE STATE ===
   const contentCache = new Map();
   const scrollPositions = new Map();
@@ -272,10 +280,12 @@ document.addEventListener("DOMContentLoaded", function () {
       await new Promise(resolve => setTimeout(resolve, 100));
       createDefaultContent();
       content.scrollTo(0, 0);
+      updateBottomBlur();
       content.style.opacity = '1';
     } else {
       createDefaultContent();
       content.scrollTo(0, 0);
+      updateBottomBlur();
     }
 
     toc.classList.add("initial-page");
@@ -313,6 +323,7 @@ document.addEventListener("DOMContentLoaded", function () {
       content.innerHTML = cachedContent;
       enhanceContent(content);
       content.scrollTo(0, scrollPositions.get(file) || 0);
+      updateBottomBlur();
       toc.classList.remove("initial-page");
       displayedContent = file;
       syncHighlightingWithContent();
@@ -360,6 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
         content.innerHTML = processedContent;
         enhanceContent(content);
         content.scrollTo(0, scrollPositions.get(file) || 0);
+        updateBottomBlur();
         if (shouldFade) content.style.opacity = '1';
         toc.classList.remove("initial-page");
         displayedContent = file;
