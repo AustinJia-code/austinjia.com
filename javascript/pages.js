@@ -259,8 +259,59 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // === DEFAULT CONTENT ===
+  function modelViewerAttrs(m) {
+    return [
+      `src="${m.src}"`,
+      'camera-controls',
+      'auto-rotate',
+      'interaction-prompt="none"',
+      'disable-pan',
+      'disable-zoom',
+      m.toneMapping      && `tone-mapping="${m.toneMapping}"`,
+      m.exposure         && `exposure="${m.exposure}"`,
+      m.shadowIntensity  && `shadow-intensity="${m.shadowIntensity}"`,
+      m.shadowSoftness   && `shadow-softness="${m.shadowSoftness}"`,
+      m.environmentImage && `environment-image="${m.environmentImage}"`,
+      m.cameraOrbit      && `camera-orbit="${m.cameraOrbit}"`,
+      m.fieldOfView      && `field-of-view="${m.fieldOfView}"`,
+      m.cameraTarget     && `camera-target="${m.cameraTarget}"`,
+      m.orientation      && `orientation="${m.orientation}"`,
+    ].filter(Boolean).join(' ');
+  }
+
+  function applyModelToViewer(viewer, m) {
+    viewer.src = m.src;
+    const set = (attr, val) => val ? viewer.setAttribute(attr, val) : viewer.removeAttribute(attr);
+    set('tone-mapping',       m.toneMapping);
+    set('exposure',           m.exposure);
+    set('shadow-intensity',   m.shadowIntensity);
+    set('shadow-softness',    m.shadowSoftness);
+    set('environment-image',  m.environmentImage);
+    set('camera-orbit',       m.cameraOrbit);
+    set('field-of-view',      m.fieldOfView);
+    set('camera-target',      m.cameraTarget);
+    set('orientation',        m.orientation);
+  }
+
   function createDefaultContent() {
-    content.innerHTML = `<div id="default-content" class="default-content"></div>`;
+    const models = (CONFIG && CONFIG.homeModels) || [];
+    let innerHtml = '';
+
+    if (models.length > 0) {
+      const model = models[Math.floor(Math.random() * models.length)];
+      innerHtml = `
+        <div class="home-model-viewer-container">
+          <model-viewer id="home-model-viewer" ${modelViewerAttrs(model)}>
+            <div class="progress-bar hide" slot="progress-bar">
+              <div class="update-bar"></div>
+            </div>
+          </model-viewer>
+        </div>`;
+    }
+
+    content.innerHTML = `<div id="default-content" class="default-content">${innerHtml}</div>`;
+    content.classList.add('has-model-viewer');
+
     displayedContent = "default";
     toc.classList.add("initial-page");
     syncHighlightingWithContent();
@@ -321,6 +372,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       content.innerHTML = cachedContent;
+      content.classList.remove('has-model-viewer');
       enhanceContent(content);
       content.scrollTo(0, scrollPositions.get(file) || 0);
       updateBottomBlur();
@@ -369,6 +421,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (currentSequence === loadingSequence) {
         content.innerHTML = processedContent;
+        content.classList.remove('has-model-viewer');
         enhanceContent(content);
         content.scrollTo(0, scrollPositions.get(file) || 0);
         updateBottomBlur();
