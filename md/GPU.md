@@ -79,7 +79,7 @@ particle set in tiles of 256 particles at a time.
 
 **Tiling and Shared Memory**\
 Rather than reading every interacting particle directly from global memory
-(shared GPU memory), the kernel stages particles into shared memory (on-chip
+(off chip DRAM), the kernel stages particles into shared memory (on-chip
 cache):
 - Each iteration of the outer loop loads a contiguous chunk of particles into
   ```shared_tile```.
