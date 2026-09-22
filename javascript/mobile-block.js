@@ -18,12 +18,11 @@ document.addEventListener("DOMContentLoaded", function () {
     mobileContent.innerHTML = `
       <div class="mobile-container">
         <h1 class="mobile-title">Austin Jia</h1>
-        <h2 class="mobile-subtitle">CS & Robotics Student at UT</h2>
         <div class="mobile-social">
           <button id="mobile-copy-email" class="mobile-link">Email</button>
           <a href="https://github.com/AustinJia-code" class="mobile-link" target="_blank">GitHub</a>
         </div>
-        <p class="mobile-message">Please visit on desktop for more information</p>
+        <p class="mobile-message">This site is built for a bigger screen!</p>
       </div>
     `;
     document.body.appendChild(mobileContent);

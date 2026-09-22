@@ -232,7 +232,8 @@ document.addEventListener("DOMContentLoaded", function () {
     'raytracer': 'RAY.md',
     'burta': 'CALC.md',
     'rc-fpv': 'RC.md',
-    'ftc-robotics': 'FTC.md'
+    'ftc-robotics': 'FTC.md',
+    'about': 'ABT.md'
   };
 
   const fileToHash = {};

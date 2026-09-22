@@ -10,15 +10,20 @@ document.addEventListener("DOMContentLoaded", function () {
   // Apply theme
   applyTheme(currentTheme);
 
-  // Update toggle state
-  themeToggle.checked = currentTheme === "light";
+  // The toggle switch UI has been removed (light mode only for now),
+  // but the theme machinery below is left intact so dark mode can be
+  // re-enabled later just by adding the checkbox back into the HTML.
+  if (themeToggle) {
+    // Update toggle state
+    themeToggle.checked = currentTheme === "light";
 
-  // Handle toggle change
-  themeToggle.addEventListener("change", () => {
-    const newTheme = themeToggle.checked ? "light" : "dark";
-    applyTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-  });
+    // Handle toggle change
+    themeToggle.addEventListener("change", () => {
+      const newTheme = themeToggle.checked ? "light" : "dark";
+      applyTheme(newTheme);
+      localStorage.setItem("theme", newTheme);
+    });
+  }
 
   // Helper function to apply theme styles
   function applyTheme(theme) {
