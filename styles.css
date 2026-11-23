@@ -361,18 +361,6 @@ main video {
   transition: 200ms ease;
 }
 
-.toc-header:hover .toc-title {
-  color: var(--highlight-color);
-  font-weight: 325;
-  cursor: pointer;
-}
-
-.toc-header:hover .toc-subtitle {
-  color: var(--highlight-color);
-  font-weight: 350;
-  cursor: pointer;
-}
-
 .toc.initial-page .toc-title {
   transition: 200ms ease;
   color: var(--text-color);
@@ -628,6 +616,19 @@ main.has-model-viewer::after {
   background-color: transparent;
   --progress-bar-color: var(--accent-color);
   --progress-bar-height: 2px;
+
+  /* Fade the model itself out at every edge so a model that runs past the
+     frame dissolves into the page instead of being cut off. */
+  --fade-y: 7rem;
+  --fade-x: 5rem;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent 100%);
+  mask-composite: intersect;
 }
 
 
@@ -962,7 +963,8 @@ code[class*="language-"] {
   opacity: 0.75;
 }
 
-.toc-job-head {
+.toc-job-head,
+.toc-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -972,4 +974,35 @@ code[class*="language-"] {
 .toc-job-date {
   margin-left: auto;
   white-space: nowrap;
+}
+
+/* Mobile: job list */
+.mobile-about {
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.mobile-about p {
+  margin: 0;
+}
+
+.mobile-about .toc-job {
+  margin-bottom: 1.1rem;
+}
+
+.mobile-about .toc-job-desc {
+  margin-top: 0.15rem;
+  opacity: 0.75;
+}
+
+/* Let the mobile page scroll on short screens (body is overflow: hidden) */
+#mobile-content {
+  box-sizing: border-box;
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+.mobile-container {
+  margin: auto;
 }
