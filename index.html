@@ -31,11 +31,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <!-- Prism.js -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" id="prism-dark-theme" media="not all">
-  <!-- KaTeX -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <!-- Site styles -->
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -49,42 +44,32 @@
         <h2 id="menu-button" class="toc-title">Austin Jia</h2>
         <h2 id="menu-button2" class="toc-subtitle"></h2>
       </div>
-      <ul id="toc-list">
-        <li><a href="#about" class="toc-link toc-link-about" data-md-file="ABT.md">About</a></li>
-        <li><a href="#sdf" class="toc-link" data-md-file="SDF.md">SDF</a></li>
-        <li><a href="#compiler" class="toc-link" data-md-file="BITC.md">C Compiler</a></li>
-        <li><a href="#pacer" class="toc-link" data-md-file="NET.md">UDP Pacer</a></li>
-        <li><a href="#vio" class="toc-link" data-md-file="VIO.md">Dead Reckoning</a></li>
-        <li><a href="#n-body" class="toc-link" data-md-file="GPU.md">N-Body</a></li>
-        <li><a href="#timeseries-db" class="toc-link" data-md-file="TSDB.md">Timeseries DB</a></li>
-        <li><a href="#yield-regression" class="toc-link" data-md-file="MLK.md">Milk Regression</a></li>
-        <li><a href="#depth-map" class="toc-link" data-md-file="DEP.md">Depth Map</a></li>
-        <li><a href="#pupper-arm" class="toc-link" data-md-file="RBT.md">Pupper Arm</a></li>
-        <li><a href="#pathing" class="toc-link" data-md-file="BEZ.md">Pathing</a></li>
-        <li><a href="#raytracer" class="toc-link" data-md-file="RAY.md">Raytracer</a></li>
-        <li><a href="#burta" class="toc-link" data-md-file="CALC.md">Burta</a></li>
-        <li><a href="#rc-fpv" class="toc-link" data-md-file="RC.md">FPV RC Car</a></li>
-        <li><a href="#ftc-robotics" class="toc-link" data-md-file="FTC.md">FTC Robotics</a></li>
-      </ul>
+      <div class="toc-about">
+        <!-- <p class="toc-contact"></p> -->
+        <div class="toc-job">
+          <div class="toc-job-head">
+            <span><b><i>Nuro</i></b></span>
+          </div>
+          <p class="toc-job-desc">Onboard systems, performance.</p>
+        </div>
+        <div class="toc-job">
+          <div class="toc-job-head">
+            <span><b><i>SpaceX</i></b></span>
+          </div>
+          <p class="toc-job-desc">Laser mesh, gateway software.</p>
+        </div>
+        <div class="toc-job">
+          <div class="toc-job-head">
+            <span><b><i>ARL:UT</i></b></span>
+          </div>
+          <p class="toc-job-desc">RAG security, mobility prediction.</p>
+        </div>
+      </div>
     </nav>
 
     <!-- Content -->
     <main id="content"></main>
-  </div>
-
-  <!-- Loading Bar -->
-  <div id="loading-bar"></div>
-
-
-
-  <!-- Image Lightbox Modal -->
-  <div id="image-modal" class="image-modal">
-    <span class="image-modal-close">&times;</span>
-    <img class="image-modal-content" id="image-modal-img">
-    <div class="image-modal-caption" id="image-modal-caption"></div>
-  </div>
-
-  <!-- Config (must load before other scripts that use CONFIG) -->
+  </div><!-- Config (must load before other scripts that use CONFIG) -->
   <script src="/javascript/config.js"></script>
   <!-- Mobile block -->
   <script src="/javascript/mobile-block.js"></script>
@@ -92,27 +77,6 @@
   <script src="/javascript/theme.js"></script>
   <!-- Email -->
   <script src="/javascript/socials.js"></script>
-  <!-- Markdown parser -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <!-- Prism.js syntax highlighting -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
-  <script>
-    if (typeof Prism !== 'undefined') {
-      Prism.languages['c++'] = Prism.languages['cpp'];
-      Prism.languages['C++'] = Prism.languages['cpp'];
-      Prism.languages['Cpp'] = Prism.languages['cpp'];
-    }
-  </script>
-  <!-- KaTeX -->
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <!-- 3D model viewer -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <!-- Pages -->

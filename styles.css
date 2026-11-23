@@ -925,3 +925,51 @@ code[class*="language-"] {
   0%   { left: -60%; }
   100% { left: 110%; }
 }
+
+/* About text (replaces the TOC list) */
+.toc-about {
+  margin-left: 3.125rem;
+  width: calc(100% - 3.125rem);
+  margin-top: 1.25rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  color: var(--text-color);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.toc-about::-webkit-scrollbar {
+  display: none;
+}
+
+.toc-about p {
+  margin: 0;
+}
+
+.toc-about .toc-contact {
+  margin-bottom: 2.25rem;
+}
+
+.toc-job {
+  margin-bottom: 1.1rem;
+}
+
+.toc-about .toc-job-desc {
+  margin-top: 0.15rem;
+  opacity: 0.75;
+}
+
+.toc-job-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+}
+
+.toc-job-date {
+  margin-left: auto;
+  white-space: nowrap;
+}
