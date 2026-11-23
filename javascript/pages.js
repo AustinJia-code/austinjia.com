@@ -26,7 +26,17 @@ document.addEventListener("DOMContentLoaded", function () {
   let innerHtml = '';
 
   if (models.length > 0) {
-    const model = models[Math.floor(Math.random() * models.length)];
+    // Cycle through models in order, one step per page load.
+    // localStorage (not a cookie) remembers where this browser left off.
+    let idx = 0;
+    try {
+      const last = parseInt(localStorage.getItem("homeModelIndex"), 10);
+      idx = Number.isNaN(last) ? 0 : (last + 1) % models.length;
+      localStorage.setItem("homeModelIndex", String(idx));
+    } catch (e) {
+      idx = Math.floor(Math.random() * models.length); // storage blocked: fall back to random
+    }
+    const model = models[idx];
     innerHtml = `
       <div class="home-model-viewer-container">
         <model-viewer id="home-model-viewer" ${modelViewerAttrs(model)}>
