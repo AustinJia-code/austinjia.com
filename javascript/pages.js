@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
       `src="${m.src}"`,
       'camera-controls',
       'auto-rotate',
+      'rotation-per-second="-40%"',
       'interaction-prompt="none"',
       'disable-pan',
       'disable-zoom',

@@ -61,7 +61,7 @@ const CONFIG = {
       label: 'Burta',
       cameraOrbit: '406.9deg 63deg 0.5m',
       fieldOfView: '30deg',
-      cameraTarget: '0m 0.03m 0m',
+      cameraTarget: '0m 0.02m 0m',
       exposure: '0.3',
       shadowIntensity: '1.47',
       shadowSoftness: '1',
