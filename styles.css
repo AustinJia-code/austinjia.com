@@ -487,45 +487,31 @@ main {
   transition: opacity 0.15s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Gradient blur overlays */
-main::before {
+.home-model-viewer-container::before,
+.home-model-viewer-container::after {
   content: '';
-  position: fixed;
-  top: 0;
-  left: calc(25rem - 1.5rem);
-  width: calc(100vw - 23.5rem);
-  height: 6rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
-              linear-gradient(to bottom, black 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
-                      linear-gradient(to bottom, black 0%, transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
-  z-index: 1001;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5rem;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 1;
   pointer-events: none;
 }
 
-main::after {
-  content: '';
-  position: fixed;
+.home-model-viewer-container::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--background-color) 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 100%);
+}
+
+.home-model-viewer-container::after {
   bottom: 0;
-  left: calc(25rem - 1.5rem);
-  width: calc(100vw - 23.5rem);
-  height: 9rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
-              linear-gradient(to top, black 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 1.5rem, black),
-                      linear-gradient(to top, black 0%, transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
-  z-index: 1001;
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity 0.3s ease;
+  background: linear-gradient(to top, var(--background-color) 0%, transparent 100%);
+  mask-image: linear-gradient(to top, black 0%, black 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, black 30%, transparent 100%);
 }
 
 main.at-bottom::after {
@@ -573,7 +559,8 @@ main.has-model-viewer::after {
   position: relative;
   width: 100%;
   height: calc(100vh - 6rem);
-  margin-left: -5rem;
+  margin-left: -12rem;
+  margin-bottom: 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -619,16 +606,9 @@ main.has-model-viewer::after {
 
   /* Fade the model itself out at every edge so a model that runs past the
      frame dissolves into the page instead of being cut off. */
-  --fade-y: 7rem;
-  --fade-x: 5rem;
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent 100%),
-    linear-gradient(to right, transparent 0, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent 100%),
-    linear-gradient(to right, transparent 0, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent 100%);
-  mask-composite: intersect;
+    --fade-x: 2rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent 100%);
 }
 
 
@@ -1020,4 +1000,38 @@ code[class*="language-"] {
 .toc-contact-bottom .toc-job-desc {
   margin: 0.15rem 0 0;
   opacity: 0.95;
+}
+
+.default-content .model-caption {
+  position: fixed;
+  right: 5rem;
+  bottom: 5.5rem;      /* same as .toc-contact-bottom */
+  margin: 0;
+  max-width: none;
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 1;
+  color: var(--text-color);
+  z-index: 2;
+}
+
+.default-content .model-caption .caption-sep,
+.default-content .model-caption .caption-label {
+  opacity: 0.55;
+}
+
+.default-content .model-caption a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.default-content .model-caption a:hover {
+  color: var(--accent-color);
+  text-decoration-color: currentColor;
 }

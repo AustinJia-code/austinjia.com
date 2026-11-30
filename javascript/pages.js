@@ -59,7 +59,13 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="update-bar"></div>
           </div>
         </model-viewer>
-      </div>`;
+      </div>
+      ${model.label ? `<p class="model-caption"><b><i>Model</i></b><span class="caption-sep">/</span><span class="caption-label"><i>${
+        model.link
+            ? `<a href="${model.link}" target="_blank" rel="noopener">${model.label}</a>`
+            : model.label
+        }</i></span></p>` : ''}
+      `;
   }
 
   content.innerHTML = `<div id="default-content" class="default-content">${innerHtml}</div>`;
