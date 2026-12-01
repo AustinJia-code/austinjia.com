@@ -1035,3 +1035,117 @@ code[class*="language-"] {
   color: var(--accent-color);
   text-decoration-color: currentColor;
 }
+
+.default-content .model-caption {
+  position: fixed;
+  right: 5rem;
+  bottom: 5.5rem;
+  margin: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 1;
+  color: var(--text-color);
+  z-index: 2;
+}
+
+.model-caption .caption-line {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.model-caption .caption-dots {
+  display: flex;
+  align-items: center;
+  height: 1.5em;             /* same height as the line above */
+  margin-left: 0;             /* remove the old negative left margin */
+  margin-right: -0.2rem;      /* so the last dot lines up with the end of the label */
+}
+
+.model-caption .caption-dot {
+  display: inline-flex;
+  padding: 0.3rem 0.2rem;    /* bigger click target than the dot itself */
+  background: none;
+  border: 0;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.model-caption .caption-dot i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.22;
+  transition: opacity 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.model-caption .caption-dot.on i { opacity: 0.6; }
+
+.model-caption .caption-dot:hover i {
+  opacity: 0.8;
+  background: var(--accent-color);
+  transform: scale(1.3);
+}
+
+.model-caption .caption-dot:focus-visible {
+  outline: 1px solid var(--accent-color);
+  border-radius: 50%;
+}
+
+.model-caption .caption-label {
+  flex: none;
+  white-space: nowrap;
+  transition: width 0.35s ease;
+}
+
+.model-caption .caption-label-text {
+  display: inline-grid;
+}
+
+.model-caption .lbl {
+  grid-area: 1 / 1;          /* old and new text sit on top of each other */
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.model-caption .ch {
+  white-space: pre;          /* keeps the spaces in "SDF Blob" */
+}
+
+.model-caption {
+  --blur: 1.5px;       /* was 6px */
+  --out-ms: 220;       /* old letters fade-out time */
+  --out-step: 2;       /* ms of stagger per letter, out */
+  --in-ms: 220;        /* new letters fade-in time */
+  --in-delay: 120;     /* pause before the new letters start */
+  --in-step: 2;        /* ms of stagger per letter, in */
+}
+
+.model-caption .lbl.out .ch {
+  animation: ch-out calc(var(--out-ms) * 1ms) ease forwards;
+  animation-delay: calc(var(--i) * var(--out-step) * 1ms);
+}
+
+.model-caption .lbl.in .ch {
+  animation: ch-in calc(var(--in-ms) * 1ms) ease both;
+  animation-delay: calc((var(--in-delay) + var(--i) * var(--in-step)) * 1ms);
+}
+
+.model-caption .lbl.out a {
+  animation: ul-out calc(var(--out-ms) * 1ms) ease forwards;
+}
+
+.model-caption .lbl.in a {
+  animation: ul-in calc(var(--in-ms) * 1ms) ease both;
+  animation-delay: calc(var(--in-delay) * 1ms);
+}
+
+@keyframes ch-out { to   { opacity: 0; filter: blur(var(--blur)); } }
+@keyframes ch-in  { from { opacity: 0; filter: blur(var(--blur)); } }
+@keyframes ul-out { to   { text-decoration-color: transparent; } }
+@keyframes ul-in  { from { text-decoration-color: transparent; } }
