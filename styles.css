@@ -396,8 +396,13 @@ body.mobile-blocked > :not(#mobile-content) {
 }
 
 body.mobile-blocked .mobile-content {
-    display: block;
-    text-align: center;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem;
+    place-items: center;
 }
 
 .mobile-container {

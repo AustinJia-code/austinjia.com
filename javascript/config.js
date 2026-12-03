@@ -36,7 +36,7 @@ const CONFIG = {
             toneMapping: 'neutral',
         },
         {
-            src: '/media/models/RCCompressed.glb',
+            src: '/media/models/rc-edgebreak.glb',
             label: 'FPV RC Car',
             cameraOrbit: '44.63deg 60.75deg 0.65m',
             fieldOfView: '30deg',

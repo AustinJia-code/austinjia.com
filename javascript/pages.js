@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const forced = parseInt(new URLSearchParams(location.search).get("model"), 10);
     if (forced >= 0 && forced < models.length) {
-        idx = forced;   // ?model=N pins a model, handy while tuning
+        idx = forced;   // ?model=N pins a model
     } else {
         try {
             const last = parseInt(localStorage.getItem("homeModelIndex"), 10);
@@ -122,10 +122,10 @@ document.addEventListener("DOMContentLoaded", function () {
             old.setAttribute("aria-hidden", "true");
         }
         layer.classList.add("in");
-        textEl.appendChild(layer);                           // overlays the old layer
+        textEl.appendChild(layer);  // overlays the old layer
 
         const newW = layer.offsetWidth;
-        void labelEl.offsetWidth;                            // flush so the width transition runs
+        void labelEl.offsetWidth;   // flush so the width transition runs
         labelEl.style.width = newW + "px";
 
         const oldLen = old ? old.querySelectorAll(".ch").length : 0;
@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", function () {
         cleanupTimer = setTimeout(() => {
             if (old) old.remove();
             layer.classList.remove("in");
-            labelEl.style.width = "";                          // release so later font loads can't clip
+            labelEl.style.width = "";   // release so later font loads can't clip
         }, total);
     }
 
@@ -177,9 +177,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (swapping) return;
         swapping = true;
         idx = i;
-        saveIndex();                  // so a reload continues from here
-        setDots(idx);                 // the active dot moves now
-        setLabel(models[idx], true);  // label crossfades; the rest of the caption stays put
+        saveIndex();    // so a reload continues from here
+        setDots(idx);   // the active dot moves now
+        setLabel(models[idx], true);    // label crossfades; the rest of the caption stays put
         if (viewer) viewer.style.opacity = "0";
         setTimeout(() => {
             mount(models[idx]);
