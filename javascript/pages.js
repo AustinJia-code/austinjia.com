@@ -27,7 +27,6 @@ document.addEventListener("DOMContentLoaded", function () {
             m.cameraOrbit && `camera-orbit="${m.cameraOrbit}"`,
             m.fieldOfView && `field-of-view="${m.fieldOfView}"`,
             m.cameraTarget && `camera-target="${m.cameraTarget}"`,
-            m.orientation && `orientation="${m.orientation}"`,
             m.cameraOrbit && orbitLimits(m.cameraOrbit),
         ].filter(Boolean).join(' ');
     }
