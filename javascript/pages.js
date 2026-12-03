@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
     const content = document.getElementById("content");
-
-    // Allow the configured radius, plus a wide range either side of it
     function orbitLimits(orbit) {
         const r = (orbit.split(/\s+/)[2] || '').match(/^([\d.]+)(.*)$/);
         if (!r) return '';
@@ -32,7 +30,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const models = (typeof CONFIG !== "undefined" && CONFIG.homeModels) || [];
 
-
     if (models.length === 0) {
         content.innerHTML = '<div id="default-content" class="default-content"></div>';
         return;
@@ -47,11 +44,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const stage = document.getElementById("model-stage");
     const caption = document.getElementById("model-caption");
     const FADE_MS = 400;   // cross-fade time for the model when switching
-
-    // ---------------------------------------------------------------- which model
-
-    // Cycle through models in order, one step per page load.
-    // localStorage (not a cookie) remembers where this browser left off.
     let idx = 0;
     function saveIndex() {
         try { localStorage.setItem("homeModelIndex", String(idx)); } catch (e) { }
@@ -69,13 +61,6 @@ document.addEventListener("DOMContentLoaded", function () {
             idx = Math.floor(Math.random() * models.length);
         }
     }
-
-    // ---------------------------------------------------------------- caption
-
-    // The caption is built once and never torn down. On a swap, the label morphs:
-    // each old letter blurs out while each new letter blurs in (slightly staggered,
-    // overlapping, so there is never an empty gap), and the caption eases to the
-    // new width. The dots change state in place.
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -126,8 +111,6 @@ document.addEventListener("DOMContentLoaded", function () {
             textEl.replaceChildren(layer);
             return;
         }
-
-        // Finish any swap that's still in progress
         clearTimeout(cleanupTimer);
         textEl.querySelectorAll(".lbl.out").forEach((n) => n.remove());
 
@@ -147,8 +130,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const oldLen = old ? old.querySelectorAll(".ch").length : 0;
         const newLen = layer.querySelectorAll(".ch").length;
-        // Timings live in CSS (--out-ms etc. on .model-caption); read them so the
-        // cleanup below always waits for the animation to finish
         const cs = getComputedStyle(caption);
         const num = (n) => parseFloat(cs.getPropertyValue(n)) || 0;
         const total = Math.max(
@@ -170,8 +151,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (i !== idx) swapTo(i);
     });
 
-    // ---------------------------------------------------------------- mount / swap
-
     let viewer = null;
 
     function mount(model) {
@@ -185,8 +164,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const v = viewer = document.getElementById("home-model-viewer");
         v.style.opacity = "0";
         v.style.transition = `opacity ${FADE_MS}ms ease`;
-
-        // Fade in only once the file has loaded (or failed), so you never see a blank frame
         const show = () => {
             if (viewer !== v) return;   // superseded by a newer swap
             requestAnimationFrame(() => { v.style.opacity = "1"; });

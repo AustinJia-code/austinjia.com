@@ -38,7 +38,7 @@ const CONFIG = {
         {
             src: '/media/models/RCCompressed.glb',
             label: 'FPV RC Car',
-            cameraOrbit: '44.63deg 60.75deg 0.65m',//0.65
+            cameraOrbit: '44.63deg 60.75deg 0.65m',
             fieldOfView: '30deg',
             cameraTarget: '0m 0m 0m',
             exposure: '0.20',
