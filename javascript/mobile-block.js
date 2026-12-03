@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.classList.add("mobile-blocked");
 
-    const content = document.createElement("main");
+    const content = document.createElement("div");
     content.id = "mobile-content";
     content.className = "mobile-content";
     content.innerHTML = `

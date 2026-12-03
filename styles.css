@@ -380,6 +380,15 @@ body.mobile-blocked {
     min-height: 100%;
     place-items: center;
     overflow: hidden;
+    margin: 0;
+}
+
+body.mobile-blocked .mobile-content {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 2rem;
 }
 
 body.mobile-blocked > :not(#mobile-content) {
@@ -388,7 +397,6 @@ body.mobile-blocked > :not(#mobile-content) {
 
 body.mobile-blocked .mobile-content {
     display: block;
-    padding: 2rem;
     text-align: center;
 }
 
