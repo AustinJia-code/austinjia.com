@@ -61,7 +61,7 @@ const CONFIG = {
             label: 'Binary Mechanical Calculator',
             cameraOrbit: '120deg 67deg 0.35m',
             fieldOfView: '30deg',
-            cameraTarget: '0m 0.00m 0m',
+            cameraTarget: '0m -0.004m 0m',
             exposure: '0.65',
             shadowIntensity: '1.75',
             shadowSoftness: '1',
