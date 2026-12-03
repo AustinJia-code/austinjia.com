@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
     const content = document.getElementById("content");
-    const toc = document.querySelector(".toc");
 
     // Allow the configured radius, plus a wide range either side of it
     function orbitLimits(orbit) {
@@ -33,8 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const models = (typeof CONFIG !== "undefined" && CONFIG.homeModels) || [];
 
-    content.classList.add('has-model-viewer');
-    toc.classList.add('initial-page');
 
     if (models.length === 0) {
         content.innerHTML = '<div id="default-content" class="default-content"></div>';
