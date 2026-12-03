@@ -7,7 +7,6 @@
     <title>Austin Jia</title>
 
     <script>
-        // Run immediately before styles load to prevent flash of unstyled content
         (function () {
             const savedTheme = localStorage.getItem("theme") || "light";
             const favicon = document.createElement("link");
@@ -16,7 +15,6 @@
             favicon.type = "image/png";
             document.head.appendChild(favicon);
             if (savedTheme === "light") {
-                document.documentElement.classList.add("light-theme");
                 document.documentElement.setAttribute("data-theme", "light");
                 favicon.href = "favicon-light.png";
             } else {
@@ -26,28 +24,24 @@
         })();
     </script>
 
-    <!-- Fonts -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
-        rel="stylesheet">
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <!-- Site styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <!-- Projects Screen -->
-    <div id="projects-screen" class="fade-container" style="display: block;">
-        <!-- TOC -->
+    
+    <div>
+        
         <nav class="toc">
             <div class="toc-header">
-                <h2 id="menu-button" class="toc-title">Austin Jia</h2>
+                <h2 class="toc-title">Austin Jia</h2>
             </div>
             <div class="toc-about">
-                <!-- <p class="toc-contact"></p> -->
+                
                 <div class="toc-job">
                     <div class="toc-job-head">
                         <span><b><i>Nuro</i></b><span style="opacity: 0.55;"> &nbsp;/&nbsp; <i>Fall
@@ -89,20 +83,16 @@
             </div>
         </nav>
 
-        <!-- Content -->
+        
         <main id="content"></main>
-    </div><!-- Config (must load before other scripts that use CONFIG) -->
+    </div>
+    
     <script src="/javascript/config.js"></script>
-    <!-- Mobile block -->
-    <script src="/javascript/mobile-block.js"></script>
-    <!-- Theme -->
-    <script src="/javascript/theme.js"></script>
-    <!-- Email -->
-    <script src="/javascript/socials.js"></script>
-    <!-- 3D model viewer -->
+    
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-    <!-- Pages -->
+    
     <script src="/javascript/pages.js"></script>
+    <script src="/javascript/mobile-block.js"></script>
 </body>
 
 </html>

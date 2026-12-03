@@ -1,9 +1,7 @@
 const CONFIG = {
-    email: 'email.austin.jia@gmail.com',
-
     homeModels: [
         {
-            src: '/images/SDF/superblob.glb',
+            src: '/media/models/superblob.glb',
             label: 'SDF2 Demo',
             link: 'https://github.com/AustinJia-code/SDF2/blob/main/src/examples/superblob.sdf',
             cameraOrbit: '0deg 81.37deg 190m',
@@ -15,7 +13,7 @@ const CONFIG = {
             toneMapping: 'agx',
         },
         {
-            src: '/images/ALL/ebay25-edgebreak.glb',
+            src: '/media/models/ebay25-edgebreak.glb',
             label: 'LRA E-Bay',
             cameraOrbit: "45deg 73.5deg 0.5m",
             fieldOfView: '30deg',
@@ -26,7 +24,7 @@ const CONFIG = {
             toneMapping: 'neutral',
         },
         {
-            src: '/images/ALL/goose-edgebreak.glb',
+            src: '/media/models/goose-edgebreak.glb',
             label: 'FTC 14361, Power Play',
             link: 'https://www.youtube.com/watch?v=NnrN0CFJuCk',
             cameraOrbit: '130deg 75deg 0.45m',
@@ -38,9 +36,9 @@ const CONFIG = {
             toneMapping: 'neutral',
         },
         {
-            src: '/images/RC/RCCompressed.glb',
+            src: '/media/models/rc-edgebreak.glb',
             label: 'FPV RC Car',
-            cameraOrbit: '44.63deg 60.75deg 0.65m',//0.65
+            cameraOrbit: '44.63deg 60.75deg 0.65m',
             fieldOfView: '30deg',
             cameraTarget: '0m 0m 0m',
             exposure: '0.20',
@@ -49,7 +47,7 @@ const CONFIG = {
             toneMapping: 'neutral',
         },
         {
-            src: '/images/ALL/fred-edgebreak.glb',
+            src: '/media/models/fred-edgebreak.glb',
             label: 'Stereo Depth Map',
             link: 'https://github.com/AustinJia-code/Splat/blob/main/data/in/pumpkin/0.jpg',
             cameraOrbit: '379.6deg 70.66deg 122.4m',
@@ -59,7 +57,7 @@ const CONFIG = {
             toneMapping: 'neutral',
         },
         {
-            src: '/images/ALL/burta-edgebreak.glb',
+            src: '/media/models/burta-edgebreak.glb',
             label: 'Binary Mechanical Calculator',
             cameraOrbit: '120deg 67deg 0.35m',
             fieldOfView: '30deg',
