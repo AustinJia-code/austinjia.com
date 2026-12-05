@@ -3,7 +3,7 @@ const CONFIG = {
         {
             src: '/media/models/superblob.glb',
             label: 'SDF2 Demo',
-            link: 'https://github.com/AustinJia-code/SDF2/blob/main/src/examples/superblob.sdf',
+            link: 'https://github.com/AustinJia-code/SDF2/blob/main/examples/sdf/superblob.sdf',
             cameraOrbit: '0deg 81.37deg 190m',
             fieldOfView: '30deg',
             cameraTarget: '8m 5m -11m',
