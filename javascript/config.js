@@ -71,10 +71,10 @@ const CONFIG = {
         {
             src: '/media/models/lamp-edgebreak.glb',
             label: 'Counterweighted Tasklight',
-            cameraOrbit: '60deg 85deg 0.75m',
+            cameraOrbit: '60deg 88deg 0.77m',
             fieldOfView: '30deg',
             cameraTarget: '0.02m 0.15m 0.04m',
-            exposure: '0.3',
+            exposure: '0.35',
             shadowIntensity: '1.75',
             shadowSoftness: '0.8',
             environmentImage: 'legacy',
