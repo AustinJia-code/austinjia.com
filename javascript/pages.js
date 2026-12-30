@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // Phones show the mobile page instead, so don't download models there
+    if (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+
     const content = document.getElementById("content");
     function orbitLimits(orbit) {
         const r = (orbit.split(/\s+/)[2] || '').match(/^([\d.]+)(.*)$/);
@@ -33,6 +36,21 @@ document.addEventListener("DOMContentLoaded", function () {
     if (models.length === 0) {
         content.innerHTML = '<div id="default-content" class="default-content"></div>';
         return;
+    }
+
+    const prefetched = new Set();
+    function prefetch(i) {
+        const { src } = models[i];
+        if (prefetched.has(src) || navigator.connection?.saveData) return;
+        prefetched.add(src);
+
+        return fetch(src)
+    }
+
+    async function prefetchAll() {
+        for (let n = 1; n < models.length; n++) {
+            await prefetch((idx + n) % models.length);
+        }
     }
 
     content.innerHTML = `
@@ -151,6 +169,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (i !== idx) swapTo(i);
     });
 
+    caption.addEventListener("pointerover", (e) => {
+        const dot = e.target.closest(".caption-dot");
+        if (dot) prefetch(parseInt(dot.dataset.i, 10));
+    });
+
     let viewer = null;
 
     function mount(model) {
@@ -163,13 +186,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const v = viewer = document.getElementById("home-model-viewer");
         v.style.opacity = "0";
-        v.style.transition = `opacity ${FADE_MS}ms ease`;
+        // v.style.transition = `opacity ${FADE_MS}ms ease`;
         const show = () => {
             if (viewer !== v) return;   // superseded by a newer swap
-            requestAnimationFrame(() => { v.style.opacity = "1"; });
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                v.style.opacity = "1";
+                if (!reduceMotion) {
+                    v.animate([{ opacity: 0 }, { opacity: 1 }],
+                    { duration: FADE_MS, easing: "ease" });
+                }
+            }));
         };
         v.addEventListener("load", show, { once: true });
         v.addEventListener("error", show, { once: true });
+
+        // Prefetch all models, change to prefetch specific if size grows.
+        v.addEventListener("load", prefetchAll, { once: true });
     }
 
     let swapping = false;
@@ -177,10 +209,14 @@ document.addEventListener("DOMContentLoaded", function () {
         if (swapping) return;
         swapping = true;
         idx = i;
+        prefetch(i);    // download while the old model fades out
         saveIndex();    // so a reload continues from here
         setDots(idx);   // the active dot moves now
         setLabel(models[idx], true);    // label crossfades; the rest of the caption stays put
-        if (viewer) viewer.style.opacity = "0";
+        if (viewer) {
+            viewer.style.transition = `opacity ${FADE_MS}ms ease`;
+            viewer.style.opacity = "0";
+        }
         setTimeout(() => {
             mount(models[idx]);
             swapping = false;
