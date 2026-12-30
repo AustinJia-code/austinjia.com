@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     content.innerHTML = `
         <div class="mobile-container">
             <h1 class="mobile-title">Austin Jia</h1>
-            <p class="mobile-message">SWE Intern @ Nuro</p>
+            <p class="mobile-message">Incoming SWE @ SpaceX</p>
         </div>
     `;
 
